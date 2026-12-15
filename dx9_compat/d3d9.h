@@ -231,6 +231,8 @@ typedef IDirect3DIndexBuffer9* LPDIRECT3DINDEXBUFFER9;
 //=======================================
 struct D3D9DrawCall
 {
+	static const UINT MAX_LIGHTS = 8;
+
 	D3DPRIMITIVETYPE type;
 	DWORD fvf;
 	const void* pVertices;	// ストリーム先頭(オフセット加算済み)
@@ -248,6 +250,9 @@ struct D3D9DrawCall
 	DWORD minFilter, magFilter, addressU, addressV;	// ステージ0のサンプラー
 	DWORD alphaTest, alphaRef, alphaFunc;
 	D3DMATERIAL9 material;
+	DWORD lighting;	// D3DRS_LIGHTING
+	UINT numLights;	// 有効なライトだけを詰めた数
+	D3DLIGHT9 lights[MAX_LIGHTS];	// 平行光のみ。方向はワールド空間
 };
 
 //=======================================
@@ -344,8 +349,16 @@ struct IDirect3DDevice9
 	}
 	HRESULT SetIndices(IDirect3DIndexBuffer9* pIB) { m_pIB = pIB; return S_OK; }
 	HRESULT SetFVF(DWORD fvf) { m_fvf = fvf; return S_OK; }
-	HRESULT SetLight(DWORD, const D3DLIGHT9*) { return S_OK; }
-	HRESULT LightEnable(DWORD, BOOL) { return S_OK; }
+	HRESULT SetLight(DWORD index, const D3DLIGHT9* pLight)
+	{
+		if (index < D3D9DrawCall::MAX_LIGHTS) m_lights[index] = *pLight;
+		return S_OK;
+	}
+	HRESULT LightEnable(DWORD index, BOOL enable)
+	{
+		if (index < D3D9DrawCall::MAX_LIGHTS) m_lightEnabled[index] = enable != FALSE;
+		return S_OK;
+	}
 	HRESULT DrawPrimitive(D3DPRIMITIVETYPE type, UINT startVertex, UINT primCount)
 	{
 		D3D9DrawCall call;
@@ -426,6 +439,12 @@ private:
 		call.alphaRef = m_renderState[D3DRS_ALPHAREF];
 		call.alphaFunc = m_renderState[D3DRS_ALPHAFUNC];
 		call.material = m_material;
+		call.lighting = m_renderState[D3DRS_LIGHTING];
+		call.numLights = 0;
+		for (UINT i = 0; i < D3D9DrawCall::MAX_LIGHTS; i++)
+		{
+			if (m_lightEnabled[i]) call.lights[call.numLights++] = m_lights[i];
+		}
 		return true;
 	}
 
@@ -439,6 +458,8 @@ private:
 
 	D3DMATRIX m_mtxWorld, m_mtxView, m_mtxProj;
 	D3DMATERIAL9 m_material = {};
+	D3DLIGHT9 m_lights[D3D9DrawCall::MAX_LIGHTS] = {};
+	bool m_lightEnabled[D3D9DrawCall::MAX_LIGHTS] = {};
 	DWORD m_renderState[RENDER_STATE_MAX] = {};
 	IDirect3DVertexBuffer9* m_pVB = nullptr;
 	UINT m_vbOffset = 0, m_vbStride = 0;

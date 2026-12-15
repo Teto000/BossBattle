@@ -1,6 +1,6 @@
 //===================================================
 //
-// mac用OpenGL描画(段階2: 頂点色とテクスチャのD3D9描画をGL 3.3 coreで再現する)
+// mac用OpenGL描画(段階2.5: 頂点色・テクスチャ・平行光の頂点ライティングのD3D9描画をGL 3.3 coreで再現する)
 // Author : Claude Code
 //
 //===================================================
@@ -22,24 +22,50 @@ namespace
 	GLuint g_whiteTex = 0;	// テクスチャ無しの描画でもサンプラーに有効なテクスチャを持たせる
 	GLint g_locWVP = -1, g_locScreen = -1, g_loc2D = -1;
 		GLint g_locUseTex = -1, g_locAlphaTest = -1, g_locAlphaRef = -1;
+	GLint g_locWorld = -1, g_locLit = -1, g_locNumLights = -1, g_locLightDir = -1, g_locLightDiffuse = -1;
+	GLint g_locLightAmbient = -1, g_locMatAmbient = -1, g_locMatEmissive = -1;
 	bool g_bWarnedBaseVertex = false;
 
 	// D3DCOLORはメモリ上BGRAなので、頂点色は.bgraで入れ替える
 	// 2D(XYZRHW)は画面ピクセル座標をNDCへ変換し、3D(XYZ)はD3Dの深度0～1をGLの-1～1へ直す
-	// uWVPはD3Dの行ベクトル用の行列をそのまま転送するため、GLSL上では転置として読まれる。列ベクトル側に掛ける
+	// uWVP・uWorldはD3Dの行ベクトル用の行列をそのまま転送するため、GLSL上では転置として読まれる。列ベクトル側に掛ける
+	// ライティングはD3D9固定機能の頂点ライティング(グーロー)。ライトの方向はワールド空間のまま使う
 	const char* VERTEX_SHADER =
 		"#version 330 core\n"
 		"layout(location = 0) in vec3 aPos;\n"
 		"layout(location = 1) in vec4 aColor;\n"
 		"layout(location = 2) in vec2 aTex;\n"
+		"layout(location = 3) in vec3 aNormal;\n"
 		"uniform mat4 uWVP;\n"
+		"uniform mat4 uWorld;\n"
+		"uniform int uLit;\n"
+		"uniform int uNumLights;\n"
+		"uniform vec3 uLightDir[8];\n"
+		"uniform vec3 uLightDiffuse[8];\n"
+		"uniform vec3 uLightAmbient;\n"
+		"uniform vec3 uMatAmbient;\n"
+		"uniform vec3 uMatEmissive;\n"
 		"uniform vec2 uScreen;\n"
 		"uniform int u2D;\n"
 		"out vec4 vColor;\n"
 		"out vec2 vTex;\n"
 		"void main()\n"
 		"{\n"
-		"	vColor = aColor.bgra;\n"
+		"	vec4 base = aColor.bgra;\n"
+		"	vColor = base;\n"
+		"	if (uLit != 0)\n"
+		"	{\n"
+		"		vec3 n = mat3(uWorld) * aNormal;\n"
+		"		float l = length(n);\n"
+		"		n = (l > 1e-6) ? n / l : vec3(0.0);\n"
+		"		vec3 diff = vec3(0.0);\n"
+		"		for (int i = 0; i < 8; i++)\n"
+		"		{\n"
+		"			if (i >= uNumLights) break;\n"
+		"			diff += uLightDiffuse[i] * max(dot(n, -uLightDir[i]), 0.0);\n"
+		"		}\n"
+		"		vColor = vec4(clamp(uMatEmissive + uMatAmbient * uLightAmbient + base.rgb * diff, 0.0, 1.0), base.a);\n"
+		"	}\n"
 		"	vTex = aTex;\n"
 		"	if (u2D != 0)\n"
 		"	{\n"
@@ -144,6 +170,14 @@ bool PlatformGLInit()
 	}
 
 	g_locWVP = glGetUniformLocation(g_program, "uWVP");
+	g_locWorld = glGetUniformLocation(g_program, "uWorld");
+	g_locLit = glGetUniformLocation(g_program, "uLit");
+	g_locNumLights = glGetUniformLocation(g_program, "uNumLights");
+	g_locLightDir = glGetUniformLocation(g_program, "uLightDir");
+	g_locLightDiffuse = glGetUniformLocation(g_program, "uLightDiffuse");
+	g_locLightAmbient = glGetUniformLocation(g_program, "uLightAmbient");
+	g_locMatAmbient = glGetUniformLocation(g_program, "uMatAmbient");
+	g_locMatEmissive = glGetUniformLocation(g_program, "uMatEmissive");
 	g_locScreen = glGetUniformLocation(g_program, "uScreen");
 	g_loc2D = glGetUniformLocation(g_program, "u2D");
 	g_locUseTex = glGetUniformLocation(g_program, "uUseTex");
@@ -216,13 +250,16 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 		return;
 	}
 
-	// FVFから頂点のオフセットを算出(法線は読み飛ばす)
+	// FVFから頂点のオフセットを算出
 	const bool b2D = (call.fvf & D3DFVF_XYZRHW) != 0;
+	const bool bNormal = (call.fvf & D3DFVF_NORMAL) != 0;
 	UINT offsetColor = b2D ? 16 : 12;
-	if (call.fvf & D3DFVF_NORMAL)
+	if (bNormal)
 	{
 		offsetColor += 12;
 	}
+	// ライティングは法線のある3D頂点だけが通る(2Dは対象外)
+	const bool bLit = call.lighting && bNormal && !b2D;
 	const bool bColor = (call.fvf & D3DFVF_DIFFUSE) != 0;
 	const UINT offsetTex = offsetColor + (bColor ? 4 : 0);
 	const bool bTex = (call.fvf & D3DFVF_TEX1) != 0 && call.pTexture != nullptr
@@ -248,18 +285,26 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	else
 	{
 		glDisableVertexAttribArray(1);
-		// DIFFUSEが無い法線付き頂点(ライト未実装)はマテリアル色の単色。シェーダーが.bgraで入れ替えるのでbgrの順で渡す
-		const D3DMATERIAL9& mat = call.material;
-		auto clamp01 = [](float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; };
-		if (call.fvf & D3DFVF_NORMAL)
+		// DIFFUSEが無いライティング対象の頂点はマテリアルのDiffuseを元の色にする。シェーダーが.bgraで入れ替えるのでbgrの順で渡す
+		const D3DCOLORVALUE& diffuse = call.material.Diffuse;
+		if (bLit)
 		{
-			glVertexAttrib4f(1, clamp01(mat.Diffuse.b + mat.Emissive.b), clamp01(mat.Diffuse.g + mat.Emissive.g),
-				clamp01(mat.Diffuse.r + mat.Emissive.r), mat.Diffuse.a);
+			glVertexAttrib4f(1, diffuse.b, diffuse.g, diffuse.r, diffuse.a);
 		}
 		else
 		{
-			glVertexAttrib4f(1, 1.0f, 1.0f, 1.0f, 1.0f);	// 法線もDIFFUSEも無ければ白
+			glVertexAttrib4f(1, 1.0f, 1.0f, 1.0f, 1.0f);	// ライティングされず頂点色も無ければ白
 		}
+	}
+
+	if (bLit)
+	{
+		glEnableVertexAttribArray(3);
+		glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, call.stride, reinterpret_cast<const void*>(12));
+	}
+	else
+	{
+		glDisableVertexAttribArray(3);
 	}
 
 	if (bTex)
@@ -295,6 +340,33 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	D3DXMatrixMultiply(&wvp, static_cast<const D3DXMATRIX*>(&call.world), static_cast<const D3DXMATRIX*>(&call.view));
 	D3DXMatrixMultiply(&wvp, &wvp, static_cast<const D3DXMATRIX*>(&call.proj));
 	glUniformMatrix4fv(g_locWVP, 1, GL_FALSE, &wvp.m[0][0]);
+	glUniformMatrix4fv(g_locWorld, 1, GL_FALSE, &call.world.m[0][0]);
+	glUniform1i(g_locLit, bLit ? 1 : 0);
+	if (bLit)
+	{
+		float dir[D3D9DrawCall::MAX_LIGHTS * 3] = {}, diffuse[D3D9DrawCall::MAX_LIGHTS * 3] = {};
+		float ambient[3] = {};
+		for (UINT i = 0; i < call.numLights; i++)
+		{
+			const D3DLIGHT9& light = call.lights[i];
+			dir[i * 3] = light.Direction.x;
+			dir[i * 3 + 1] = light.Direction.y;
+			dir[i * 3 + 2] = light.Direction.z;
+			diffuse[i * 3] = light.Diffuse.r;
+			diffuse[i * 3 + 1] = light.Diffuse.g;
+			diffuse[i * 3 + 2] = light.Diffuse.b;
+			ambient[0] += light.Ambient.r;
+			ambient[1] += light.Ambient.g;
+			ambient[2] += light.Ambient.b;
+		}
+		const D3DMATERIAL9& mat = call.material;
+		glUniform1i(g_locNumLights, static_cast<GLint>(call.numLights));
+		glUniform3fv(g_locLightDir, D3D9DrawCall::MAX_LIGHTS, dir);
+		glUniform3fv(g_locLightDiffuse, D3D9DrawCall::MAX_LIGHTS, diffuse);
+		glUniform3fv(g_locLightAmbient, 1, ambient);
+		glUniform3f(g_locMatAmbient, mat.Ambient.r, mat.Ambient.g, mat.Ambient.b);
+		glUniform3f(g_locMatEmissive, mat.Emissive.r, mat.Emissive.g, mat.Emissive.b);
+	}
 	glUniform2f(g_locScreen, static_cast<float>(call.width), static_cast<float>(call.height));
 	glUniform1i(g_loc2D, b2D ? 1 : 0);
 
