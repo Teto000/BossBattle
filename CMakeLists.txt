@@ -5,13 +5,32 @@ project(BossBattle CXX)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(SDL2 CONFIG REQUIRED)
-find_package(OpenGL REQUIRED)
+if(NOT EMSCRIPTEN)
+	find_package(SDL2 CONFIG REQUIRED)
+	find_package(OpenGL REQUIRED)
+endif()
 
 file(GLOB BOSSBATTLE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
 add_executable(BossBattle ${BOSSBATTLE_SOURCES})
 
 # ルートの自作 time.h が <time.h> を上書きするため、ルートを -I に加えない
-target_link_libraries(BossBattle PRIVATE SDL2::SDL2 OpenGL::GL)
+if(EMSCRIPTEN)
+	# SDL2はEmscriptenのport(--use-port=sdl2)を使う。GLはWebGL2(GLES3)
+	target_compile_options(BossBattle PRIVATE --use-port=sdl2)
+	target_link_options(BossBattle PRIVATE
+		--use-port=sdl2
+		-sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2
+		-sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1048576
+		"SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/data@/data"
+		"SHELL:--exclude-file *.DS_Store"
+		"SHELL:--exclude-file */data/mqo/*"
+		"SHELL:--exclude-file */data/README.md"
+		-sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=callMain
+		"SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")
+	set_property(TARGET BossBattle APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html)
+	set(CMAKE_EXECUTABLE_SUFFIX ".html")
+else()
+	target_link_libraries(BossBattle PRIVATE SDL2::SDL2 OpenGL::GL)
+endif()
 target_compile_options(BossBattle PRIVATE -Wno-invalid-source-encoding -Wno-deprecated-declarations)
 target_compile_definitions(BossBattle PRIVATE GL_SILENCE_DEPRECATION)

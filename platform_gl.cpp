@@ -8,7 +8,11 @@
 //----------------------
 // インクルード
 //----------------------
+#ifdef __EMSCRIPTEN__
+#include <GLES3/gl3.h>
+#else
 #include <OpenGL/gl3.h>
+#endif
 #include <cstdio>
 #include "renderer.h"
 
@@ -17,6 +21,13 @@
 //----------------------
 namespace
 {
+#ifdef __EMSCRIPTEN__
+	// WebGL2はGLSL ES 3.00。本体は共通で、先頭だけ切り替える
+	#define GLSL_HEADER "#version 300 es\nprecision highp float;\nprecision highp int;\n"
+#else
+	#define GLSL_HEADER "#version 330 core\n"
+#endif
+
 	GLuint g_program = 0;
 	GLuint g_vao = 0, g_vbo = 0, g_ebo = 0;
 	GLuint g_whiteTex = 0;	// テクスチャ無しの描画でもサンプラーに有効なテクスチャを持たせる
@@ -31,7 +42,7 @@ namespace
 	// uWVP・uWorldはD3Dの行ベクトル用の行列をそのまま転送するため、GLSL上では転置として読まれる。列ベクトル側に掛ける
 	// ライティングはD3D9固定機能の頂点ライティング(グーロー)。ライトの方向はワールド空間のまま使う
 	const char* VERTEX_SHADER =
-		"#version 330 core\n"
+		GLSL_HEADER
 		"layout(location = 0) in vec3 aPos;\n"
 		"layout(location = 1) in vec4 aColor;\n"
 		"layout(location = 2) in vec2 aTex;\n"
@@ -80,7 +91,7 @@ namespace
 		"}\n";
 
 	const char* FRAGMENT_SHADER =
-		"#version 330 core\n"
+		GLSL_HEADER
 		"in vec4 vColor;\n"
 		"in vec2 vTex;\n"
 		"uniform sampler2D uTex;\n"

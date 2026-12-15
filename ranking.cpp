@@ -2,6 +2,7 @@
 //
 // タイマー処理
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
@@ -148,7 +149,7 @@ CRanking *CRanking::Create()
 //=========================================
 void CRanking::Save()
 {
-	FILE*fp = fopen("data\\TEXT\\Ranking.txt", "w");	//ファイル読み込み
+	FILE*fp = fopen("data/TEXT/Ranking.txt", "w");	//ファイル読み込み
 	const int lenLine = 1024;							//1単語の最大数
 
 	if (fp != nullptr)
@@ -167,7 +168,7 @@ void CRanking::Save()
 //=========================================
 void CRanking::Load()
 {
-	FILE*fp = fopen("data\\TEXT\\Ranking.txt", "r");	//ファイル読み込み
+	FILE*fp = fopen("data/TEXT/Ranking.txt", "r");	//ファイル読み込み
 	const int lenLine = 1024;							//1単語の最大数
 	int nScore = 0;										//読み込み用の文字列
 
