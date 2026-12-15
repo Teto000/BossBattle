@@ -458,7 +458,11 @@ int main(int argc, char** argv)
 		want.freq = DUMP_AUDIO_RATE;
 		want.format = AUDIO_S16SYS;
 		want.channels = 2;
+#ifdef __EMSCRIPTEN__
+		want.samples = 2048;	//Webはメインスレッドで鳴るため音切れ対策
+#else
 		want.samples = 1024;
+#endif
 		want.callback = AudioCallback;
 		audioDevice = SDL_OpenAudioDevice(nullptr, 0, &want, &have, 0);
 		if (audioDevice != 0)

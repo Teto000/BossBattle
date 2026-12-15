@@ -24,7 +24,10 @@ if(EMSCRIPTEN)
 		"SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/data@/data"
 		"SHELL:--exclude-file *.DS_Store"
 		"SHELL:--exclude-file */data/mqo/*"
-		"SHELL:--exclude-file */data/README.md")
+		"SHELL:--exclude-file */data/README.md"
+		-sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=callMain
+		"SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")
+	set_property(TARGET BossBattle APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html)
 	set(CMAKE_EXECUTABLE_SUFFIX ".html")
 else()
 	target_link_libraries(BossBattle PRIVATE SDL2::SDL2 OpenGL::GL)
