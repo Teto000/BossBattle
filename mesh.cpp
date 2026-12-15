@@ -2,6 +2,7 @@
 //
 // ƒƒbƒVƒ…‚Ìˆ—
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
@@ -152,7 +153,7 @@ HRESULT CMesh::Init(D3DXVECTOR3 pos)
 			nCnt += 2;
 
 			//k‘Şƒ|ƒŠƒSƒ“‚Ì’Ç‰Á
-			if (X == m_nNumDivision)
+			if (X == m_nNumDivision && Z < m_nNumDivision - 1)
 			{
 				pIdx[nCnt] = (WORD)(X + Z * m_nCntVtx);
 				pIdx[nCnt + 1] = (WORD)((Z + 2) * m_nCntVtx);
