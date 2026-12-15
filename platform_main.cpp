@@ -10,7 +10,12 @@
 //----------------------
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#include <GLES3/gl3.h>
+#else
 #include <OpenGL/gl3.h>
+#endif
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -20,6 +25,7 @@
 #include "renderer.h"
 #include "mode.h"
 #include "fade.h"
+#include "application.h"
 
 //----------------------
 // 関数宣言(main.cppの本番エントリーとplatform_gl.cppの描画)
@@ -194,7 +200,7 @@ static void HookClear(DWORD flags, D3DCOLOR color, float z)
 	}
 	if (flags & D3DCLEAR_ZBUFFER)
 	{
-		glClearDepth(z);
+		glClearDepthf(z);
 		mask |= GL_DEPTH_BUFFER_BIT;
 	}
 	glDepthMask(GL_TRUE);	// 深度書き込みを止めた描画の後でもクリアできるようにする
@@ -291,6 +297,58 @@ static void HookPresent()
 	g_nFrame++;
 }
 
+#ifdef __EMSCRIPTEN__
+//================================
+// Web用ループ(rAFに載せて、時間を蓄積して1/60秒ごとにUpdateする)
+// main.cppのWinMainと同じ「Init→Update→Draw」を持つため、main.cppの流れを変えたらここも合わせる
+//================================
+namespace
+{
+	CApplication* g_pWebApp = nullptr;
+	double g_dWebLast = 0.0;
+	double g_dWebAccum = 0.0;
+	const double WEB_STEP_MS = 1000.0 / 60.0;
+	const int WEB_MAX_UPDATES = 3;	// 背景タブからの復帰などで時間が溜まっても、1回のrAFで回す更新数を抑える
+}
+
+static void WebOneFrame()
+{
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		// ESC・SDL_QUITでは終了しない(窓が無いため)。キー状態はSDL_GetKeyboardStateで読む
+	}
+
+	const double dNow = emscripten_get_now();
+	g_dWebAccum += dNow - g_dWebLast;
+	g_dWebLast = dNow;
+
+	int nUpdate = 0;
+	while (g_dWebAccum >= WEB_STEP_MS && nUpdate < WEB_MAX_UPDATES)
+	{
+		g_pWebApp->Update();
+		g_dWebAccum -= WEB_STEP_MS;
+		nUpdate++;
+	}
+	if (nUpdate == WEB_MAX_UPDATES)
+	{
+		g_dWebAccum = 0.0;
+	}
+	if (nUpdate > 0)
+	{
+		g_pWebApp->Draw();	// Presentはレンダラー経由でHookPresentが呼ばれる
+	}
+}
+
+static void RunWebLoop()
+{
+	g_pWebApp = new CApplication;
+	g_pWebApp->Init(nullptr, nullptr);
+	g_dWebLast = emscripten_get_now();
+	emscripten_set_main_loop(WebOneFrame, 0, 1);	// 戻らない
+}
+#endif
+
 //================================
 // メイン関数
 //================================
@@ -342,11 +400,18 @@ int main(int argc, char** argv)
 		return 1;
 	}
 
+#ifdef __EMSCRIPTEN__
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
+	SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 0);	// アルファ付きのキャンバスだと、クリアのアルファ0で背面が透ける
+#else
 	//WebGL2 に載る範囲に揃えるため core 3.3 を要求
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG);
+#endif
 	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16);
 
 	g_pWindow = SDL_CreateWindow("BossBattle",
@@ -407,7 +472,11 @@ int main(int argc, char** argv)
 		}
 	}
 
+#ifdef __EMSCRIPTEN__
+	RunWebLoop();
+#else
 	WinMain(nullptr, nullptr, nullptr, 1);
+#endif
 	if (audioDevice != 0)
 	{
 		SDL_CloseAudioDevice(audioDevice);
