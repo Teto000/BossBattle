@@ -16,6 +16,7 @@
 #include <cstring>
 #include <vector>
 #include "dx9_compat/dinput.h"
+#include "dx9_compat/xaudio2.h"
 #include "renderer.h"
 #include "mode.h"
 #include "fade.h"
@@ -40,6 +41,11 @@ namespace
 	bool g_bHidden = false;	// 窓を表示しない(自動確認用)
 	const char* g_pDumpPath = nullptr;	// 最終フレームをPPMで書き出す先(nullptrなら書き出さない)
 	bool g_bQuit = false;
+	const char* g_pDumpAudioPath = nullptr;	// --dump-audio: デバイスを開かず、毎フレーム分のミックス結果をWAVへ書き出す先
+	std::vector<int16_t> g_DumpAudio;
+	const int DUMP_AUDIO_RATE = 48000;
+	const int DUMP_AUDIO_FRAMES = DUMP_AUDIO_RATE / 60;	// 1フレーム(60Hz)あたりのサンプル数
+	int g_nAudioRate = DUMP_AUDIO_RATE;
 	bool g_bStartGame = false;	// --start-mode game: フェードイン後にゲーム画面へ遷移する(確認用)
 	const int START_MODE_FRAME = 60;	// タイトルのフェードイン(約50フレーム)が終わるまで待つ
 
@@ -230,10 +236,53 @@ static void HookDeleteTexture(unsigned int handle)
 }
 
 //================================
+// オーディオデバイスのコールバック(ミキサーへ丸投げする)
+//================================
+static void SDLCALL AudioCallback(void*, Uint8* pStream, int nLen)
+{
+	XAudio2Mix(reinterpret_cast<int16_t*>(pStream), nLen / 4, g_nAudioRate);
+}
+
+//================================
+// ミックス結果を44バイトヘッダー付きWAVで書き出し、統計をstderrへ出す
+//================================
+static void WriteDumpAudio(const char* pPath)
+{
+	int nPeak = 0;
+	size_t nNonZero = 0;
+	for (int16_t sample : g_DumpAudio)
+	{
+		const int nAbs = sample < 0 ? -static_cast<int>(sample) : sample;
+		nPeak = nAbs > nPeak ? nAbs : nPeak;
+		nNonZero += sample != 0 ? 1 : 0;
+	}
+	std::fprintf(stderr, "[audio] frames=%zu peak=%d nonzero=%zu\n", g_DumpAudio.size() / 2, nPeak, nNonZero);
+
+	FILE* pFile = std::fopen(pPath, "wb");
+	if (pFile == nullptr)
+	{
+		std::fprintf(stderr, "cannot open dump audio file: %s\n", pPath);
+		return;
+	}
+	const uint32_t nBytes = static_cast<uint32_t>(g_DumpAudio.size() * 2);
+	const uint32_t aHeader[] = { 0x46464952u, 36 + nBytes, 0x45564157u, 0x20746d66u, 16, 0x00020001u,
+								 static_cast<uint32_t>(DUMP_AUDIO_RATE), static_cast<uint32_t>(DUMP_AUDIO_RATE) * 4, 0x00100004u, 0x61746164u, nBytes };
+	std::fwrite(aHeader, sizeof(aHeader), 1, pFile);	// 実行環境(リトルエンディアン)のままRIFFヘッダーになる
+	std::fwrite(g_DumpAudio.data(), 1, nBytes, pFile);
+	std::fclose(pFile);
+}
+
+//================================
 // 画面表示フック
 //================================
 static void HookPresent()
 {
+	if (g_pDumpAudioPath != nullptr)
+	{
+		const size_t nOld = g_DumpAudio.size();
+		g_DumpAudio.resize(nOld + DUMP_AUDIO_FRAMES * 2);
+		XAudio2Mix(&g_DumpAudio[nOld], DUMP_AUDIO_FRAMES, DUMP_AUDIO_RATE);
+	}
 	if (g_pDumpPath != nullptr && g_nMaxFrames > 0 && g_nFrame + 1 == g_nMaxFrames)
 	{
 		DumpFrame(g_pDumpPath);
@@ -259,6 +308,10 @@ int main(int argc, char** argv)
 		{
 			g_pDumpPath = argv[i + 1];
 		}
+		else if (std::strcmp(argv[i], "--dump-audio") == 0)
+		{
+			g_pDumpAudioPath = argv[i + 1];
+		}
 		else if (std::strcmp(argv[i], "--start-mode") == 0 && std::strcmp(argv[i + 1], "game") == 0)
 		{
 			g_bStartGame = true;
@@ -275,6 +328,12 @@ int main(int argc, char** argv)
 		{
 			g_bHidden = true;
 		}
+	}
+
+	if (g_pDumpAudioPath != nullptr && g_nMaxFrames <= 0)
+	{
+		std::fprintf(stderr, "--dump-audio needs --frames: ignored\n");
+		g_pDumpAudioPath = nullptr;
 	}
 
 	if (SDL_Init(SDL_INIT_VIDEO) != 0)
@@ -325,7 +384,38 @@ int main(int argc, char** argv)
 	D3D9Hooks::Get().DecodeImage = PlatformDecodeImage;
 	D3D9Hooks::Get().DeleteTexture = HookDeleteTexture;
 
+	//窓を表示するときだけデバイスを開く(失敗しても無音で続行する)
+	SDL_AudioDeviceID audioDevice = 0;
+	if (!g_bHidden && SDL_InitSubSystem(SDL_INIT_AUDIO) == 0)
+	{
+		SDL_AudioSpec want = {};
+		SDL_AudioSpec have = {};
+		want.freq = DUMP_AUDIO_RATE;
+		want.format = AUDIO_S16SYS;
+		want.channels = 2;
+		want.samples = 1024;
+		want.callback = AudioCallback;
+		audioDevice = SDL_OpenAudioDevice(nullptr, 0, &want, &have, 0);
+		if (audioDevice != 0)
+		{
+			g_nAudioRate = have.freq;
+			SDL_PauseAudioDevice(audioDevice, 0);
+		}
+		else
+		{
+			std::fprintf(stderr, "SDL_OpenAudioDevice failed: %s\n", SDL_GetError());
+		}
+	}
+
 	WinMain(nullptr, nullptr, nullptr, 1);
+	if (audioDevice != 0)
+	{
+		SDL_CloseAudioDevice(audioDevice);
+	}
+	if (g_pDumpAudioPath != nullptr)
+	{
+		WriteDumpAudio(g_pDumpAudioPath);
+	}
 	PlatformGLCheckError("end of frames");
 
 	SDL_GL_DeleteContext(context);
