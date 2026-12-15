@@ -2,6 +2,7 @@
 //
 // プレイヤーの処理
 // Author:Teruto Sato
+// Author : Claude Code
 //
 //=============================================================
 
@@ -1092,11 +1093,11 @@ void CPlayer::HitSword()
 // 第一引数：true:== , false:!=
 // 第二引数：true:&& , false:||
 //================================
-bool CPlayer::GetOutAttack(bool equal, bool and)
+bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 {
 	if (equal)
 	{//攻撃状態なら
-		if (and)
+		if (bAnd)
 		{
 			//----------------------------
 			// 攻撃状態全部なら
@@ -1123,7 +1124,7 @@ bool CPlayer::GetOutAttack(bool equal, bool and)
 	}
 	else
 	{//攻撃状態じゃないなら
-		if (and)
+		if (bAnd)
 		{
 			//----------------------------
 			// 攻撃状態全部じゃないなら

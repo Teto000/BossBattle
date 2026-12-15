@@ -193,7 +193,21 @@ typedef const GUID& REFIID;
 #define _CrtSetDbgFlag(f) 0
 
 //=======================================
-// ウィンドウAPI(実ウィンドウは作らず、毎回WM_QUITを返す。メッセージループは1回で終わりUpdate/Drawは走らない)
+// ウィンドウAPIのフック(プラットフォーム側が差し込む。未設定なら従来のスタブ動作)
+//=======================================
+struct Win32Hooks
+{
+	BOOL (*PeekMessage)(MSG*);
+
+	static Win32Hooks& Get()
+	{
+		static Win32Hooks s_Hooks = {};
+		return s_Hooks;
+	}
+};
+
+//=======================================
+// ウィンドウAPI(実ウィンドウは作らない。PeekMessageはフック未設定なら毎回WM_QUITを返し、Update/Drawは走らない)
 // TODO: Webでの表示方式が決まったら、実ウィンドウ・メッセージループ・MessageBoxの表示を実装する
 //=======================================
 inline unsigned short RegisterClassEx(const WNDCLASSEX*) { return 1; }
@@ -209,6 +223,7 @@ inline BOOL DestroyWindow(HWND) { return TRUE; }
 inline BOOL UnregisterClass(LPCTSTR, HINSTANCE) { return TRUE; }
 inline BOOL PeekMessage(MSG* pMsg, HWND, UINT, UINT, UINT)
 {
+	if (Win32Hooks::Get().PeekMessage) return Win32Hooks::Get().PeekMessage(pMsg);
 	memset(pMsg, 0, sizeof(MSG));
 	pMsg->message = WM_QUIT;
 	return TRUE;

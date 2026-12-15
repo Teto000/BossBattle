@@ -2,6 +2,7 @@
 //
 // オブジェクトの処理
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
@@ -24,6 +25,7 @@ CObject::CObject(int nPriority)
 {
 	m_nPriority = nPriority;	//プライオリティの番号
 	m_bDeath = false;			//死亡フラグ
+	m_pNext = nullptr;			//次のオブジェクト
 
 	//-----------------------------
 	// 先頭のオブジェクトを設定

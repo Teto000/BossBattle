@@ -2,6 +2,7 @@
 //
 // カメラの処理
 // Author:Teruto Sato
+// Author : Claude Code
 //
 //===================================================
 
@@ -202,9 +203,11 @@ void CCamera::SetCamera(LPDIRECT3DDEVICE9 pDevice)
 	D3DXMatrixIdentity(&m_mtxView);
 
 	//ビューマトリックスの作成
+	D3DXVECTOR3 posV = m_worldPosV + adjustPos;
+	D3DXVECTOR3 posR = m_worldPosR + adjustPos;
 	D3DXMatrixLookAtLH(&m_mtxView,
-					   &(m_worldPosV + adjustPos),	//視点
-					   &(m_worldPosR + adjustPos),	//注視点
+					   &posV,	//視点
+					   &posR,	//注視点
 					   &m_vecU);					//上の向き
 
 	//ビューマトリックスの設定

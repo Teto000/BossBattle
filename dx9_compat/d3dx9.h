@@ -9,7 +9,13 @@
 
 #include <cmath>
 #include <cstddef>
+#include <cstdio>
+#include <cstring>
+#include <set>
+#include <string>
+#include <vector>
 #include "d3d9.h"
+#include "xfile.h"
 
 //=======================================
 // 3次元ベクトル(位置・向き・サイズ)
@@ -64,6 +70,7 @@ struct D3DXVECTOR4
 
 	D3DXVECTOR4() {}
 	D3DXVECTOR4(FLOAT fx, FLOAT fy, FLOAT fz, FLOAT fw) : x(fx), y(fy), z(fz), w(fw) {}
+	D3DXVECTOR4(const D3DXVECTOR3& xyz, FLOAT fw) : x(xyz.x), y(xyz.y), z(xyz.z), w(fw) {}
 };
 
 //=======================================
@@ -303,24 +310,74 @@ inline D3DXMATRIX* D3DXMatrixShadow(D3DXMATRIX* pOut, const D3DXVECTOR4* pLight,
 }
 
 //=======================================
-// 汎用バッファ(メッシュのマテリアル配列の入れ物)(仮実装:中身は空)
-// TODO: Xファイルのローダーを実装する際に、実データを保持する
+// 汎用バッファ(メッシュのマテリアル配列の入れ物。確保したメモリをそのまま返す)
 //=======================================
 struct ID3DXBuffer
 {
-	void* GetBufferPointer() { return nullptr; }
-	unsigned long Release() { return 0; }
+	explicit ID3DXBuffer(size_t size) : m_data(size, 0) {}
+
+	void* GetBufferPointer() { return m_data.empty() ? nullptr : &m_data[0]; }
+	DWORD GetBufferSize() { return static_cast<DWORD>(m_data.size()); }
+	unsigned long Release() { delete this; return 0; }
+
+private:
+	std::vector<unsigned char> m_data;
 };
 typedef ID3DXBuffer* LPD3DXBUFFER;
 
 //=======================================
-// メッシュ(サブセット描画と解放のみ)(仮実装:中身は空)
-// TODO: Xファイルのローダーと描画の方式が決まったら、メッシュの実体と描画を実装する
+// メッシュ(頂点・インデックスのバッファと材質ごとの描画範囲を保持。DrawSubsetとReleaseのみ)
+// deviceがnullptrまたは頂点が無ければ、DrawSubsetは何も描かない
 //=======================================
 struct ID3DXMesh
 {
-	HRESULT DrawSubset(DWORD) { return 0; }
-	unsigned long Release() { return 0; }
+	ID3DXMesh() {}
+	ID3DXMesh(LPDIRECT3DDEVICE9 pDevice, const XFileMesh& src)
+		: m_pDevice(pDevice), m_numVertices(static_cast<UINT>(src.vertices.size() / 6)),
+		  m_subsetStart(src.subsetStart), m_subsetTriangles(src.subsetTriangles)
+	{
+		if (pDevice == nullptr || src.vertices.empty() || src.indices.empty()) return;
+
+		void* p = nullptr;
+		const UINT vbBytes = static_cast<UINT>(src.vertices.size() * sizeof(float));
+		pDevice->CreateVertexBuffer(vbBytes, D3DUSAGE_WRITEONLY, FVF, D3DPOOL_MANAGED, &m_pVB, nullptr);
+		m_pVB->Lock(0, vbBytes, &p, 0);
+		std::memcpy(p, &src.vertices[0], vbBytes);
+		m_pVB->Unlock();
+
+		const UINT ibBytes = static_cast<UINT>(src.indices.size() * sizeof(unsigned short));
+		pDevice->CreateIndexBuffer(ibBytes, D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_MANAGED, &m_pIB, nullptr);
+		m_pIB->Lock(0, ibBytes, &p, 0);
+		std::memcpy(p, &src.indices[0], ibBytes);
+		m_pIB->Unlock();
+	}
+	~ID3DXMesh()
+	{
+		if (m_pVB) m_pVB->Release();
+		if (m_pIB) m_pIB->Release();
+	}
+	ID3DXMesh(const ID3DXMesh&) = delete;
+	ID3DXMesh& operator = (const ID3DXMesh&) = delete;
+
+	HRESULT DrawSubset(DWORD attrib)
+	{
+		if (m_pVB == nullptr || attrib >= m_subsetTriangles.size() || m_subsetTriangles[attrib] == 0) return S_OK;
+		m_pDevice->SetStreamSource(0, m_pVB, 0, VERTEX_STRIDE);
+		m_pDevice->SetIndices(m_pIB);
+		m_pDevice->SetFVF(FVF);
+		return m_pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, 0, m_numVertices, m_subsetStart[attrib], m_subsetTriangles[attrib]);
+	}
+	unsigned long Release() { delete this; return 0; }
+
+private:
+	static const DWORD FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
+	static const UINT VERTEX_STRIDE = 24;	// 位置+法線
+
+	LPDIRECT3DDEVICE9 m_pDevice = nullptr;
+	IDirect3DVertexBuffer9* m_pVB = nullptr;
+	IDirect3DIndexBuffer9* m_pIB = nullptr;
+	UINT m_numVertices = 0;
+	std::vector<unsigned> m_subsetStart, m_subsetTriangles;
 };
 typedef ID3DXMesh* LPD3DXMESH;
 
@@ -339,28 +396,87 @@ struct D3DXMATERIAL
 #define D3DXMESH_SYSTEMMEM 0x0100
 
 //=======================================
-// D3DXの読込・生成関数(仮実装:実ローダーは未実装のため出力をnullptrにして失敗を返す)
-// 文字列はchar・wchar_tのどちらの呼び出しも通す
-// TODO: Xファイルのローダーと画像デコードを実装し、読込・生成を成功させる
+// Xファイルからメッシュを読込(パスの\\は/に直して開く)
+// 失敗時はE_FAILと警告を返すが、呼び出し側がnullを直接使うため、材質0個の空メッシュと空バッファを返す
 //=======================================
-
-//=======================================
-// Xファイルからメッシュを読込(仮実装)
-//=======================================
-template <class CHAR_T>
-inline HRESULT D3DXLoadMeshFromX(const CHAR_T*, DWORD, LPDIRECT3DDEVICE9, LPD3DXBUFFER* ppAdjacency, LPD3DXBUFFER* ppMaterials,
+inline HRESULT D3DXLoadMeshFromX(const char* pPath, DWORD, LPDIRECT3DDEVICE9 pDevice, LPD3DXBUFFER* ppAdjacency, LPD3DXBUFFER* ppMaterials,
 	void*, DWORD* pNumMaterials, LPD3DXMESH* ppMesh)
 {
-	if (ppAdjacency) *ppAdjacency = nullptr;
-	if (ppMaterials) *ppMaterials = nullptr;
-	if (pNumMaterials) *pNumMaterials = 0;
-	if (ppMesh) *ppMesh = nullptr;
-	return E_FAIL;
+	XFileMesh src;
+	bool bLoaded = false;
+	if (pPath != nullptr)
+	{
+		std::string path(pPath);
+		for (size_t i = 0; i < path.size(); i++)
+		{
+			if (path[i] == '\\') path[i] = '/';
+		}
+		bLoaded = XFileParser::Load(path.c_str(), src);
+	}
+	if (!bLoaded)
+	{
+		std::fprintf(stderr, "x file load failed: %s\n", pPath ? pPath : "(null)");
+		src = XFileMesh();
+	}
+
+	const size_t numMat = src.materials.size();
+	ID3DXBuffer* pMatBuffer = new ID3DXBuffer(numMat * sizeof(D3DXMATERIAL));
+	D3DXMATERIAL* pMat = static_cast<D3DXMATERIAL*>(pMatBuffer->GetBufferPointer());
+	for (size_t i = 0; i < numMat; i++)
+	{
+		const XFileMaterial& m = src.materials[i];
+		D3DMATERIAL9& d = pMat[i].MatD3D;
+		const D3DCOLORVALUE diffuse = { m.diffuse[0], m.diffuse[1], m.diffuse[2], m.diffuse[3] };
+		const D3DCOLORVALUE specular = { m.specular[0], m.specular[1], m.specular[2], 1.0f };
+		const D3DCOLORVALUE emissive = { m.emissive[0], m.emissive[1], m.emissive[2], 1.0f };
+		d.Diffuse = d.Ambient = diffuse;	// D3DXはAmbientにDiffuseを入れる
+		d.Specular = specular;
+		d.Emissive = emissive;
+		d.Power = m.power;
+		pMat[i].pTextureFilename = nullptr;
+	}
+
+	if (ppAdjacency) *ppAdjacency = new ID3DXBuffer(0);
+	if (ppMaterials) *ppMaterials = pMatBuffer;
+	else pMatBuffer->Release();
+	if (pNumMaterials) *pNumMaterials = static_cast<DWORD>(numMat);
+	if (ppMesh) *ppMesh = new ID3DXMesh(pDevice, src);
+	return bLoaded ? S_OK : E_FAIL;
+}
+
+// char以外の文字列は未対応(空メッシュで失敗)
+template <class CHAR_T>
+inline HRESULT D3DXLoadMeshFromX(const CHAR_T*, DWORD flags, LPDIRECT3DDEVICE9 pDevice, LPD3DXBUFFER* ppAdjacency, LPD3DXBUFFER* ppMaterials,
+	void* pEffect, DWORD* pNumMaterials, LPD3DXMESH* ppMesh)
+{
+	return D3DXLoadMeshFromX(static_cast<const char*>(nullptr), flags, pDevice, ppAdjacency, ppMaterials, pEffect, pNumMaterials, ppMesh);
 }
 
 //=======================================
-// 画像ファイルからテクスチャを生成(仮実装)
+// 画像ファイルからテクスチャを生成(char版のみ。デコードはD3D9Hooks::DecodeImageに任せる)
+// 同じパスの失敗は呼び出し側が毎フレーム再試行するため、警告は1回だけ出す
 //=======================================
+inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const char* pPath, LPDIRECT3DTEXTURE9* ppTexture)
+{
+	if (ppTexture) *ppTexture = nullptr;
+
+	int w = 0, h = 0;
+	std::vector<unsigned char> rgba;
+	if (pPath == nullptr || !D3D9Hooks::Get().DecodeImage || !D3D9Hooks::Get().DecodeImage(pPath, w, h, rgba))
+	{
+		static std::set<std::string> s_warned;
+		if (pPath != nullptr && s_warned.insert(pPath).second)
+		{
+			std::fprintf(stderr, "texture load failed: %s\n", pPath);
+		}
+		return E_FAIL;
+	}
+
+	if (ppTexture) *ppTexture = new IDirect3DTexture9(w, h, rgba);
+	return S_OK;
+}
+
+// wchar_t版は未対応(常に失敗)
 template <class CHAR_T>
 inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const CHAR_T*, LPDIRECT3DTEXTURE9* ppTexture)
 {

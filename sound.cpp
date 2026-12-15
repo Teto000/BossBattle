@@ -2,6 +2,7 @@
 //
 // サウンド処理
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
@@ -16,17 +17,17 @@
 CSound::SOUNDPARAM g_aParam[CSound::SOUND_LABEL_MAX] =
 {
 	/* ↓ BGM ↓ */
-	{ "data/BGM/基地出撃５分前.wav", -1 },			//タイトル
-	{ "data/BGM/The_End_of_Destruction.wav", -1 },	//ゲーム
-	{ "data/BGM/勝利のテーマ.wav", -1 },			//リザルト
+	{ "data/BGM/bgm_title.wav", -1 },			//タイトル
+	{ "data/BGM/bgm_game.wav", -1 },	//ゲーム
+	{ "data/BGM/bgm_result.wav", -1 },			//リザルト
 
 	/*↓ SE ↓*/
-	{ "data/SE/刀がぶつかる音_2.wav", 0 },			// 決定
-	{ "data/SE/風切り音（軽）-_1_.wav", 0 },		// 斬撃
-	{ "data/SE/ロボットを殴る1.wav", 0 },			// 攻撃命中
-	{ "data/SE/ロボットを強く殴る1.wav", 0 },		// クリティカル
-	{ "data/SE/決定ボタンを押す16.wav", 0 },		// ブレイク
-	{ "data/SE/爆発2.wav", 0 },						// 爆発
+	{ "data/SE/se_decide.wav", 0 },			// 決定
+	{ "data/SE/se_slash.wav", 0 },		// 斬撃
+	{ "data/SE/se_hit.wav", 0 },			// 攻撃命中
+	{ "data/SE/se_critical.wav", 0 },		// クリティカル
+	{ "data/SE/se_break.wav", 0 },		// ブレイク
+	{ "data/SE/se_explosion.wav", 0 },						// 爆発
 };
 
 //------------------------

@@ -2,6 +2,7 @@
 //
 // ƒ‚ƒfƒ‹‚Ìˆ—
 // Author:Teruto Sato
+// Author : Claude Code
 //
 //===================================================
 
@@ -32,10 +33,7 @@ CModel::CModel()
 	
 	for (int i = 0; i < nMaxLine; i++)
 	{
-		if (m_pLine[i])
-		{
-			m_pLine[i] = nullptr;
-		}
+		m_pLine[i] = nullptr;
 	}
 }
 

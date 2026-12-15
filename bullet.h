@@ -2,6 +2,7 @@
 //
 // バレットヘッダー
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //=============================================
 #ifndef _BULLET_H_
@@ -38,7 +39,7 @@ public:
 	//---------------------
 	// 静的メンバ関数
 	//---------------------
-	static CBullet* CBullet::Create(D3DXVECTOR3 pos);
+	static CBullet* Create(D3DXVECTOR3 pos);
 
 private:
 	//---------------------
