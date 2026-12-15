@@ -3,6 +3,7 @@
 // ジョイパッドの処理
 // Author : Koduna Hirohito
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
@@ -10,7 +11,7 @@
 // インクルード
 //---------------------------
 #include <assert.h>
-#include <d3dx9.h>
+#include "dx9_compat/d3dx9.h"
 #include "input_joypad.h"
 
 //---------------------------

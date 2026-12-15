@@ -3,22 +3,17 @@
 // ジョイパッドヘッダー
 // Author: Koduna Hirohito
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 #ifndef _INPUT_JOYPAD_H_
 #define _INPUT_JOYPAD_H_	
 
 //--------------------------------
-// ライブラリのリンク 
-//--------------------------------
-#pragma comment(lib,"dxguid.lib")		//DirectXコンポーネント(部品)に使用
-#pragma comment(lib,"xinput.lib")		//入力処理に必要（ジョイパット）
-
-//--------------------------------
 // インクルード
 //--------------------------------
 #define DIRECTINPUT_VERSION (0x0800)		//ビルド時の警告対処用マクロ
-#include <Xinput.h>		//ジョイパッド処理に必要
+#include "dx9_compat/xinput.h"
 
 //--------------------------------
 // マクロ定義
