@@ -1,6 +1,6 @@
 //===================================================
 //
-// mac用エントリーポイント(段階2: WinMainを起動しタイトル画面を回す。頂点色とテクスチャを描画する)
+// mac用エントリーポイント(段階4: WinMainを起動しキーボード入力を渡す。頂点色とテクスチャを描画する)
 // Author : Claude Code
 //
 //===================================================
@@ -15,6 +15,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include "dx9_compat/dinput.h"
 #include "renderer.h"
 #include "mode.h"
 #include "fade.h"
@@ -41,6 +42,45 @@ namespace
 	bool g_bQuit = false;
 	bool g_bStartGame = false;	// --start-mode game: フェードイン後にゲーム画面へ遷移する(確認用)
 	const int START_MODE_FRAME = 60;	// タイトルのフェードイン(約50フレーム)が終わるまで待つ
+
+	// SDLスキャンコードとDIKの対応。pNameは--press-keyで指定できるキー(使用中の19種)だけ付ける
+	struct KeyMap
+	{
+		SDL_Scancode scancode;
+		unsigned char dik;
+		const char* pName;
+	};
+	const KeyMap KEY_MAP[] =
+	{
+		{ SDL_SCANCODE_W, 0x11, "W" }, { SDL_SCANCODE_A, 0x1E, "A" }, { SDL_SCANCODE_S, 0x1F, "S" }, { SDL_SCANCODE_D, 0x20, "D" },
+		{ SDL_SCANCODE_Q, 0x10, "Q" }, { SDL_SCANCODE_E, 0x12, "E" }, { SDL_SCANCODE_Y, 0x15, "Y" }, { SDL_SCANCODE_B, 0x30, "B" },
+		{ SDL_SCANCODE_U, 0x16, "U" }, { SDL_SCANCODE_I, 0x17, "I" }, { SDL_SCANCODE_O, 0x18, "O" }, { SDL_SCANCODE_P, 0x19, "P" },
+		{ SDL_SCANCODE_SPACE, 0x39, "SPACE" }, { SDL_SCANCODE_RETURN, 0x1C, "RETURN" }, { SDL_SCANCODE_LSHIFT, 0x2A, "LSHIFT" },
+		{ SDL_SCANCODE_1, 0x02, "1" }, { SDL_SCANCODE_2, 0x03, "2" }, { SDL_SCANCODE_3, 0x04, "3" }, { SDL_SCANCODE_F4, 0x3E, "F4" },
+		// 以下は「任意キー」(チュートリアル・リザルト)用
+		{ SDL_SCANCODE_C, 0x2E, nullptr }, { SDL_SCANCODE_F, 0x21, nullptr }, { SDL_SCANCODE_G, 0x22, nullptr }, { SDL_SCANCODE_H, 0x23, nullptr },
+		{ SDL_SCANCODE_J, 0x24, nullptr }, { SDL_SCANCODE_K, 0x25, nullptr }, { SDL_SCANCODE_L, 0x26, nullptr }, { SDL_SCANCODE_M, 0x32, nullptr },
+		{ SDL_SCANCODE_N, 0x31, nullptr }, { SDL_SCANCODE_R, 0x13, nullptr }, { SDL_SCANCODE_T, 0x14, nullptr }, { SDL_SCANCODE_V, 0x2F, nullptr },
+		{ SDL_SCANCODE_X, 0x2D, nullptr }, { SDL_SCANCODE_Z, 0x2C, nullptr },
+		{ SDL_SCANCODE_4, 0x05, nullptr }, { SDL_SCANCODE_5, 0x06, nullptr }, { SDL_SCANCODE_6, 0x07, nullptr }, { SDL_SCANCODE_7, 0x08, nullptr },
+		{ SDL_SCANCODE_8, 0x09, nullptr }, { SDL_SCANCODE_9, 0x0A, nullptr }, { SDL_SCANCODE_0, 0x0B, nullptr },
+		{ SDL_SCANCODE_ESCAPE, 0x01, nullptr }, { SDL_SCANCODE_BACKSPACE, 0x0E, nullptr }, { SDL_SCANCODE_TAB, 0x0F, nullptr },
+		{ SDL_SCANCODE_RSHIFT, 0x36, nullptr }, { SDL_SCANCODE_LCTRL, 0x1D, nullptr }, { SDL_SCANCODE_RCTRL, 0x9D, nullptr },
+		{ SDL_SCANCODE_LALT, 0x38, nullptr }, { SDL_SCANCODE_RALT, 0xB8, nullptr },
+		{ SDL_SCANCODE_UP, 0xC8, nullptr }, { SDL_SCANCODE_DOWN, 0xD0, nullptr }, { SDL_SCANCODE_LEFT, 0xCB, nullptr }, { SDL_SCANCODE_RIGHT, 0xCD, nullptr },
+		{ SDL_SCANCODE_F1, 0x3B, nullptr }, { SDL_SCANCODE_F2, 0x3C, nullptr }, { SDL_SCANCODE_F3, 0x3D, nullptr },
+		{ SDL_SCANCODE_F5, 0x3F, nullptr }, { SDL_SCANCODE_F6, 0x40, nullptr }, { SDL_SCANCODE_F7, 0x41, nullptr }, { SDL_SCANCODE_F8, 0x42, nullptr },
+		{ SDL_SCANCODE_F9, 0x43, nullptr }, { SDL_SCANCODE_F10, 0x44, nullptr }, { SDL_SCANCODE_F11, 0x57, nullptr }, { SDL_SCANCODE_F12, 0x58, nullptr },
+	};
+
+	// --press-key: 開始～終了フレーム(両端含む)の間、dikを押下中として扱う(確認用)
+	struct PressKey
+	{
+		unsigned char dik;
+		int nStart;
+		int nEnd;
+	};
+	std::vector<PressKey> g_PressKeys;
 }
 
 //================================
@@ -79,6 +119,59 @@ static BOOL HookPeekMessage(MSG* pMsg)
 		SDL_Delay(1);	// 待機中にCPUを使い切らない
 	}
 	return FALSE;
+}
+
+//================================
+// キー状態フック(SDLの実キーと--press-keyの注入をDIKの256要素へ変換する)
+//================================
+static void HookGetKeyboardState(unsigned char* keys256)
+{
+	const Uint8* pState = SDL_GetKeyboardState(nullptr);
+	for (const KeyMap& map : KEY_MAP)
+	{
+		if (pState[map.scancode])
+		{
+			keys256[map.dik] = 0x80;
+		}
+	}
+	for (const PressKey& key : g_PressKeys)
+	{
+		if (key.nStart <= g_nFrame && g_nFrame <= key.nEnd)
+		{
+			keys256[key.dik] = 0x80;
+		}
+	}
+}
+
+//================================
+// --press-key の値(名前@開始[-終了])を解析して登録する
+//================================
+static void AddPressKey(const char* pArg)
+{
+	const char* pAt = std::strchr(pArg, '@');
+	const KeyMap* pFound = nullptr;
+	if (pAt != nullptr)
+	{
+		for (const KeyMap& map : KEY_MAP)
+		{
+			if (map.pName != nullptr && std::strlen(map.pName) == static_cast<size_t>(pAt - pArg)
+				&& std::strncmp(map.pName, pArg, pAt - pArg) == 0)
+			{
+				pFound = &map;
+				break;
+			}
+		}
+	}
+	if (pFound == nullptr)
+	{
+		std::fprintf(stderr, "--press-key: unknown key or bad format: %s\n", pArg);
+		return;
+	}
+
+	char* pEnd = nullptr;
+	PressKey key = { pFound->dik, static_cast<int>(std::strtol(pAt + 1, &pEnd, 10)), 0 };
+	key.nEnd = (*pEnd == '-') ? static_cast<int>(std::strtol(pEnd + 1, nullptr, 10)) : key.nStart;
+	g_PressKeys.push_back(key);
 }
 
 //================================
@@ -170,6 +263,10 @@ int main(int argc, char** argv)
 		{
 			g_bStartGame = true;
 		}
+		else if (std::strcmp(argv[i], "--press-key") == 0)
+		{
+			AddPressKey(argv[i + 1]);
+		}
 	}
 
 	for (int i = 1; i < argc; i++)
@@ -221,6 +318,7 @@ int main(int argc, char** argv)
 	PlatformGLCheckError("init");
 
 	Win32Hooks::Get().PeekMessage = HookPeekMessage;
+	DInputHooks::Get().GetKeyboardState = HookGetKeyboardState;
 	D3D9Hooks::Get().Clear = HookClear;
 	D3D9Hooks::Get().Present = HookPresent;
 	D3D9Hooks::Get().Draw = PlatformGLDraw;

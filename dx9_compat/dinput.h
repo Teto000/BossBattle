@@ -1,6 +1,6 @@
 //===================================================
 //
-// DirectInput互換ヘッダー(SDK非依存・キー未押下を返すスタブ)
+// DirectInput互換ヘッダー(SDK非依存・キー状態はフック経由)
 // Author : Claude Code
 //
 //===================================================
@@ -52,8 +52,22 @@ const DIDATAFORMAT c_dfDIKeyboard = {};
 #define DIK_SPACE 0x39
 
 //=======================================
-// 入力デバイス(全メソッド成功・キー未押下)
-// TODO: 入力の方式(Webのキーボード入力等)が決まったら、実際のキー状態を返す
+// キー状態のフック(プラットフォーム側が差し込む。未設定ならキー未押下)
+// 配列はDIK_*を添字にした256要素で、押下中は0x80を立てる
+//=======================================
+struct DInputHooks
+{
+	void (*GetKeyboardState)(unsigned char* keys256);
+
+	static DInputHooks& Get()
+	{
+		static DInputHooks s_Hooks = {};
+		return s_Hooks;
+	}
+};
+
+//=======================================
+// 入力デバイス(全メソッド成功。デバイスはキーボードだけなのでGUIDは見ない)
 //=======================================
 struct IDirectInputDevice8
 {
@@ -64,6 +78,10 @@ struct IDirectInputDevice8
 	HRESULT GetDeviceState(DWORD cbData, void* lpvData)
 	{
 		memset(lpvData, 0, cbData);
+		if (DInputHooks::Get().GetKeyboardState != nullptr && cbData == 256)
+		{
+			DInputHooks::Get().GetKeyboardState(static_cast<unsigned char*>(lpvData));
+		}
 		return S_OK;
 	}
 	DWORD Release() { return 0; }
