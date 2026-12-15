@@ -2,6 +2,7 @@
 //
 // レンダリングヘッダー
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 #ifndef _RENDERER_H_
@@ -10,8 +11,8 @@
 //--------------------
 // インクルード
 //--------------------
-#include <tchar.h> // _T
-#include <d3dx9.h>
+#include "dx9_compat/win32.h"
+#include "dx9_compat/d3dx9.h"
 
 //--------------------
 // 前方宣言

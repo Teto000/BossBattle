@@ -2,22 +2,21 @@
 //
 // メイン
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
 //***************************************************
 // インクルード
 //***************************************************
-#include <Windows.h>
-#include <tchar.h> // _T
-#include <d3dx9.h>
+#include "dx9_compat/win32.h"
+#include "dx9_compat/d3dx9.h"
 #include "main.h"
 #include "renderer.h"
 #include "application.h"
 
 //メモリリークのチェック
 #define _CRTDBG_MAP_ALLOC
-#include <crtdbg.h>
 
 //------------------------
 // グローバル変数

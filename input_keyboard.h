@@ -2,22 +2,17 @@
 //
 // キーボードヘッダー
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 #ifndef _INPUT_KEYBORD_H_
 #define _INPUT_KEYBOARD_H_	
 
 //--------------------------------
-// ライブラリのリンク 
-//--------------------------------
-#pragma comment(lib,"dxguid.lib")		//DirectXコンポーネント(部品)に使用
-#pragma comment(lib,"dinput8.lib")		//入力処理に必要 (キーボード)
-
-//--------------------------------
 // インクルード
 //--------------------------------
 #define DIRECTINPUT_VERSION (0x0800)		//ビルド時の警告対処用マクロ
-#include <dinput.h>
+#include "dx9_compat/dinput.h"
 
 //--------------------------------
 // マクロ定義

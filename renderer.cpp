@@ -2,15 +2,14 @@
 //
 // レンダリングの処理
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 
 //--------------------
 // インクルード
 //--------------------
-#include <Windows.h>
-#include <tchar.h> // _T
-#include <d3dx9.h>
+#include "dx9_compat/d3dx9.h"
 #include <assert.h>
 #include "renderer.h"
 #include "main.h"

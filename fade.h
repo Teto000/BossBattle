@@ -2,6 +2,7 @@
 //
 // フェードヘッダー
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
 #ifndef _FADE_H_
@@ -10,7 +11,7 @@
 //-------------------------------
 // インクルード
 //--------------------------------
-#include <d3dx9.h>
+#include "dx9_compat/d3dx9.h"
 #include "object.h"
 #include "mode.h"
 #include "object2d.h"
