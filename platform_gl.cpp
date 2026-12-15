@@ -1,6 +1,6 @@
 //===================================================
 //
-// mac用OpenGL描画(段階2.5: 頂点色・テクスチャ・平行光の頂点ライティングのD3D9描画をGL 3.3 coreで再現する)
+// mac用OpenGL描画(頂点色・テクスチャ・平行光の頂点ライティングのD3D9描画をGL 3.3 coreで再現する)
 // Author : Claude Code
 //
 //===================================================
@@ -21,7 +21,7 @@ namespace
 	GLuint g_vao = 0, g_vbo = 0, g_ebo = 0;
 	GLuint g_whiteTex = 0;	// テクスチャ無しの描画でもサンプラーに有効なテクスチャを持たせる
 	GLint g_locWVP = -1, g_locScreen = -1, g_loc2D = -1;
-		GLint g_locUseTex = -1, g_locAlphaTest = -1, g_locAlphaRef = -1;
+	GLint g_locUseTex = -1, g_locAlphaTest = -1, g_locAlphaRef = -1;
 	GLint g_locWorld = -1, g_locLit = -1, g_locNumLights = -1, g_locLightDir = -1, g_locLightDiffuse = -1;
 	GLint g_locLightAmbient = -1, g_locMatAmbient = -1, g_locMatEmissive = -1;
 	bool g_bWarnedBaseVertex = false;

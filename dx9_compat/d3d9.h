@@ -279,8 +279,7 @@ inline IDirect3DTexture9::~IDirect3DTexture9()
 }
 
 //=======================================
-// デバイス(描画は行わず成功を返す。行列とマテリアルだけ保存する)
-// TODO: 実描画の方式(OpenGL/WebGL等)が決まったら、描画・状態設定と頂点/インデックスバッファの描画を実装する
+// デバイス(描画状態を保持し、D3D9Hooksへ渡す。フック未設定なら何もしない)
 //=======================================
 struct IDirect3DDevice9
 {
@@ -288,7 +287,7 @@ struct IDirect3DDevice9
 	{
 		for (int i = 0; i < 4; i++)
 			for (int j = 0; j < 4; j++)
-					m_mtxWorld.m[i][j] = m_mtxView.m[i][j] = m_mtxProj.m[i][j] = (i == j) ? 1.0f : 0.0f;
+				m_mtxWorld.m[i][j] = m_mtxView.m[i][j] = m_mtxProj.m[i][j] = (i == j) ? 1.0f : 0.0f;
 
 		// D3D9の既定値(使うものだけ)
 		m_renderState[D3DRS_ZENABLE] = TRUE;
