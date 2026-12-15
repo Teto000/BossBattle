@@ -2,6 +2,7 @@
 //
 // 軌跡の処理
 // Author:Teruto Sato
+// Author : Claude Code
 //
 //===================================================
 
@@ -152,7 +153,8 @@ void COrbit::Update()
 	pVtx[1].col = m_initCol;	//色の設定
 
 	//親モデルの原点の座標を代入
-	D3DXVec3TransformCoord(&m_worldPos, &D3DXVECTOR3(0.0f, -20.0f, 0.0f), &m_pMtxParent);
+	D3DXVECTOR3 originPos(0.0f, -20.0f, 0.0f);
+	D3DXVec3TransformCoord(&m_worldPos, &originPos, &m_pMtxParent);
 	pVtx[0].pos = m_worldPos;	//座標の設定
 
 	//色の設定

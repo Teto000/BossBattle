@@ -2,10 +2,11 @@
 //
 // タイマーヘッダー
 // Author : Sato Teruto
+// Author : Claude Code
 //
 //===================================================
-#ifndef _TIME_H_
-#define _TIME_H_	//二重インクルード防止
+#ifndef _CTIME_CLASS_H_
+#define _CTIME_CLASS_H_	//二重インクルード防止
 
 //-------------------------------
 // インクルード

@@ -2,6 +2,7 @@
 //
 // プレイヤーヘッダー
 // Author:Teruto Sato
+// Author : Claude Code
 //
 //===================================================
 #ifndef _PLAYER_H_
@@ -158,7 +159,7 @@ private:
 	void EnhanceAttack();		//攻撃を強化する処理
 	void Attack();				//攻撃処理
 	void HitSword();			//剣が当たった処理
-	bool GetOutAttack(bool equal, bool and);	//攻撃状態かどうかを返す
+	bool GetOutAttack(bool equal, bool bAnd);	//攻撃状態かどうかを返す
 
 	void SetModel();											//モデルの設定
 	void GetFileMotion();										//ファイルを使ったモーションの取得
