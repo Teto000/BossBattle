@@ -60,10 +60,11 @@
 	window.onerror = function (msg) { console.error(msg); };
 	startEl.addEventListener('click', start);
 
-	// ゲームで使うキーだけページ操作(スクロール等)を止める。F5・F12・Ctrl/Cmd系は止めない
+	// スクロールやフォーカス移動を起こすキーを止める。F5・F12・Ctrl/Cmd系は止めない
 	var gameKeys = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Tab',
 		'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyZ', 'KeyX', 'KeyC', 'KeyR', 'ShiftLeft', 'ShiftRight'];
 	window.addEventListener('keydown', function (e) {
+		if (!panelEl.classList.contains('hidden')) { return; }	// 開始前は Tab・Enter・Space でボタンを操作できるようにする
 		if (e.ctrlKey || e.metaKey || e.altKey) { return; }
 		if (gameKeys.indexOf(e.code) >= 0) { e.preventDefault(); }
 	});

@@ -98,7 +98,7 @@ cd build/web && python3 -m http.server 8080
 
 従来どおり `BossBattle.sln` / `BossBattle.vcxproj` でビルドします(プラットフォームツールセットは v140)。DirectX SDK は不要です(`dx9_compat/` の互換ヘッダーを使うため)。
 
-Windows での実ビルドは未確認です(mac と Web のみ確認しています)。
+Windows での実ビルドは未確認です(mac と Web のみ確認しています)。互換ヘッダーの描画・入力・音はフックが未実装のため、Windows では動作しない見込みです(未確認)。
 
 ## ディレクトリ構成
 
@@ -113,7 +113,6 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 | `third_party/` | 外部ライブラリ(`stb_image.h`)。出典は `third_party/README.md` |
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング。音源の元ファイル名は `data/README.md` |
 | `CMakeLists.txt` | mac / Web 用のビルド定義 |
-| `docs/` | 設計・作業のメモ |
 
 ## 既知の制約
 
