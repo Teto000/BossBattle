@@ -29,7 +29,7 @@
 #include "hp.h"
 #include "stage.h"
 #include "item.h"
-#include "ui/timer/time.h"
+#include "timer.h"
 #include "bg.h"
 
 //------------------------

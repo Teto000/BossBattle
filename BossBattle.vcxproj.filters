@@ -179,7 +179,7 @@
     <ClCompile Include="src\game\item.cpp">
       <Filter>Main\Object\Billboard</Filter>
     </ClCompile>
-    <ClCompile Include="src\ui\timer\time.cpp">
+    <ClCompile Include="src\ui\timer.cpp">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClCompile>
     <ClCompile Include="src\camera\camera.cpp">
@@ -325,7 +325,7 @@
     <ClInclude Include="src\game\item.h">
       <Filter>Main\Object\Billboard</Filter>
     </ClInclude>
-    <ClInclude Include="src\ui\timer\time.h">
+    <ClInclude Include="src\ui\timer.h">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClInclude>
     <ClInclude Include="src\camera\camera.h">

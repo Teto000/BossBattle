@@ -86,7 +86,7 @@
     <ClCompile>
       <PrecompiledHeader>
       </PrecompiledHeader>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level4</WarningLevel>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -113,7 +113,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level4</WarningLevel>
       <PrecompiledHeader>
       </PrecompiledHeader>
@@ -194,7 +194,7 @@
     <ClCompile Include="src\core\sound.cpp" />
     <ClCompile Include="src\game\stage.cpp" />
     <ClCompile Include="src\core\texture.cpp" />
-    <ClCompile Include="src\ui\timer\time.cpp" />
+    <ClCompile Include="src\ui\timer.cpp" />
     <ClCompile Include="src\scene\title.cpp" />
     <ClCompile Include="src\scene\tutoral.cpp" />
     <ClCompile Include="src\core\utility.cpp" />
@@ -250,7 +250,7 @@
     <ClInclude Include="src\core\sound.h" />
     <ClInclude Include="src\game\stage.h" />
     <ClInclude Include="src\core\texture.h" />
-    <ClInclude Include="src\ui\timer\time.h" />
+    <ClInclude Include="src\ui\timer.h" />
     <ClInclude Include="src\scene\title.h" />
     <ClInclude Include="src\scene\tutorial.h" />
     <ClInclude Include="src\core\utility.h" />

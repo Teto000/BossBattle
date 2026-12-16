@@ -13,8 +13,7 @@ endif()
 file(GLOB_RECURSE BOSSBATTLE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 add_executable(BossBattle ${BOSSBATTLE_SOURCES})
 
-# 自作の src/ui/timer/time.h が <time.h> を上書きするため、そのフォルダは -I に加えない(src/ からの "ui/timer/time.h" で参照する)
-# ルートは dx9_compat/ と third_party/ の参照用
+# ルートは dx9_compat/ と third_party/ の参照用(<time.h> を上書きしないよう、自作は timer.h にしている)
 set(BB_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_include_directories(BossBattle PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR} ${BB_SRC}

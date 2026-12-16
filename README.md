@@ -110,7 +110,7 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 | `src/camera/` | カメラ |
 | `src/object/` | 描画オブジェクトの基底・メッシュ・モデル・モーションなど |
 | `src/game/` | プレイヤー・敵・弾・アイテム・ステージ・背景 |
-| `src/ui/` | HP・ゲージ・数字・コンボ・ダメージ・メッセージ。`timer/` は自作 `time.h` を `<time.h>` と区別するため別フォルダ |
+| `src/ui/` | HP・ゲージ・数字・コンボ・ダメージ・メッセージ・タイマー |
 | `dx9_compat/` | DirectX 9・DirectInput・XAudio2・XInput・Win32 の互換ヘッダー(SDL・GL・stb は含まない) |
 | `src/platform/platform_main.cpp` | 起動処理・ウィンドウ・入力・音声・Web 用ループ |
 | `src/platform/platform_gl.cpp` | OpenGL(Web では WebGL2)による描画の実装 |
