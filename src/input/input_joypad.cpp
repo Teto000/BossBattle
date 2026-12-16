@@ -349,56 +349,11 @@ D3DXVECTOR3 CInputJoypad::Stick(CInputJoypad::JOYKEY Key, int nPlayer)
 }
 
 //--------------------------------------------------
-// ジョイパット（トリガーペダル）処理
-//--------------------------------------------------
-int CInputJoypad::TriggerPedal(CInputJoypad::JOYKEY Key, int nPlayer)
-{
-	int nJoypadTriggerPedal = 0;
-
-	switch (Key)
-	{
-	case CInputJoypad::JOYKEY_LEFT_TRIGGER:
-		nJoypadTriggerPedal = m_Joypad.JoyKeyState[nPlayer].Gamepad.bLeftTrigger;
-		break;
-	case CInputJoypad::JOYKEY_RIGHT_TRIGGER:
-		nJoypadTriggerPedal = m_Joypad.JoyKeyState[nPlayer].Gamepad.bRightTrigger;
-		break;
-	}
-
-	return nJoypadTriggerPedal;
-}
-
-//--------------------------------------------------
-// コントローラーの振動制御
-//--------------------------------------------------
-void CInputJoypad::Vibration(int nTime, WORD nStrength, int nPlayer)
-{
-	m_Joypad.nTime[nPlayer] = nTime;				// 振動持続時間
-	m_Joypad.nStrength[nPlayer] = nStrength;		// 振動の強さ
-}
-
-//--------------------------------------------------
 // ジョイパッドの使用されているか返す処理
 //--------------------------------------------------
 bool CInputJoypad::IsJoyPadUse(int nPlayer)
 {
 	return m_Joypad.bUseJoyPad[nPlayer];
-}
-
-//--------------------------------------------------
-// ジョイパッドのスティックのトリガー処理(プレイヤー指定なし)
-//--------------------------------------------------
-bool CInputJoypad::StickTrigger(CInputJoypad::JOYKEY Stick, CInputJoypad::JOYKEY Key)
-{
-	for (int i = 0; i < PLAYER_MAX; i++)
-	{
-		if (IdxStickTrigger(Stick, Key, i))
-		{// 誰かが指定のスティックを指定の方向に倒した
-			return true;
-		}
-	}
-
-	return false;
 }
 
 //--------------------------------------------------

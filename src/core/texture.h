@@ -63,7 +63,6 @@ public:
 	~CTexture();	// デストラクタ
 
 public: /* メンバ関数 */
-	void LoadAll();										// 全ての読み込み
 	void Load(TEXTURE inTexture);						// 指定の読み込み
 	void ReleaseAll();									// 全ての破棄
 	void Release(TEXTURE inTexture);					// 指定の破棄

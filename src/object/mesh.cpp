@@ -63,9 +63,6 @@ CMesh::~CMesh()
 //=======================
 HRESULT CMesh::Init(D3DXVECTOR3 pos)
 {
-	//時刻をもとにしたランダムな値を生成
-	//srand((unsigned int)time(NULL));
-
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
 
 	//----------------------------------
@@ -270,103 +267,6 @@ void CMesh::Draw()
 //==================================
 void CMesh::CollisionMesh()
 {
-	/*//インデックスバッファのロック
-	WORD* pIdx;
-	m_pIdxBuff->Lock(0, 0, (void**)&pIdx, 0);
-
-	//頂点バッファをロックし、頂点情報へのポインタを取得
-	VERTEX_3D*pVtx;
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	//--------------------------
-	// 頂点の位置を取得
-	//--------------------------
-	for (int nCnt = 0; nCnt < m_nNumIndex; nCnt++)
-	{//インデックス数分回す
-		m_VtxPos[nCnt] = pVtx[pIdx[nCnt]].pos;
-	}
-
-	//--------------------------
-	// 色の初期化
-	//--------------------------
-	for (int nCnt = 0; nCnt < m_nNumVtx; nCnt++)
-	{//頂点数分回す
-		//通常の色にする
-		pVtx[nCnt].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
-	}
-
-	//------------------------------------
-	// プレイヤーがいるポリゴンを求める
-	//------------------------------------
-	//プレイヤーの位置を取得
-	D3DXVECTOR3 playerPos = CGame::GetPlayer()->GetPosition();
-
-	for (int nNumIdx = 0; nNumIdx < (m_nNumIndex - 2); nNumIdx++)
-	{
-		//ポリゴンの頂点の位置を取得
-		D3DXVECTOR3 P1 = m_VtxPos[nNumIdx + 0];
-		D3DXVECTOR3 P2 = m_VtxPos[nNumIdx + 1];
-		D3DXVECTOR3 P3 = m_VtxPos[nNumIdx + 2];
-
-		//縮退ポリゴンの除外
-		if (P1 == P2 || P2 == P3 || P3 == P1)
-		{
-			nNumIdx++;
-			continue;
-		}
-
-		//ポリゴンの頂点同士のベクトルの計算
-		D3DXVECTOR3 vecA = P2 - P1;
-		D3DXVECTOR3 vecB = P3 - P2;
-		D3DXVECTOR3 vecC = P1 - P3;
-
-		//プレイヤーと頂点のベクトルの計算
-		D3DXVECTOR3 vec1 = playerPos - P1;
-		D3DXVECTOR3 vec2 = playerPos - P2;
-		D3DXVECTOR3 vec3 = playerPos - P3;
-
-		//外積計算の式変数
-		float a = vecA.x * vec1.z - vecA.z * vec1.x;
-		float b = vecB.x * vec2.z - vecB.z * vec2.x;
-		float c = vecC.x * vec3.z - vecC.z * vec3.x;
-
-		//外積計算(2次元)
-		if ((a * b >= 0) && (b * c >= 0) && (c * a >= 0))
-		{//3つのベクトルの内側にある(外積が全て+)なら
-			//赤色にする
-			/*pVtx[pIdx[nNumIdx + 0]].col = D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f);
-			pVtx[pIdx[nNumIdx + 1]].col = D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f);
-			pVtx[pIdx[nNumIdx + 2]].col = D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f);
-
-			//-------------------------
-			// 面法線ベクトルを計算
-			//-------------------------
-			D3DXVECTOR3 V1 = P2 - P1;
-			D3DXVECTOR3 V2 = P3 - P2;
-
-			//外積計算(3次元)
-			D3DXVec3Cross(&m_Normal, &V1, &V2);
-
-			//ベクトルの正規化
-			D3DXVec3Normalize(&m_Normal, &m_Normal);
-
-			//-----------------------------
-			// プレイヤーのY座標を求める
-			//-----------------------------
-			playerPos.y = P1.y - ((playerPos.x - P1.x) * m_Normal.x
-						   + (playerPos.z - P1.z) * m_Normal.z)
-						   / m_Normal.y;
-
-			//プレイヤーの位置の設定
-			CGame::GetPlayer()->SetPosition(playerPos);
-		}
-	}
-
-	//インデックスバッファのアンロック
-	m_pIdxBuff->Unlock();
-
-	//頂点バッファをアンロックする
-	m_pVtxBuff->Unlock();*/
 }
 
 //===========================

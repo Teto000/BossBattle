@@ -65,8 +65,6 @@ void CItem::Update()
 {
 	CBillBoard::Update();
 
-	//CDebugProc::Print("アイテムの位置 %f %f %f", m_pos.x, m_pos.y, m_pos.z);
-
 	//--------------------------------
 	// プレイヤーの情報を取得
 	//--------------------------------

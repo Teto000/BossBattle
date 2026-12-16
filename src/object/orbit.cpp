@@ -86,11 +86,6 @@ HRESULT COrbit::Init(D3DXVECTOR3 pos)
 		// 頂点カラーの設定
 		//------------------------
 		pVtx[i].col = m_initCol;
-
-		//------------------------
-		// テクスチャ座標の設定
-		//------------------------
-		//pVtx[i].tex = D3DXVECTOR2(0.0f, 1.0f);
 	}
 
 	//頂点バッファをアンロックする
@@ -203,16 +198,10 @@ void COrbit::Draw()
 	//裏面から見えるようにする
 	pDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
 
-	//Zバッファのクリア
-	//pDevice->SetRenderState(D3DRS_ZENABLE, FALSE);
-
 	//ポリゴンの描画
 	pDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP,	//プリミティブの種類
 						   0,					//描画する最初の頂点インデックス
 						   m_nNumVtx - 4);		//描画するプリミティブ数
-
-	// Zバッファの有効化設定
-	//pDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
 
 	//裏面から見えなくする
 	pDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_CCW);

@@ -118,9 +118,6 @@ public:
 	// セッター
 	//-------------------------
 	void SetPosition(D3DXVECTOR3 pos) { m_pos = pos; }						//位置の設定
-	void SetAttack(float nAttack)	  { m_status.nAttack = nAttack; }		//攻撃力の設定
-	void SetSpeed(float fSpeed)		  { m_status.fSpeed = fSpeed; }			//速度の設定
-	void SetComboValue(int nValue)    { m_status.nComboValue = nValue; }	//コンボの加算値の設定
 	void AddCombo(int nNumber);		//コンボ数の加算
 	void AddLife(float fDamage);	//HP減少時の処理
 	void NockBack(float fHeight);	//ノックバック
@@ -132,15 +129,11 @@ public:
 	D3DXVECTOR3 GetRot()			   { return m_rot; }				//向きの取得
 	D3DXVECTOR3 GetSize()			   { return m_size; }				//大きさの取得
 	D3DXMATRIX GetmtxWorld()		   { return m_mtxWorld; }			//ワールドマトリックスの取得
-	const int GetSwordNumber()		   { return nSwordNumber; }			//剣モデルの番号を取得
 	float GetWidth() override		   { return 0.0f; }					//幅の取得
 	float GetHeight() override		   { return 0.0f; }					//高さの取得
 	bool GetHitAttack()				   { return m_bFinishAttack; }		//攻撃を当てたかを取得
 	bool GetAvoidance()				   { return m_status.bAvoidance; }	//回避状態の取得
-	CModel* GetModel(int nNum)		   { return m_pModel[nNum]; }		//モデルの取得
 	CCombo* GetCombo()				   { return m_pCombo; }				//コンボの取得
-	PLAYER_STATUS GetStatus()		   { return m_status; }				//ステータスの取得
-	MOTION_TYPE GetMotion()			   { return m_type; }				//モーションの種類の取得
 
 	//-------------------------
 	// 静的メンバ関数
@@ -171,9 +164,7 @@ private:
 	// 定数
 	//-------------------------
 	static const int nMaxLine = 12;				//線の最大数
-	static const int nSwordNumber = 4;			//剣モデルの番号
 	static const int nBlendFrame = 10;			//攻撃終了時の補間フレーム数
-	static const int nResetModeTime = 600;		//モードチェンジ終了までの時間
 	static const int nNeedEnhanceCombo = 30;	//攻撃の強化に必要なコンボ数
 	static const float fDefaultAttack;			//基本の攻撃力
 	static const float fDefaultSpeed;			//基本の速度
@@ -197,7 +188,6 @@ private:
 	int m_nNumCombo;			//コンボ数
 	int m_nCntHit;				//ヒット数を数える
 	int m_nHitTime;				//ヒットまでの時間を数える
-	int m_nCntModeTime;			//モード終了までの時間を数える
 	int m_nAvoidTime;			//回避時間
 	int m_nAvoidStan;			//回避硬直
 	int m_nWheelRotValue;		//タイヤの回転量

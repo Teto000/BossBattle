@@ -39,8 +39,6 @@ CObject3D::CObject3D(int nPriority) : CObject(nPriority)
 	m_fWidth = 0.0f;	//幅
 	m_fHeight = 0.0f;	//高さ
 	m_Depth = 0.0f;		//奥行き
-	m_fRot = 0.0f;		//回転角度
-	m_fScal = 0.0f;		//大きさ
 }
 
 //===========================
@@ -251,22 +249,6 @@ void CObject3D::SetSize(float fWidth, float fHeight, float fDepth)
 }
 
 //===========================
-// 頂点情報の設定
-//===========================
-void CObject3D::SetVtx(VERTEX_3D* vtx)
-{
-	VERTEX_3D*pVtx;		//頂点情報へのポインタ
-
-	//頂点バッファをロックし、頂点情報へのポインタを取得
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	pVtx = vtx;
-
-	//頂点バッファをアンロックする
-	m_pVtxBuff->Unlock();
-}
-
-//===========================
 // テクスチャ座標の設定
 //===========================
 void CObject3D::SetTexCIE(float left, float fRight)
@@ -292,30 +274,6 @@ void CObject3D::SetTexCIE(float left, float fRight)
 void CObject3D::SetTexture(CTexture::TEXTURE texture)
 {
 	m_texture = texture;
-}
-
-//=========================================
-// αブレンディングを減算合成に設定
-//=========================================
-void CObject3D::SetSubALPHA()
-{
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
-
-	pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);
-	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-}
-
-//=========================================
-// αブレンディングを元に戻す
-//=========================================
-void CObject3D::ResetSubALPHA()
-{
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
-
-	pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
 }
 
 //===========================

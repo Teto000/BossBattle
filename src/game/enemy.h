@@ -107,7 +107,6 @@ public:
 	D3DXVECTOR3 GetRot()				{ return m_rot; }		//向きの取得
 	float GetWidth() override			{ return 0.0f; }		//幅の取得
 	float GetHeight() override			{ return 0.0f; }		//高さの取得
-	bool GetHitAtk()				    { return m_bHitAtk; }	//攻撃が当たったかを取得
 	D3DXVECTOR3 GetSize()				{ return m_size; }		//大きさの取得
 	D3DXMATRIX GetmtxWorld()			{ return m_mtxWorld; }	//ワールドマトリックスの取得
 	ENEMYSTATE GetState()				{ return m_state; }		//敵の状態の取得
@@ -119,7 +118,6 @@ public:
 
 private:
 	void SetModel();			//モデルの設定
-	void SetLine();				//線の設置
 	void UpdateLine();			//線の更新
 	void EnemyAI();				//敵の動きを管理
 	void Attack();				//攻撃処理
@@ -154,7 +152,6 @@ private:
 	D3DXVECTOR3 m_worldMin;		//ワールド上の最大値
 	D3DXVECTOR3	m_worldMax;		//ワールド上の最小値
 	D3DXVECTOR3 m_size;			//大きさ
-	int m_nMoveTime;			//移動までの時間
 	int m_nAttackTime;			//攻撃までの時間
 	int m_nBreakTime;			//ブレイク状態の時間
 	int m_nCntFream;			//フレーム数のカウント

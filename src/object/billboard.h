@@ -38,8 +38,6 @@ public:
 	//----------------
 	void SetPos(D3DXVECTOR3 pos) { m_pos = pos; }	//位置の設定
 	void SetRot(D3DXVECTOR3 rot) { m_rot = rot; }	//向きの設定
-	void ResetMatrix(D3DXVECTOR3 pos);				//マトリックスの再設定
-	void SetMove(D3DXVECTOR3 move) { m_move = move; }	//移動量の設定
 	D3DXVECTOR3 AddMove(D3DXVECTOR3 move);			//移動量の加算
 	void SetSize(float fWidth, float fHeight);		//大きさの設定
 	void SetColor(D3DXCOLOR col); 					//色の設定
@@ -67,8 +65,6 @@ protected:
 	D3DXVECTOR3 m_rot;	//向き
 	float m_fWidth;		//幅
 	float m_fHeight;	//高さ
-	float m_fRot;		//回転角度
-	float m_fScal;		//大きさ
 	D3DXCOLOR m_col;	//色
 	D3DXMATRIX m_mtxWorld;//ワールドマトリックス
 

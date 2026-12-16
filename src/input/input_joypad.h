@@ -95,10 +95,7 @@ public:
 	bool Release(JOYKEY Key);										// ジョイパッドリリース処理(プレイヤー指定なし)
 	bool IdxRelease(JOYKEY Key, int nPlayer);						// ジョイパッドのリリース処理(プレイヤー指定あり)
 	D3DXVECTOR3 Stick(JOYKEY Key, int nPlayer);						// ジョイパッドのスティック処理
-	int TriggerPedal(JOYKEY Key, int nPlayer);						// ジョイパッドのトリガーペダル処理
-	void Vibration(int nTime, WORD nStrength, int nPlayer);			// ジョイパッドの振動制御
 	bool IsJoyPadUse(int nPlayer);									// ジョイパッドの使用状況
-	bool StickTrigger(JOYKEY Stick, JOYKEY Key);					// ジョイパッドのスティックのトリガー処理(プレイヤー指定なし)
 	bool IdxStickTrigger(JOYKEY Stick, JOYKEY Key, int nPlayer);	// ジョイパッドのスティックのトリガー処理(プレイヤー指定あり)
 
 private:

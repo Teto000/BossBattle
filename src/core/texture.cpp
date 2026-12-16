@@ -70,28 +70,6 @@ CTexture::~CTexture()
 }
 
 //--------------------------------------------------
-// 全ての読み込み
-//--------------------------------------------------
-void CTexture::LoadAll()
-{
-	// デバイスへのポインタの取得
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
-	
-	for (int i = 0; i < TEXTURE_MAX; ++i)
-	{
-		if (s_pTexture[i] != nullptr)
-		{// テクスチャの読み込みがされている
-			continue;
-		}
-
-		// テクスチャの読み込み
-		D3DXCreateTextureFromFile(pDevice,
-			s_FileName[i],
-			&s_pTexture[i]);
-	}
-}
-
-//--------------------------------------------------
 // 読み込み
 //--------------------------------------------------
 void CTexture::Load(TEXTURE inTexture)

@@ -461,8 +461,6 @@ CMotion::MOTION_TYPE CMotion::ChangeMotion(MOTION_TYPE type)
 	{//どれか攻撃モーションなら
 		m_nCurrentKey = 0;
 		m_nCntMotion = 0;
-		//m_status.nAttackTime = 0;	//攻撃時間のリセット
-		//m_bFinishAttack = false;	//ダメージを与えていない状態にする
 	}
 
 	return m_type;

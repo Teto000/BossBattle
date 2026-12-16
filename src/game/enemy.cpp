@@ -46,7 +46,6 @@ CEnemy::CEnemy() : CObject(0)
 	m_vtxMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//大きさの最小値
 	m_worldMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ワールド上の最大値
 	m_worldMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ワールド上の最小値
-	m_nMoveTime = 0;		//移動までの時間
 	m_nBreakTime = 0;		//ブレイク状態の時間
 	m_nCntFream = 0;		//フレーム数のカウント
 	m_fLife = 0.0f;			//体力
@@ -273,11 +272,6 @@ void CEnemy::Update()
 			m_pos = CUtility::LimitMove(m_pos);
 		}
 
-		//-------------------------
-		// 線の更新
-		//-------------------------
-		//UpdateLine();
-
 		//---------------------
 		// 重力の加算
 		//---------------------
@@ -416,31 +410,6 @@ void CEnemy::SetModel()
 	//左ハンマー
 	m_pModel[2] = CModel::Create("data\\MODEL\\Enemy\\armL.x", m_pModel[0],
 		D3DXVECTOR3(200.0f, 80.0f, -80.0f), D3DXVECTOR3(0.0f, 0.0f, -0.5f));
-}
-
-//========================
-// 線の設置
-//========================
-void CEnemy::SetLine()
-{
-	D3DXMATRIX mtxTrans;	//計算用マトリックス
-
-	//位置を反映
-	D3DXMatrixTranslation(&mtxTrans, m_pos.x, m_pos.y, m_pos.z);
-	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
-
-	//ワールド変換行列を使ってMin,Maxを求める
-	D3DXVec3TransformCoord(&m_worldMin, &m_vtxMin, &m_mtxWorld);
-	D3DXVec3TransformCoord(&m_worldMax, &m_vtxMax, &m_mtxWorld);
-
-	//代入する値をまとめる
-	D3DXVECTOR3 min = m_worldMin;
-	D3DXVECTOR3 max = m_worldMax;
-
-	for (int i = 0; i < nMaxLine; i++)
-	{
-		m_pLine[i] = CLine::CreateAll(m_pLine[i], i, m_pos, min, max);
-	}
 }
 
 //========================
@@ -741,7 +710,6 @@ void CEnemy::HitHummer()
 		else
 		{
 			//カメラの振動(平均)
-			//CGame::GetCamera()->ShakeCamera(10, 0.2f, D3DXVECTOR3(100.0f, 100.0f, 100.0f));
 			CGame::GetCamera()->ShakeCamera(10, 0.2f, D3DXVECTOR3(180.0f, 40.0f, 40.0f));
 		}
 	}

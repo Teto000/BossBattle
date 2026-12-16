@@ -18,7 +18,6 @@
 CNumBoard::CNumBoard() : CBillBoard(0)
 {
 	m_nValue = 0;		//”’l
-	m_nDigit = 0;		//Œ…”
 	m_bDraw = false;	//•`‰æƒtƒ‰ƒO
 }
 

@@ -80,7 +80,6 @@ CStage* CStage::Create(LPCTSTR text, D3DXVECTOR3 pos)
 		//‰Šú‰»
 		pStage->m_text = text;
 		pStage->Init(pos);
-		//pStage->SetObjType(OBJTYPE_PLAYER);
 	}
 
 	return pStage;

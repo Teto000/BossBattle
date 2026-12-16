@@ -50,7 +50,6 @@ private:
 	bool m_bLockOn;
 	D3DXMATRIX m_mtxProjection;	//プロジェクションマトリックス
 	D3DXMATRIX m_mtxView;		//ビューマトリックス
-	D3DVIEWPORT9 m_viewport;
 
 	//カメラの振動
 	int m_nQuakeFreamCount;		//揺らすフレーム数

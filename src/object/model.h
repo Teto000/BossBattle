@@ -23,17 +23,6 @@ class CLine;	//ライン
 class CModel
 {
 public:
-	//----------------
-	// モデルの種類
-	//----------------
-	enum MODELTYPE
-	{
-		NONE = 0,
-		PLAYER,
-		ENEMY,
-		MAX
-	};
-
 	CModel();	//コンストラクタ
 	~CModel();	//デストラクタ
 
@@ -48,7 +37,6 @@ public:
 	void SetPos(D3DXVECTOR3 pos)	{ m_pos = pos; }		//位置の設定
 	void SetRot(D3DXVECTOR3 rot)	{ m_rot = rot; }		//向きの設定
 	void SetRotX(float rotX)		{ m_rot.x = rotX; };	//X軸の回転量を設定
-	void SetParent(CModel* pModel)	{ m_pModel = pModel; }	//親モデルの設定
 
 	//----------------
 	// ゲッター
@@ -58,7 +46,6 @@ public:
 	D3DXVECTOR3 GetInitPos()	{ return m_initPos; }	//位置の初期値の取得
 	D3DXVECTOR3 GetInitRot()	{ return m_initRot; }	//向きの初期値の取得
 	D3DXMATRIX GetmtxWorld()	{ return m_mtxWorld; }	//ワールドマトリックスの取得
-	LPD3DXMESH GetMesh()		{ return m_pMesh; };	//メッシュ情報の取得
 
 	//----------------
 	// 静的メンバ関数
@@ -86,7 +73,6 @@ private:
 	D3DXVECTOR3 m_initRot;		//向きの初期値
 	CModel* m_pModel;			//親モデルへのポインタ
 	LPCTSTR m_modelName;		//モデルのパス
-	MODELTYPE m_type;			//種類
 	CLine* m_pLine[nMaxLine];	//ライン
 	D3DXVECTOR3 m_vtxMax;		//大きさの最大値
 	D3DXVECTOR3 m_vtxMin;		//大きさの最小値

@@ -86,7 +86,7 @@ cd build/web && python3 -m http.server 8080
 | BossBattle.html | 2,130 | ページ(`web/shell.html` から生成) |
 | BossBattle.js | 176,256 | ローダー |
 | BossBattle.wasm | 658,237 | 本体 |
-| BossBattle.data | 57,889,695 | `data/` の 47 ファイル(`.DS_Store`・`data/mqo/*`・`data/README.md` は除く) |
+| BossBattle.data | 57,889,695 | `data/` の 47 ファイル(`.DS_Store`・`data/README.md` は除く) |
 
 - 初回のダウンロードは約 58MB です(うち BGM が約 52MB)。サウンドは起動時にすべて読み込むため、起動前に全データが必要です。
 - 読み込み後に表示される「クリックして開始」を押すとゲームが始まります。ブラウザはユーザー操作の前に音を鳴らせない(自動再生制限)ため、クリックの中でゲームを起動しています。

@@ -102,7 +102,6 @@ HRESULT CRenderer::Init(HWND hWnd, bool bWindow)
 
 	// レンダーステートの設定
 	m_pD3DDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_CCW);
-	//m_pD3DDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
 	m_pD3DDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
@@ -256,8 +255,5 @@ void CRenderer::DrawFPS()
 	TCHAR str[256];
 
 	wsprintf(str, _T("FPS : %d\n"), nCntFPS);
-
-	// テキスト描画
-	//m_pFont->DrawText(NULL, str, -1, &rect, DT_LEFT, D3DCOLOR_ARGB(0xff, 0xff, 0xff, 0xff));
 }
 #endif // _DEBUG

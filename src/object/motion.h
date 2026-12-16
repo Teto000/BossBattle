@@ -92,11 +92,6 @@ public:
 	CMotion::MOTION_TYPE ChangeMotion(MOTION_TYPE type);		//モーションの変更
 	void GetFileMotion();										//ファイルを使ったモーションの取得
 
-	//------------------------
-	// ゲッター
-	//------------------------
-	MOTION_SET GetMotionSet() { return motionSet; }
-
 private:
 	//------------------------
 	// メンバ変数
@@ -106,7 +101,6 @@ private:
 	MOTION_SET m_aMotionSet[MOTION_MAX];	//モーション情報
 	MOTION_TYPE m_type;						//現在のモーション
 	CModel*  m_pModel[MAX_PARTS];			//モデル
-	MOTION_SET motionSet;
 };
 
 #endif
