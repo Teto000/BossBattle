@@ -38,6 +38,7 @@ public:
 		OBJTYPE_GAUGE,		//ゲージ
 		OBJTYPE_NUMBER,		//数値
 		OBJTYPE_STYLESHIFT,	//スタイルシフト
+		OBJTYPE_SKY,		//空
 		OBJTYPE_MAX,
 	};
 

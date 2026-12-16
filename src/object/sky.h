@@ -44,18 +44,10 @@ public:
 	static CSky* Create(CTexture::TEXTURE texture);
 
 private:
-	//------------------
-	// 定数
-	//------------------
-	static const int nMaxVtx = 512;			//頂点の最大数
-
 	//----------------
 	// メンバ変数
 	//----------------
 	D3DXVECTOR3 m_pos;				//位置
-	D3DXVECTOR3 m_VtxPos[nMaxVtx];	//頂点の位置
-	D3DXVECTOR3 m_Normal;			//面法線ベクトル格納用
-	D3DXVECTOR3 m_VtxNor[nMaxVtx];	//頂点の法線ベクトル格納用
 	D3DXVECTOR3 m_rot;				//向き
 	D3DXMATRIX m_mtxWorld;			//ワールドマトリックス
 
@@ -71,4 +63,4 @@ private:
 	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff;	//インデックスバッファへのポインタ
 };
 
-#endif#pragma once
+#endif
