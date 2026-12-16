@@ -18,14 +18,7 @@
 CSky::CSky() : CObject(0)
 {
 	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//位置
-	m_Normal = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//面法線ベクトル格納用
 	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//向き
-
-	for (int i = 0; i < nMaxVtx; i++)
-	{
-		m_VtxPos[i] = {};	//頂点の位置
-		m_VtxNor[i] = {};	//頂点の法線ベクトル格納用
-	}
 
 	m_nNumVtx = 0;			//頂点数
 	m_nNumPolygon = 0;		//ポリゴン数
@@ -50,6 +43,7 @@ CSky::~CSky()
 //=======================
 HRESULT CSky::Init(D3DXVECTOR3 pos)
 {
+	m_pos = pos;			//位置
 	m_vertical = 20;		//分割数
 	m_fWidth = 10000.0f;	//幅
 
@@ -65,22 +59,28 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 	//----------------------------------
 	// 頂点バッファの生成
 	//----------------------------------
-	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//確保するバッファのサイズ
+	if (FAILED(pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//確保するバッファのサイズ
 								D3DUSAGE_WRITEONLY,
 								FVF_VERTEX_3D,			//頂点フォーマット
 								D3DPOOL_MANAGED,
 								&m_pVtxBuff,
-								NULL);
+								NULL)))
+	{
+		return E_FAIL;
+	}
 
 	//----------------------------------
 	// インデックスバッファの生成
 	//----------------------------------
-	pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//確保するバッファのサイズ
+	if (FAILED(pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//確保するバッファのサイズ
 								D3DUSAGE_WRITEONLY,
 								D3DFMT_INDEX16,			//頂点フォーマット
 								D3DPOOL_MANAGED,
 								&m_pIdxBuff,
-								NULL);
+								NULL)))
+	{
+		return E_FAIL;
+	}
 
 	VERTEX_3D*pVtx;		//頂点情報へのポインタ
 
@@ -90,14 +90,14 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 	//----------------------------------
 	// 頂点情報の設定
 	//----------------------------------
-	float rotDiffZ = (D3DX_PI * 2.0f / (m_vertical - 1));		//Z方向の分割した一片
+	float rotDiffZ = (D3DX_PI * 2.0f / m_vertical);		//Z方向(経度)の分割した一片
+	float rotDiffX = (D3DX_PI / m_vertical);			//X方向(緯度)の分割した一片
 
-	for (int z = 0; z < m_vertical; z++)
+	for (int z = 0; z <= m_vertical; z++)
 	{
-		float rotDiffX = (D3DX_PI * 2.0f / (m_vertical - 1));	//X方向の分割した一片
 		float rotZ = rotDiffZ * z;		//Zの角度を設定
 
-		for (int x = 0; x < m_vertical; x++)
+		for (int x = 0; x <= m_vertical; x++)
 		{
 			float rotX = rotDiffX * x;	//xの角度を設定
 
@@ -113,9 +113,7 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 			pVtx[0].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 
 			//テクスチャ座標の設定
-			float fTexX = 1.0f / m_vertical * x;
-			float fTexY = 1.0f / m_vertical * z;
-			pVtx[0].tex = D3DXVECTOR2(fTexY, -fTexX * 2);
+			pVtx[0].tex = D3DXVECTOR2((float)z / m_vertical, (float)x / m_vertical);
 
 			pVtx++;
 		}
@@ -133,21 +131,21 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 	//----------------------------------
 	int nCnt = 0;
 
-	for (int Z = 0; Z < (m_vertical - 1); Z++)
+	for (int Z = 0; Z < m_vertical; Z++)
 	{
 		for (int X = 0; X <= m_vertical; X++)
 		{
-			//インデックスバッファの設定
-			pIdx[nCnt] = (WORD)(X + Z * m_vertical+m_vertical);
-			pIdx[nCnt + 1] = (WORD)(X + Z * m_vertical);
+			//インデックスバッファの設定(内側から見て時計回りになる順)
+			pIdx[nCnt] = (WORD)(X + Z * (m_vertical + 1));
+			pIdx[nCnt + 1] = (WORD)(X + (Z + 1) * (m_vertical + 1));
 
 			nCnt += 2;
 
 			//縮退ポリゴンの追加
-			if (X == (m_vertical - 1))
+			if (X == m_vertical && Z < (m_vertical - 1))
 			{
-				pIdx[nCnt] = (WORD)(X + Z * m_vertical);
-				pIdx[nCnt + 1] = (WORD)((Z + 2) * m_vertical);
+				pIdx[nCnt] = (WORD)(X + (Z + 1) * (m_vertical + 1));
+				pIdx[nCnt + 1] = (WORD)((Z + 1) * (m_vertical + 1));
 
 				nCnt += 2;
 			}
@@ -272,7 +270,7 @@ CSky* CSky::Create(CTexture::TEXTURE texture)
 		
 		//初期化
 		pSky->Init(D3DXVECTOR3(0.0f, 0.0f, 0.0f));
-		pSky->SetObjType(OBJTYPE_PLAYER);
+		pSky->SetObjType(OBJTYPE_SKY);
 	}
 
 	return pSky;
