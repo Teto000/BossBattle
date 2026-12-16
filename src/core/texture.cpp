@@ -24,7 +24,7 @@ const char* CTexture::s_FileName[] =
 	"data/TEXTURE/Ground.jpg",			//地面
 	"data/TEXTURE/Aim.png",				//照準
 	"data/TEXTURE/Number.png",			//数値
-	"data/TEXTURE/Sky.jpg",				//空
+	"data/TEXTURE/Sky.png",				//空
 	"data/TEXTURE/Bullet.png",			//弾
 
 	/* ↓ メッセージ ↓ */
