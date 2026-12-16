@@ -2,6 +2,10 @@
 
 DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscripten)でも動かす。ビルドと起動は `README.md`、ファイルの場所は `.claude/FILE_INDEX.md` を参照する。
 
+## ブランチのルール
+
+- `renewal-develop` には直接コミット・push しない。必ず `feature/内容` 形式の作業ブランチを切り、`renewal-develop` へは PR でマージする
+
 ## 作業終了時のルール
 
 作業の区切り(PR にまとめる単位)で、次の2つを行う。
