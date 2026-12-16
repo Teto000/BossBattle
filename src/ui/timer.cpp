@@ -26,7 +26,6 @@ CTime::CTime() : CObject(1)
 	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//位置
 	m_numberPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);//数字の位置
 	m_nTime = 0;								//時間
-	m_nCntMove = 0;								//移動までの時間
 	m_nCntFream = 0;							//フレーム数のカウント
 	fInterval = 0.0f;							//数値の間隔
 
@@ -161,7 +160,6 @@ void CTime::SetNumber()
 		if (m_pNumber[i] != nullptr)
 		{//nullじゃないなら
 			//桁数を計算
-			//int nDigit = std::to_string(m_nTime).size();
 			int nDigit = (int)(log10(m_nTime) + 1);
 
 			//ナンバーの描画を有効・無効にする

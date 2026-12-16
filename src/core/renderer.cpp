@@ -102,7 +102,6 @@ HRESULT CRenderer::Init(HWND hWnd, bool bWindow)
 
 	// レンダーステートの設定
 	m_pD3DDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_CCW);
-	//m_pD3DDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
 	m_pD3DDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
@@ -230,9 +229,6 @@ void CRenderer::Draw()
 		CObject::DrawAll();
 
 #ifdef _DEBUG
-		// FPS表示
-		DrawFPS();
-
 		CDebugProc::Draw();
 #endif // _DEBUG
 
@@ -243,21 +239,3 @@ void CRenderer::Draw()
 	// バックバッファとフロントバッファの入れ替え
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
 }
-
-#ifdef _DEBUG
-//=============================================================================
-// FPS表示
-//=============================================================================
-void CRenderer::DrawFPS()
-{
-	int nCntFPS = GetFPS();	//FPSを取得
-
-	RECT rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT };
-	TCHAR str[256];
-
-	wsprintf(str, _T("FPS : %d\n"), nCntFPS);
-
-	// テキスト描画
-	//m_pFont->DrawText(NULL, str, -1, &rect, DT_LEFT, D3DCOLOR_ARGB(0xff, 0xff, 0xff, 0xff));
-}
-#endif // _DEBUG

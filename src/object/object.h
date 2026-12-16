@@ -13,11 +13,6 @@
 //-------------------------------
 #include "dx9_compat/d3dx9.h"
 
-//-------------------------------
-// マクロ定義
-//-------------------------------
-#define MAX_OBJECT		(512)	//オブジェクトの最大数
-
 //================================
 // オブジェクトクラス
 //================================
@@ -37,7 +32,6 @@ public:
 		OBJTYPE_MESHORBIT,	//軌跡
 		OBJTYPE_GAUGE,		//ゲージ
 		OBJTYPE_NUMBER,		//数値
-		OBJTYPE_STYLESHIFT,	//スタイルシフト
 		OBJTYPE_SKY,		//空
 		OBJTYPE_MAX,
 	};
@@ -61,7 +55,6 @@ public:
 	static void ReleaseAll(bool bFinish);
 	static void UpdateAll();
 	static void DrawAll();
-	static int GetNumAll();
 
 	static CObject *GETObject(EObjType type, int nNum);
 	void SetObjType(EObjType ObjType);	//種類の設定

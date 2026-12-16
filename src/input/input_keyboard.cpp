@@ -170,19 +170,3 @@ bool CInputKeyboard::AllTrigger(void)
 
 	return false;
 }
-
-//===========================================
-// キーボードの全キーリリース情報を取得
-//===========================================
-bool CInputKeyboard::AllRelease(void)
-{
-	for (int nCntKey = 0; nCntKey < NUM_KEY_MAX; nCntKey++)
-	{
-		if (CInputKeyboard::Release(nCntKey))
-		{
-			return true;
-		}
-	}
-
-	return false;
-}

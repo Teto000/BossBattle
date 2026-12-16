@@ -239,16 +239,7 @@ void CCamera::SetCamera(LPDIRECT3DDEVICE9 pDevice)
 	// フォグモードの設定
 	// 範囲指定:D3DFOG_LINEAR , 密度指定:D3DFOG_EXP
 	//----------------------------
-	//pDevice->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_LINEAR);	//範囲指定
 	pDevice->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_EXP);	//密度指定
-
-	//----------------------------
-	// 範囲指定時の処理
-	//----------------------------
-	/*float fFogStart = 100;		//開始位置
-	float fFogEnd = 1000;		//終了位置
-	pDevice->SetRenderState(D3DRS_FOGSTART, *(DWORD*)(&fFogStart));
-	pDevice->SetRenderState(D3DRS_FOGEND, *(DWORD*)(&fFogEnd));*/
 
 	//----------------------------
 	// 密度指定時の処理
@@ -316,14 +307,6 @@ void CCamera::ShakeCamera(int fream, float magnitude, D3DXVECTOR3 max)
 	m_nQuakeFreamCount = fream;			//揺らすフレーム数
 	m_fQuakeMagnitude = magnitude;		//揺れの量
 	m_maxShake = max;					//揺れの大きさの最大値
-}
-
-//========================
-// 視点の取得
-//========================
-D3DXVECTOR3 CCamera::GetPosV()
-{
-	return m_posV;
 }
 
 //========================

@@ -28,7 +28,6 @@ if(EMSCRIPTEN)
 		-sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1048576
 		"SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/data@/data"
 		"SHELL:--exclude-file *.DS_Store"
-		"SHELL:--exclude-file */data/mqo/*"
 		"SHELL:--exclude-file */data/README.md"
 		-sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=callMain
 		"SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")

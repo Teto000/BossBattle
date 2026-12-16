@@ -39,7 +39,6 @@ public:
 	//------------------
 	// ゲッター
 	//------------------
-	D3DXVECTOR3 GetPosV();
 	D3DXVECTOR3 GetRot();
 	bool GetLockOn() { return m_bLockOn; };	//ロックオン状態の取得
 
@@ -65,7 +64,6 @@ private:
 	bool m_bLockOn;
 	D3DXMATRIX m_mtxProjection;	//プロジェクションマトリックス
 	D3DXMATRIX m_mtxView;		//ビューマトリックス
-	D3DVIEWPORT9 m_viewport;
 
 	//カメラの振動
 	int m_nQuakeFreamCount;		//揺らすフレーム数

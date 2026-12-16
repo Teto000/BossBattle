@@ -42,15 +42,10 @@ public:
 	void SetRot(D3DXVECTOR3 rot);
 	void SetColor(D3DXCOLOR col);	//色の設定
 	void SetSize(float fWidth, float fHeight, float fDepth);
-	void SetVtx(VERTEX_3D* vtx);	//頂点情報の設定
 
 	/* ↓テクスチャ↓ */
 	void SetTexCIE(float left, float fRight);	//テクスチャ座標の設定
 	void SetTexture(CTexture::TEXTURE texture);	//テクスチャの設定
-
-	/* ↓描画↓ */
-	void SetSubALPHA();		//αブレンディングを減算合成に設定
-	void ResetSubALPHA();	//αブレンディングを元に戻す
 
 	//----------------
 	// ゲッター
@@ -69,8 +64,6 @@ private:
 	float m_fWidth;		//幅
 	float m_fHeight;	//高さ
 	float m_Depth;		//奥行き
-	float m_fRot;		//回転角度
-	float m_fScal;		//大きさ
 	D3DXMATRIX m_mtxWorld;//ワールドマトリックス
 
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//頂点バッファへのポインタ

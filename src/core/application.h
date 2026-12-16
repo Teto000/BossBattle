@@ -29,16 +29,6 @@ class CDebugProc;	//デバッグ用文字
 class CApplication
 {
 public:
-	//--------------------------------
-	// ゲームモードの列挙型の定義
-	//--------------------------------
-	enum GAMEMODE
-	{
-		GAMEMODE_TIME = 0,
-		GAMEMODE_SCORE,
-		GAMEMODE_MAX
-	};
-
 	CApplication();		//コンストラクタ
 	~CApplication();	//デストラクタ
 
@@ -56,14 +46,12 @@ public:
 	static CRenderer*		GetRenderer()	{ return m_pRenderer; }		//レンダラーの取得
 	static CInput*			GetInput()		{ return m_pInput; }		//インプットの取得
 	static CTexture*		GetTexture()	{ return m_pTexture; }		//テクスチャの取得
-	static CSound*			GetSound()		{ return m_pSound; }		//サウンドの取得
 	static CLight*			GetLight()		{ return m_pLight; }		//ライトの取得
 
 private:
 	//------------------
 	// 静的メンバ変数
 	//------------------
-	static GAMEMODE		m_gameMode;		//ゲームモード
 	static CRenderer*	m_pRenderer;	//レンダラークラス
 	static CInput*		m_pInput;		//インプットクラス
 	static CTexture*	m_pTexture;		//テクスチャクラス

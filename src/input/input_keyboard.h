@@ -54,7 +54,6 @@ public:
 	static bool Press(int nKey);	// プレス処理
 	static bool AllTrigger(void);	// 全キートリガー処理
 	static bool Trigger(int nKey);	// トリガー処理
-	static bool AllRelease(void);	// 全リリース処理
 	static bool Release(int nKey);	// リリース処理
 
 private:

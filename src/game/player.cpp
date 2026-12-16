@@ -60,7 +60,6 @@ CPlayer::CPlayer() : CObject(0)
 	m_nNumCombo = 0;			//コンボ数
 	m_nCntHit = 0;				//ヒット数を数える
 	m_nHitTime = 0;				//ヒットまでの時間を数える
-	m_nCntModeTime = 0;			//モード終了までの時間を数える
 	m_nAvoidTime = 0;			//回避時間
 	m_nAvoidStan = 0;			//回避硬直
 	m_nWheelRotValue = 0;		//タイヤの回転量

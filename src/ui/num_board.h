@@ -45,7 +45,6 @@ private:
 	// メンバ変数
 	//------------------
 	int m_nValue;	//数値
-	int m_nDigit;	//桁数
 	bool m_bDraw;	//描画フラグ
 };
 

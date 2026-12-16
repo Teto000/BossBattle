@@ -36,8 +36,6 @@ CObject2D::CObject2D(int nPriority) : CObject(nPriority)
 	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//移動量
 	m_fWidth = 0.0f;	//幅
 	m_fHeight = 0.0f;	//高さ
-	m_fRot = 0.0f;		//回転角度
-	m_fScal = 0.0f;		//大きさ
 }
 
 //===========================
@@ -223,57 +221,6 @@ void CObject2D::SetColor(D3DXCOLOR col)
 }
 
 //===========================
-// 左右画面端の設定
-//===========================
-void CObject2D::SetScreenX(float posX, float fLeft, float fRight)
-{
-	if (posX <= fLeft)
-	{
-		posX = fLeft;
-	}
-	else if (posX >= fRight)
-	{
-		posX = fRight;
-	}
-
-	m_pos.x = posX;
-}
-
-//===========================
-// 上下画面端の設定
-//===========================
-void CObject2D::SetScreenY(float posY, float fUp, float fDown)
-{
-	if (posY <= fUp)
-	{
-		posY = fUp;
-	}
-	else if (posY >= fDown)
-	{
-		posY = fDown;
-	}
-
-	m_pos.y = posY;
-}
-
-//===========================
-// 画面外に出た処理
-//===========================
-bool CObject2D::OutScreen(D3DXVECTOR3 pos)
-{
-	if (pos.x <= 0.0f || pos.x >= SCREEN_WIDTH)
-	{
-		return true;
-	}
-	else if (pos.y <= 0.0f || pos.y >= SCREEN_HEIGHT)
-	{
-		return true;
-	}
-
-	return false;
-}
-
-//===========================
 // テクスチャ座標の設定
 //===========================
 void CObject2D::SetTexCIE(float left ,float fRight)
@@ -302,60 +249,6 @@ void CObject2D::SetTexture(CTexture::TEXTURE texture)
 }
 
 //===========================
-// 頂点座標の設定
-//===========================
-void CObject2D::SetVtxCIE(D3DXVECTOR3 pos, float fWidth, float fHeight)
-{
-	VERTEX_2D*pVtx;		//頂点情報へのポインタ
-
-	//頂点バッファをロックし、頂点情報へのポインタを取得
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	//頂点座標の設定
-	pVtx[0].pos = pos + D3DXVECTOR3(-fWidth / 2, -fHeight / 2, 0.0f);
-	pVtx[1].pos = pos + D3DXVECTOR3(fWidth / 2, -fHeight / 2, 0.0f);
-	pVtx[2].pos = pos + D3DXVECTOR3(-fWidth / 2, fHeight / 2, 0.0f);
-	pVtx[3].pos = pos + D3DXVECTOR3(fWidth / 2, fHeight / 2, 0.0f);
-
-	//頂点バッファをアンロックする
-	m_pVtxBuff->Unlock();
-}
-
-//==================================
-// 頂点座標の設定(回転)
-//==================================
-void CObject2D::SetVtxCIE_Rot(D3DXVECTOR3 pos, float rotX, float fWidth, float fHeight)
-{
-	VERTEX_2D*pVtx;		//頂点情報へのポインタ
-
-	//頂点バッファをロックし、頂点情報へのポインタを取得
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	float fLength = sqrtf((fWidth * fWidth) + (fHeight * fHeight)) / 2;	//対角線の長さを算出する
-	float fAngle = atan2f(fWidth, fHeight);								//対角線の角度を算出
-
-	//頂点座標の設定
-	pVtx[0].pos.x = pos.x + sinf(rotX + (D3DX_PI + fAngle)) * fLength;
-	pVtx[0].pos.y = pos.y + cosf(rotX + (D3DX_PI + fAngle)) * fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = pos.x + sinf(rotX + (D3DX_PI - fAngle)) * fLength;
-	pVtx[1].pos.y = pos.y + cosf(rotX + (D3DX_PI - fAngle)) * fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = pos.x + sinf(rotX - (0 + fAngle)) * fLength;
-	pVtx[2].pos.y = pos.y + cosf(rotX - (0 + fAngle)) * fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = pos.x + sinf(rotX - (0 - fAngle)) * fLength;
-	pVtx[3].pos.y = pos.y + cosf(rotX - (0 - fAngle)) * fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	//頂点バッファをアンロックする
-	m_pVtxBuff->Unlock();
-}
-
-//===========================
 // 頂点座標の設定(ゲージ)
 //===========================
 void CObject2D::SetVtxCIE_Gauge(D3DXVECTOR3 pos, 
@@ -374,40 +267,6 @@ void CObject2D::SetVtxCIE_Gauge(D3DXVECTOR3 pos,
 
 	//頂点バッファをアンロックする
 	m_pVtxBuff->Unlock();
-}
-
-//===========================
-// 頂点座標の設定(スコア)
-//===========================
-void CObject2D::SetVtxCIE_Score(D3DXVECTOR3 pos, float fWidth, float fHeight,float fSpace)
-{
-	VERTEX_2D*pVtx;		//頂点情報へのポインタ
-
-	//頂点バッファをロックし、頂点情報へのポインタを取得
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	//頂点座標の設定
-	pVtx[0].pos = pos + D3DXVECTOR3(-fWidth / 2, -fHeight / 2, 0.0f);
-	pVtx[1].pos = pos + D3DXVECTOR3(fWidth / 2, -fHeight / 2, 0.0f);
-	pVtx[2].pos = pos + D3DXVECTOR3(-fWidth / 2, fHeight / 2, 0.0f);
-	pVtx[3].pos = pos + D3DXVECTOR3(fWidth / 2, fHeight / 2, 0.0f);
-
-	pos.x += fSpace;
-
-	//頂点バッファをアンロックする
-	m_pVtxBuff->Unlock();
-}
-
-//=========================================
-// αブレンディングを加算合成に設定
-//=========================================
-void CObject2D::SetAddALPHA()
-{
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
-
-	pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
 }
 
 //=========================================
@@ -433,51 +292,12 @@ void CObject2D::SetAnimation(float fNumber, int nPattern)
 	m_pVtxBuff->Unlock();
 }
 
-//=========================================
-// αブレンディングを元に戻す
-//=========================================
-void CObject2D::ResAddALPHA()
-{
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
-
-	pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-}
-
-//===========================
-// 円形に動かす
-//===========================
-D3DXVECTOR3 CObject2D::MoveCircle(D3DXVECTOR3 CenterPos, float fAngle, float fLength)
-{
-	//角度の上側を0にする
-	float fNewAngle = D3DXToRadian(fAngle) - D3DXToRadian(90);
-
-	//円の位置までの距離を求める
-	float fDistX = (float)(cos(fNewAngle) * fLength);
-	float fDistY = (float)(sin(fNewAngle) * fLength);
-
-	//円の位置に移動する
-	m_pos.x = CenterPos.x + fDistX;
-	m_pos.y = CenterPos.y + fDistY;
-
-	return m_pos;
-}
-
 //===========================
 // 位置の取得
 //===========================
 D3DXVECTOR3 CObject2D::GetPosition()
 {
 	return m_pos;
-}
-
-//===========================
-// 相手の位置の取得
-//===========================
-D3DXVECTOR3 CObject2D::GetTargetPos()
-{
-	return m_TargetPos;
 }
 
 //===========================

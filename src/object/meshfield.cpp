@@ -34,9 +34,6 @@ HRESULT CMeshField::Init(D3DXVECTOR3 pos)
 {
 	CMesh::Init(pos);
 
-	//•ªŠ„”A•‚Ìİ’è
-	//CMesh::SetMeshSize(8, 400);
-
 	CMesh::SetTexture(CTexture::TEXTURE_GROUND);
 
 	return S_OK;

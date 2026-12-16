@@ -82,9 +82,6 @@ HRESULT CTitle::Init()
 //===========================
 void CTitle::Uninit()
 {
-	////BGM‚Ì’â~
-	//CSound::StopSound();
-
 	//ƒJƒƒ‰‚ÌI—¹
 	if (m_pCamera != nullptr)
 	{

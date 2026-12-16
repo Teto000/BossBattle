@@ -80,8 +80,6 @@ public:
 	LPDIRECT3DDEVICE9 GetDevice() { return m_pD3DDevice; }
 
 private:
-	void DrawFPS();
-
 	//-----------------
 	// ƒƒ“ƒo•Ï”
 	//-----------------
