@@ -10,10 +10,15 @@ if(NOT EMSCRIPTEN)
 	find_package(OpenGL REQUIRED)
 endif()
 
-file(GLOB BOSSBATTLE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+file(GLOB_RECURSE BOSSBATTLE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 add_executable(BossBattle ${BOSSBATTLE_SOURCES})
 
-# ルートの自作 time.h が <time.h> を上書きするため、ルートを -I に加えない
+# ルートは dx9_compat/ と third_party/ の参照用(<time.h> を上書きしないよう、自作は timer.h にしている)
+set(BB_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(BossBattle PRIVATE
+	${CMAKE_CURRENT_SOURCE_DIR} ${BB_SRC}
+	${BB_SRC}/core ${BB_SRC}/input ${BB_SRC}/scene ${BB_SRC}/camera
+	${BB_SRC}/object ${BB_SRC}/game ${BB_SRC}/ui)
 if(EMSCRIPTEN)
 	# SDL2はEmscriptenのport(--use-port=sdl2)を使う。GLはWebGL2(GLES3)
 	target_compile_options(BossBattle PRIVATE --use-port=sdl2)

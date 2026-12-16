@@ -86,6 +86,7 @@
     <ClCompile>
       <PrecompiledHeader>
       </PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level4</WarningLevel>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -112,6 +113,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\input;$(ProjectDir)src\scene;$(ProjectDir)src\camera;$(ProjectDir)src\object;$(ProjectDir)src\game;$(ProjectDir)src\ui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level4</WarningLevel>
       <PrecompiledHeader>
       </PrecompiledHeader>
@@ -148,110 +150,110 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="application.cpp" />
-    <ClCompile Include="bg.cpp" />
-    <ClCompile Include="billboard.cpp" />
-    <ClCompile Include="bullet.cpp" />
-    <ClCompile Include="camera.cpp" />
-    <ClCompile Include="mode.cpp" />
-    <ClCompile Include="ranking.cpp" />
-    <ClCompile Include="title_camera.cpp" />
-    <ClCompile Include="combo.cpp" />
-    <ClCompile Include="damage.cpp" />
-    <ClCompile Include="debug_proc.cpp" />
-    <ClCompile Include="enemy.cpp" />
-    <ClCompile Include="fade.cpp" />
-    <ClCompile Include="fream.cpp" />
-    <ClCompile Include="game.cpp" />
-    <ClCompile Include="gauge.cpp" />
-    <ClCompile Include="hp.cpp" />
-    <ClCompile Include="input.cpp" />
-    <ClCompile Include="input_joypad.cpp" />
-    <ClCompile Include="input_keyboard.cpp" />
-    <ClCompile Include="item.cpp" />
-    <ClCompile Include="light.cpp" />
-    <ClCompile Include="line.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="mesh.cpp" />
-    <ClCompile Include="meshfield.cpp" />
-    <ClCompile Include="message.cpp" />
-    <ClCompile Include="model.cpp" />
-    <ClCompile Include="motion.cpp" />
-    <ClCompile Include="number.cpp" />
-    <ClCompile Include="num_board.cpp" />
-    <ClCompile Include="object.cpp" />
-    <ClCompile Include="object2D.cpp" />
-    <ClCompile Include="object3d.cpp" />
-    <ClCompile Include="objectX.cpp" />
-    <ClCompile Include="orbit.cpp" />
-    <ClCompile Include="player.cpp" />
-    <ClCompile Include="polygon.cpp" />
-    <ClCompile Include="renderer.cpp" />
-    <ClCompile Include="result.cpp" />
-    <ClCompile Include="sky.cpp" />
-    <ClCompile Include="sound.cpp" />
-    <ClCompile Include="stage.cpp" />
-    <ClCompile Include="texture.cpp" />
-    <ClCompile Include="time.cpp" />
-    <ClCompile Include="title.cpp" />
-    <ClCompile Include="tutoral.cpp" />
-    <ClCompile Include="utility.cpp" />
+    <ClCompile Include="src\core\application.cpp" />
+    <ClCompile Include="src\game\bg.cpp" />
+    <ClCompile Include="src\object\billboard.cpp" />
+    <ClCompile Include="src\game\bullet.cpp" />
+    <ClCompile Include="src\camera\camera.cpp" />
+    <ClCompile Include="src\scene\mode.cpp" />
+    <ClCompile Include="src\scene\ranking.cpp" />
+    <ClCompile Include="src\camera\title_camera.cpp" />
+    <ClCompile Include="src\ui\combo.cpp" />
+    <ClCompile Include="src\ui\damage.cpp" />
+    <ClCompile Include="src\core\debug_proc.cpp" />
+    <ClCompile Include="src\game\enemy.cpp" />
+    <ClCompile Include="src\scene\fade.cpp" />
+    <ClCompile Include="src\ui\fream.cpp" />
+    <ClCompile Include="src\scene\game.cpp" />
+    <ClCompile Include="src\ui\gauge.cpp" />
+    <ClCompile Include="src\ui\hp.cpp" />
+    <ClCompile Include="src\input\input.cpp" />
+    <ClCompile Include="src\input\input_joypad.cpp" />
+    <ClCompile Include="src\input\input_keyboard.cpp" />
+    <ClCompile Include="src\game\item.cpp" />
+    <ClCompile Include="src\core\light.cpp" />
+    <ClCompile Include="src\object\line.cpp" />
+    <ClCompile Include="src\core\main.cpp" />
+    <ClCompile Include="src\object\mesh.cpp" />
+    <ClCompile Include="src\object\meshfield.cpp" />
+    <ClCompile Include="src\ui\message.cpp" />
+    <ClCompile Include="src\object\model.cpp" />
+    <ClCompile Include="src\object\motion.cpp" />
+    <ClCompile Include="src\ui\number.cpp" />
+    <ClCompile Include="src\ui\num_board.cpp" />
+    <ClCompile Include="src\object\object.cpp" />
+    <ClCompile Include="src\object\object2D.cpp" />
+    <ClCompile Include="src\object\object3d.cpp" />
+    <ClCompile Include="src\object\objectX.cpp" />
+    <ClCompile Include="src\object\orbit.cpp" />
+    <ClCompile Include="src\game\player.cpp" />
+    <ClCompile Include="src\object\polygon.cpp" />
+    <ClCompile Include="src\core\renderer.cpp" />
+    <ClCompile Include="src\scene\result.cpp" />
+    <ClCompile Include="src\object\sky.cpp" />
+    <ClCompile Include="src\core\sound.cpp" />
+    <ClCompile Include="src\game\stage.cpp" />
+    <ClCompile Include="src\core\texture.cpp" />
+    <ClCompile Include="src\ui\timer.cpp" />
+    <ClCompile Include="src\scene\title.cpp" />
+    <ClCompile Include="src\scene\tutoral.cpp" />
+    <ClCompile Include="src\core\utility.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="application.h" />
+    <ClInclude Include="src\core\application.h" />
     <ClInclude Include="dx9_compat/d3d9.h" />
     <ClInclude Include="dx9_compat/win32.h" />
     <ClInclude Include="dx9_compat/dinput.h" />
     <ClInclude Include="dx9_compat/xinput.h" />
     <ClInclude Include="dx9_compat/d3dx9.h" />
     <ClInclude Include="dx9_compat/xaudio2.h" />
-    <ClInclude Include="bg.h" />
-    <ClInclude Include="billboard.h" />
-    <ClInclude Include="bullet.h" />
-    <ClInclude Include="camera.h" />
-    <ClInclude Include="mode.h" />
-    <ClInclude Include="ranking.h" />
-    <ClInclude Include="title_camera.h" />
-    <ClInclude Include="combo.h" />
-    <ClInclude Include="damage.h" />
-    <ClInclude Include="debug_proc.h" />
-    <ClInclude Include="enemy.h" />
-    <ClInclude Include="fade.h" />
-    <ClInclude Include="fream.h" />
-    <ClInclude Include="game.h" />
-    <ClInclude Include="gauge.h" />
-    <ClInclude Include="hp.h" />
-    <ClInclude Include="input.h" />
-    <ClInclude Include="input_joypad.h" />
-    <ClInclude Include="input_keyboard.h" />
-    <ClInclude Include="item.h" />
-    <ClInclude Include="light.h" />
-    <ClInclude Include="line.h" />
-    <ClInclude Include="main.h" />
-    <ClInclude Include="mesh.h" />
-    <ClInclude Include="meshfield.h" />
-    <ClInclude Include="message.h" />
-    <ClInclude Include="model.h" />
-    <ClInclude Include="motion.h" />
-    <ClInclude Include="number.h" />
-    <ClInclude Include="num_board.h" />
-    <ClInclude Include="object.h" />
-    <ClInclude Include="object2D.h" />
-    <ClInclude Include="object3d.h" />
-    <ClInclude Include="objectX.h" />
-    <ClInclude Include="orbit.h" />
-    <ClInclude Include="player.h" />
-    <ClInclude Include="polygon.h" />
-    <ClInclude Include="renderer.h" />
-    <ClInclude Include="result.h" />
-    <ClInclude Include="sky.h" />
-    <ClInclude Include="sound.h" />
-    <ClInclude Include="stage.h" />
-    <ClInclude Include="texture.h" />
-    <ClInclude Include="time.h" />
-    <ClInclude Include="title.h" />
-    <ClInclude Include="tutorial.h" />
-    <ClInclude Include="utility.h" />
+    <ClInclude Include="src\game\bg.h" />
+    <ClInclude Include="src\object\billboard.h" />
+    <ClInclude Include="src\game\bullet.h" />
+    <ClInclude Include="src\camera\camera.h" />
+    <ClInclude Include="src\scene\mode.h" />
+    <ClInclude Include="src\scene\ranking.h" />
+    <ClInclude Include="src\camera\title_camera.h" />
+    <ClInclude Include="src\ui\combo.h" />
+    <ClInclude Include="src\ui\damage.h" />
+    <ClInclude Include="src\core\debug_proc.h" />
+    <ClInclude Include="src\game\enemy.h" />
+    <ClInclude Include="src\scene\fade.h" />
+    <ClInclude Include="src\ui\fream.h" />
+    <ClInclude Include="src\scene\game.h" />
+    <ClInclude Include="src\ui\gauge.h" />
+    <ClInclude Include="src\ui\hp.h" />
+    <ClInclude Include="src\input\input.h" />
+    <ClInclude Include="src\input\input_joypad.h" />
+    <ClInclude Include="src\input\input_keyboard.h" />
+    <ClInclude Include="src\game\item.h" />
+    <ClInclude Include="src\core\light.h" />
+    <ClInclude Include="src\object\line.h" />
+    <ClInclude Include="src\core\main.h" />
+    <ClInclude Include="src\object\mesh.h" />
+    <ClInclude Include="src\object\meshfield.h" />
+    <ClInclude Include="src\ui\message.h" />
+    <ClInclude Include="src\object\model.h" />
+    <ClInclude Include="src\object\motion.h" />
+    <ClInclude Include="src\ui\number.h" />
+    <ClInclude Include="src\ui\num_board.h" />
+    <ClInclude Include="src\object\object.h" />
+    <ClInclude Include="src\object\object2D.h" />
+    <ClInclude Include="src\object\object3d.h" />
+    <ClInclude Include="src\object\objectX.h" />
+    <ClInclude Include="src\object\orbit.h" />
+    <ClInclude Include="src\game\player.h" />
+    <ClInclude Include="src\object\polygon.h" />
+    <ClInclude Include="src\core\renderer.h" />
+    <ClInclude Include="src\scene\result.h" />
+    <ClInclude Include="src\object\sky.h" />
+    <ClInclude Include="src\core\sound.h" />
+    <ClInclude Include="src\game\stage.h" />
+    <ClInclude Include="src\core\texture.h" />
+    <ClInclude Include="src\ui\timer.h" />
+    <ClInclude Include="src\scene\title.h" />
+    <ClInclude Include="src\scene\tutorial.h" />
+    <ClInclude Include="src\core\utility.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

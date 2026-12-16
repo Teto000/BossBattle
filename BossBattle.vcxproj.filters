@@ -53,294 +53,294 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
+    <ClCompile Include="src\core\main.cpp">
       <Filter>Main</Filter>
     </ClCompile>
-    <ClCompile Include="fade.cpp">
+    <ClCompile Include="src\scene\fade.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="game.cpp">
+    <ClCompile Include="src\scene\game.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="result.cpp">
+    <ClCompile Include="src\scene\result.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="title.cpp">
+    <ClCompile Include="src\scene\title.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="input.cpp">
+    <ClCompile Include="src\input\input.cpp">
       <Filter>Main\Application\Input</Filter>
     </ClCompile>
-    <ClCompile Include="input_joypad.cpp">
+    <ClCompile Include="src\input\input_joypad.cpp">
       <Filter>Main\Application\Input</Filter>
     </ClCompile>
-    <ClCompile Include="application.cpp">
+    <ClCompile Include="src\core\application.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="debug_proc.cpp">
+    <ClCompile Include="src\core\debug_proc.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="light.cpp">
+    <ClCompile Include="src\core\light.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="object.cpp">
+    <ClCompile Include="src\object\object.cpp">
       <Filter>Main\Object</Filter>
     </ClCompile>
-    <ClCompile Include="renderer.cpp">
+    <ClCompile Include="src\core\renderer.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="sound.cpp">
+    <ClCompile Include="src\core\sound.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="texture.cpp">
+    <ClCompile Include="src\core\texture.cpp">
       <Filter>Main\Application</Filter>
     </ClCompile>
-    <ClCompile Include="object2D.cpp">
+    <ClCompile Include="src\object\object2D.cpp">
       <Filter>Main\Object\Object2D</Filter>
     </ClCompile>
-    <ClCompile Include="object3d.cpp">
+    <ClCompile Include="src\object\object3d.cpp">
       <Filter>Main\Object\Object3D</Filter>
     </ClCompile>
-    <ClCompile Include="objectX.cpp">
+    <ClCompile Include="src\object\objectX.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="player.cpp">
+    <ClCompile Include="src\game\player.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="model.cpp">
+    <ClCompile Include="src\object\model.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="meshfield.cpp">
+    <ClCompile Include="src\object\meshfield.cpp">
       <Filter>Main\Object\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="mesh.cpp">
+    <ClCompile Include="src\object\mesh.cpp">
       <Filter>Main\Object\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="enemy.cpp">
+    <ClCompile Include="src\game\enemy.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="bg.cpp">
+    <ClCompile Include="src\game\bg.cpp">
       <Filter>Main\Object\Object2D</Filter>
     </ClCompile>
-    <ClCompile Include="input_keyboard.cpp">
+    <ClCompile Include="src\input\input_keyboard.cpp">
       <Filter>Main\Application\Input</Filter>
     </ClCompile>
-    <ClCompile Include="line.cpp">
+    <ClCompile Include="src\object\line.cpp">
       <Filter>Main\Object\Object3D</Filter>
     </ClCompile>
-    <ClCompile Include="polygon.cpp">
+    <ClCompile Include="src\object\polygon.cpp">
       <Filter>Main\Object\Object2D</Filter>
     </ClCompile>
-    <ClCompile Include="message.cpp">
+    <ClCompile Include="src\ui\message.cpp">
       <Filter>Main\Object\Object2D</Filter>
     </ClCompile>
-    <ClCompile Include="gauge.cpp">
+    <ClCompile Include="src\ui\gauge.cpp">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClCompile>
-    <ClCompile Include="billboard.cpp">
+    <ClCompile Include="src\object\billboard.cpp">
       <Filter>Main\Object\Billboard</Filter>
     </ClCompile>
-    <ClCompile Include="number.cpp">
+    <ClCompile Include="src\ui\number.cpp">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClCompile>
-    <ClCompile Include="combo.cpp">
+    <ClCompile Include="src\ui\combo.cpp">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClCompile>
-    <ClCompile Include="fream.cpp">
+    <ClCompile Include="src\ui\fream.cpp">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClCompile>
-    <ClCompile Include="sky.cpp">
+    <ClCompile Include="src\object\sky.cpp">
       <Filter>Main\Object\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="hp.cpp">
+    <ClCompile Include="src\ui\hp.cpp">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClCompile>
-    <ClCompile Include="utility.cpp">
+    <ClCompile Include="src\core\utility.cpp">
       <Filter>Main</Filter>
     </ClCompile>
-    <ClCompile Include="motion.cpp">
+    <ClCompile Include="src\object\motion.cpp">
       <Filter>Main</Filter>
     </ClCompile>
-    <ClCompile Include="stage.cpp">
+    <ClCompile Include="src\game\stage.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="damage.cpp">
+    <ClCompile Include="src\ui\damage.cpp">
       <Filter>Main\Object\Billboard\Number</Filter>
     </ClCompile>
-    <ClCompile Include="num_board.cpp">
+    <ClCompile Include="src\ui\num_board.cpp">
       <Filter>Main\Object\Billboard\Number</Filter>
     </ClCompile>
-    <ClCompile Include="bullet.cpp">
+    <ClCompile Include="src\game\bullet.cpp">
       <Filter>Main\Object\Billboard\Bullet</Filter>
     </ClCompile>
-    <ClCompile Include="orbit.cpp">
+    <ClCompile Include="src\object\orbit.cpp">
       <Filter>Main\Object\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="item.cpp">
+    <ClCompile Include="src\game\item.cpp">
       <Filter>Main\Object\Billboard</Filter>
     </ClCompile>
-    <ClCompile Include="time.cpp">
+    <ClCompile Include="src\ui\timer.cpp">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClCompile>
-    <ClCompile Include="camera.cpp">
+    <ClCompile Include="src\camera\camera.cpp">
       <Filter>Main\Application\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="title_camera.cpp">
+    <ClCompile Include="src\camera\title_camera.cpp">
       <Filter>Main\Application\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="ranking.cpp">
+    <ClCompile Include="src\scene\ranking.cpp">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClCompile>
-    <ClCompile Include="tutoral.cpp">
+    <ClCompile Include="src\scene\tutoral.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="mode.cpp">
+    <ClCompile Include="src\scene\mode.cpp">
       <Filter>Main\Application\Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="main.h">
+    <ClInclude Include="src\core\main.h">
       <Filter>Main</Filter>
     </ClInclude>
-    <ClInclude Include="fade.h">
+    <ClInclude Include="src\scene\fade.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="game.h">
+    <ClInclude Include="src\scene\game.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="result.h">
+    <ClInclude Include="src\scene\result.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="title.h">
+    <ClInclude Include="src\scene\title.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="input.h">
+    <ClInclude Include="src\input\input.h">
       <Filter>Main\Application\Input</Filter>
     </ClInclude>
-    <ClInclude Include="input_joypad.h">
+    <ClInclude Include="src\input\input_joypad.h">
       <Filter>Main\Application\Input</Filter>
     </ClInclude>
-    <ClInclude Include="application.h">
+    <ClInclude Include="src\core\application.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="debug_proc.h">
+    <ClInclude Include="src\core\debug_proc.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="light.h">
+    <ClInclude Include="src\core\light.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="object.h">
+    <ClInclude Include="src\object\object.h">
       <Filter>Main\Object</Filter>
     </ClInclude>
-    <ClInclude Include="renderer.h">
+    <ClInclude Include="src\core\renderer.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="sound.h">
+    <ClInclude Include="src\core\sound.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="texture.h">
+    <ClInclude Include="src\core\texture.h">
       <Filter>Main\Application</Filter>
     </ClInclude>
-    <ClInclude Include="object2D.h">
+    <ClInclude Include="src\object\object2D.h">
       <Filter>Main\Object\Object2D</Filter>
     </ClInclude>
-    <ClInclude Include="object3d.h">
+    <ClInclude Include="src\object\object3d.h">
       <Filter>Main\Object\Object3D</Filter>
     </ClInclude>
-    <ClInclude Include="objectX.h">
+    <ClInclude Include="src\object\objectX.h">
       <Filter>Main\Object\ObjectX</Filter>
     </ClInclude>
-    <ClInclude Include="player.h">
+    <ClInclude Include="src\game\player.h">
       <Filter>Main\Object\ObjectX</Filter>
     </ClInclude>
-    <ClInclude Include="model.h">
+    <ClInclude Include="src\object\model.h">
       <Filter>Main\Object\ObjectX</Filter>
     </ClInclude>
-    <ClInclude Include="meshfield.h">
+    <ClInclude Include="src\object\meshfield.h">
       <Filter>Main\Object\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="mesh.h">
+    <ClInclude Include="src\object\mesh.h">
       <Filter>Main\Object\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="enemy.h">
+    <ClInclude Include="src\game\enemy.h">
       <Filter>Main\Object\ObjectX</Filter>
     </ClInclude>
-    <ClInclude Include="bg.h">
+    <ClInclude Include="src\game\bg.h">
       <Filter>Main\Object\Object2D</Filter>
     </ClInclude>
-    <ClInclude Include="input_keyboard.h">
+    <ClInclude Include="src\input\input_keyboard.h">
       <Filter>Main\Application\Input</Filter>
     </ClInclude>
-    <ClInclude Include="line.h">
+    <ClInclude Include="src\object\line.h">
       <Filter>Main\Object\Object3D</Filter>
     </ClInclude>
-    <ClInclude Include="polygon.h">
+    <ClInclude Include="src\object\polygon.h">
       <Filter>Main\Object\Object2D</Filter>
     </ClInclude>
-    <ClInclude Include="message.h">
+    <ClInclude Include="src\ui\message.h">
       <Filter>Main\Object\Object2D</Filter>
     </ClInclude>
-    <ClInclude Include="gauge.h">
+    <ClInclude Include="src\ui\gauge.h">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClInclude>
-    <ClInclude Include="hp.h">
+    <ClInclude Include="src\ui\hp.h">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClInclude>
-    <ClInclude Include="billboard.h">
+    <ClInclude Include="src\object\billboard.h">
       <Filter>Main\Object\Billboard</Filter>
     </ClInclude>
-    <ClInclude Include="number.h">
+    <ClInclude Include="src\ui\number.h">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClInclude>
-    <ClInclude Include="combo.h">
+    <ClInclude Include="src\ui\combo.h">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClInclude>
-    <ClInclude Include="fream.h">
+    <ClInclude Include="src\ui\fream.h">
       <Filter>Main\Object\Object2D\Gauge</Filter>
     </ClInclude>
-    <ClInclude Include="sky.h">
+    <ClInclude Include="src\object\sky.h">
       <Filter>Main\Object\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="utility.h">
+    <ClInclude Include="src\core\utility.h">
       <Filter>Main</Filter>
     </ClInclude>
-    <ClInclude Include="motion.h">
+    <ClInclude Include="src\object\motion.h">
       <Filter>Main</Filter>
     </ClInclude>
-    <ClInclude Include="stage.h">
+    <ClInclude Include="src\game\stage.h">
       <Filter>Main\Object\ObjectX</Filter>
     </ClInclude>
-    <ClInclude Include="damage.h">
+    <ClInclude Include="src\ui\damage.h">
       <Filter>Main\Object\Billboard\Number</Filter>
     </ClInclude>
-    <ClInclude Include="num_board.h">
+    <ClInclude Include="src\ui\num_board.h">
       <Filter>Main\Object\Billboard\Number</Filter>
     </ClInclude>
-    <ClInclude Include="bullet.h">
+    <ClInclude Include="src\game\bullet.h">
       <Filter>Main\Object\Billboard\Bullet</Filter>
     </ClInclude>
-    <ClInclude Include="orbit.h">
+    <ClInclude Include="src\object\orbit.h">
       <Filter>Main\Object\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="item.h">
+    <ClInclude Include="src\game\item.h">
       <Filter>Main\Object\Billboard</Filter>
     </ClInclude>
-    <ClInclude Include="time.h">
+    <ClInclude Include="src\ui\timer.h">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClInclude>
-    <ClInclude Include="camera.h">
+    <ClInclude Include="src\camera\camera.h">
       <Filter>Main\Application\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="title_camera.h">
+    <ClInclude Include="src\camera\title_camera.h">
       <Filter>Main\Application\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="ranking.h">
+    <ClInclude Include="src\scene\ranking.h">
       <Filter>Main\Object\Object2D\Number</Filter>
     </ClInclude>
-    <ClInclude Include="tutorial.h">
+    <ClInclude Include="src\scene\tutorial.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="mode.h">
+    <ClInclude Include="src\scene\mode.h">
       <Filter>Main\Application\Scene</Filter>
     </ClInclude>
   </ItemGroup>

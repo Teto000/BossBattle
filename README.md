@@ -104,11 +104,17 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 
 | パス | 内容 |
 |---|---|
-| `*.cpp` / `*.h`(直下) | ゲーム本体 |
+| `src/core/` | 起動・アプリ本体・描画・音・テクスチャ・デバッグ表示・汎用処理 |
+| `src/input/` | キーボード・パッドの入力 |
+| `src/scene/` | モード管理・タイトル・チュートリアル・ゲーム・リザルト・ランキング・フェード |
+| `src/camera/` | カメラ |
+| `src/object/` | 描画オブジェクトの基底・メッシュ・モデル・モーションなど |
+| `src/game/` | プレイヤー・敵・弾・アイテム・ステージ・背景 |
+| `src/ui/` | HP・ゲージ・数字・コンボ・ダメージ・メッセージ・タイマー |
 | `dx9_compat/` | DirectX 9・DirectInput・XAudio2・XInput・Win32 の互換ヘッダー(SDL・GL・stb は含まない) |
-| `platform_main.cpp` | 起動処理・ウィンドウ・入力・音声・Web 用ループ |
-| `platform_gl.cpp` | OpenGL(Web では WebGL2)による描画の実装 |
-| `platform_image.cpp` | 画像の読み込み(stb_image) |
+| `src/platform/platform_main.cpp` | 起動処理・ウィンドウ・入力・音声・Web 用ループ |
+| `src/platform/platform_gl.cpp` | OpenGL(Web では WebGL2)による描画の実装 |
+| `src/platform/platform_image.cpp` | 画像の読み込み(stb_image) |
 | `web/shell.html` | Web 用のページ(進捗表示・開始ボタン) |
 | `third_party/` | 外部ライブラリ(`stb_image.h`)。出典は `third_party/README.md` |
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング。音源の元ファイル名は `data/README.md` |

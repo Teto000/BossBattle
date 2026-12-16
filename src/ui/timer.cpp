@@ -9,7 +9,7 @@
 // インクルード
 //----------------------
 #include <string>
-#include "time.h"
+#include "timer.h"
 #include "number.h"
 #include "game.h"
 #include "renderer.h"

@@ -13,7 +13,7 @@
 #include <vector>
 #include <algorithm>
 #include "ranking.h"
-#include "time.h"
+#include "timer.h"
 #include "game.h"
 #include "renderer.h"
 #include "input.h"
