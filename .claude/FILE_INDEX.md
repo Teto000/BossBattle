@@ -13,6 +13,7 @@
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング(実行時にリポジトリ直下から相対で読む) |
 | `web/shell.html` | Web 版のページ(進捗表示・開始ボタン) |
 | `CMakeLists.txt` | mac / Web のビルド定義(`src/` を再帰で収集) |
+| `Makefile` | Web 版のビルド・配信の短縮コマンド(`make web` / `make serve` / `make run`) |
 | `BossBattle.sln` / `.vcxproj` / `.filters` | Windows(Visual Studio)用。ファイルを足したら `.vcxproj` と `.filters` にも書く |
 
 ## src/core — 起動・基盤
