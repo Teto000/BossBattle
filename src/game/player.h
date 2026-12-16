@@ -172,6 +172,7 @@ private:
 	//-------------------------
 	static const int nMaxLine = 12;				//線の最大数
 	static const int nSwordNumber = 4;			//剣モデルの番号
+	static const int nBlendFrame = 10;			//攻撃終了時の補間フレーム数
 	static const int nResetModeTime = 600;		//モードチェンジ終了までの時間
 	static const int nNeedEnhanceCombo = 30;	//攻撃の強化に必要なコンボ数
 	static const float fDefaultAttack;			//基本の攻撃力
@@ -232,6 +233,10 @@ private:
 	MOTION_SET m_aMotionSet[MOTION_MAX];	//モーション情報
 	MOTION_TYPE m_type;						//現在のモーション
 	MOTION_TYPE m_typeOld;					//1つ前のモーション
+	MOTION_TYPE m_typeApplied;				//前回SetMotionで適用したモーション
+	D3DXVECTOR3 m_aBlendPos[MAX_PARTS];		//補間元の位置
+	D3DXVECTOR3 m_aBlendRot[MAX_PARTS];		//補間元の向き
+	int m_nCntBlend;						//補間カウンター
 };
 
 #endif
