@@ -229,9 +229,6 @@ void CRenderer::Draw()
 		CObject::DrawAll();
 
 #ifdef _DEBUG
-		// FPS表示
-		DrawFPS();
-
 		CDebugProc::Draw();
 #endif // _DEBUG
 
@@ -242,18 +239,3 @@ void CRenderer::Draw()
 	// バックバッファとフロントバッファの入れ替え
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
 }
-
-#ifdef _DEBUG
-//=============================================================================
-// FPS表示
-//=============================================================================
-void CRenderer::DrawFPS()
-{
-	int nCntFPS = GetFPS();	//FPSを取得
-
-	RECT rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT };
-	TCHAR str[256];
-
-	wsprintf(str, _T("FPS : %d\n"), nCntFPS);
-}
-#endif // _DEBUG

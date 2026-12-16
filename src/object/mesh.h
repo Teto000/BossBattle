@@ -31,8 +31,6 @@ public:
 	void Update() override;
 	void Draw() override;
 
-	void CollisionMesh();	//メッシュフィールドの当たり判定
-
 	void SetMeshSize(int nDivision, float fWidth);	//最大幅の設定
 	void SetTexture(CTexture::TEXTURE texture);		//テクスチャの設定
 
