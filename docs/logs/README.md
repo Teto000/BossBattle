@@ -1,0 +1,10 @@
+# 振り返りログ 索引
+
+新しいログを足したら、ここに1行追記する。ファイル名は `日付-内容を表す英語スラッグ.md`(ブランチ名の `feature-` は付けない)。
+
+| 日付 | タイトル | PR | 要約 | ログ |
+|---|---|---|---|---|
+| 2026-12-15 | DirectX9 互換ヘッダーの導入 | #1 | `d3dx9.h` の互換版を `dx9_compat/` に用意し、`D3DXVECTOR3` を自前定義に置き換え。DirectX SDK なしでビルドできる土台 | [20261215-dx9-compat-header.md](20261215-dx9-compat-header.md) |
+| 2026-12-15 | mac ネイティブ版(SDL2 + OpenGL) | #2 | 互換ヘッダーの先を SDL2 + OpenGL 3.3 で実装し、mac で動作。DirectX 側の不足は互換側に追加 | [20261215-mac-native-sdl2-opengl.md](20261215-mac-native-sdl2-opengl.md) |
+| 2026-12-16 | Web(ブラウザ)対応(Emscripten + WebGL2) | #3 | 蓄積式ループと「クリックして開始」で音の自動再生制限を回避。Web 固有処理は `#ifdef __EMSCRIPTEN__` と `web/shell.html` に集約 | [20261216-web-emscripten-webgl2.md](20261216-web-emscripten-webgl2.md) |
+| 2026-12-16 | `src/` 配下へのディレクトリ整理 | #4 | 直下の約 100 ファイルを役割別の 8 フォルダへ移動(中身は変更なし)。自作 `time.h` を `timer.h` に改名し、ファイル索引を追加 | [20261216-src-directory-layout.md](20261216-src-directory-layout.md) |
