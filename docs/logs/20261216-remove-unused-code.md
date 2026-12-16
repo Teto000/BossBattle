@@ -1,4 +1,4 @@
-# 振り返り: feature/remove-unused-code(2026-12-16、PR #?)
+# 振り返り: feature/remove-unused-code(2026-12-16、PR #8)
 
 ## 依頼内容
 

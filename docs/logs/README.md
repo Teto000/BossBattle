@@ -10,4 +10,4 @@
 | 2026-12-16 | `src/` 配下へのディレクトリ整理 | #4 | 直下の約 100 ファイルを役割別の 8 フォルダへ移動(中身は変更なし)。自作 `time.h` を `timer.h` に改名し、ファイル索引を追加 | [20261216-src-directory-layout.md](20261216-src-directory-layout.md) |
 | 2026-12-16 | 空の球の修正 | #6 | 頂点を (n+1)×(n+1) にし、UV と巻き順を直して内側から継ぎ目なく表示。`OBJTYPE_SKY` を追加 | [20261216-sky-sphere-fix.md](20261216-sky-sphere-fix.md) |
 | 2026-12-16 | プレイヤー攻撃モーション3種の改良 | #7 | `player.txt` の通常攻撃1・2・回転切りに溜め・加速・減速・硬直を付け、1段→2段→回転で威力が上がって見えるよう総フレーム数と COLLISION も調整。攻撃終了時は待機へ10フレーム補間。Web 版の Makefile(`make web` / `serve` / `run`)も追加 | [20261216-player-attack-motion.md](20261216-player-attack-motion.md) |
-| 2026-12-16 | 未使用コードの削除 | #? | 未使用の関数・インライン・メンバー変数・enum・コメントアウトコード・`data/mqo/*.mqo` を削除。数値がずれる enum や表と対応する値は残した | [20261216-remove-unused-code.md](20261216-remove-unused-code.md) |
+| 2026-12-16 | 未使用コードの削除 | #8 | 未使用の関数・インライン・メンバー変数・enum・コメントアウトコード・`data/mqo/*.mqo` を削除。数値がずれる enum や表と対応する値は残した | [20261216-remove-unused-code.md](20261216-remove-unused-code.md) |
