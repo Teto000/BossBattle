@@ -1,4 +1,4 @@
-# 振り返り: feature/player-attack-motion(2026-12-16、PR 未作成)
+# 振り返り: feature/player-attack-motion(2026-12-16、PR #7)
 
 ## 依頼内容
 
