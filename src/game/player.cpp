@@ -75,6 +75,8 @@ CPlayer::CPlayer() : CObject(0)
 	m_bEnhance = false;			//技が強化される状態
 	m_bCntAttack = false;		//連撃数を数える状態
 	m_type = MOTION_IDOL;		//現在のモーション
+	m_typeApplied = MOTION_IDOL;	//前回適用したモーション
+	m_nCntBlend = nBlendFrame;	//補間なし
 	m_pHP = nullptr;			//HP
 	m_pCombo = nullptr;			//コンボ
 	m_pDamage = nullptr;		//ダメージ
@@ -1496,6 +1498,24 @@ void CPlayer::GetFileMotion()
 //==========================================
 void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 {
+	if (type >= MOTION_ATTACK_1)
+	{//攻撃中は補間しない
+		m_nCntBlend = nBlendFrame;
+	}
+	else if (m_typeApplied >= MOTION_ATTACK_1)
+	{//攻撃から抜けた直後は、攻撃最終姿勢から補間する
+		for (int i = 1; i < MAX_PARTS; i++)
+		{
+			if (m_pModel[i])
+			{
+				m_aBlendPos[i] = m_pModel[i]->GetPos();
+				m_aBlendRot[i] = m_pModel[i]->GetRot();
+			}
+		}
+		m_nCntBlend = 0;
+	}
+	m_typeApplied = type;
+
 	if (m_nCurrentKey + 1 >= nNumKey)
 	{//キーが最大数に達したら
 		if (bLoop)
@@ -1583,11 +1603,29 @@ void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 		//-------------------------------------------------------
 		// モデル情報の設定
 		//-------------------------------------------------------
+		if (m_nCntBlend < nBlendFrame)
+		{//補間中なら保存した姿勢から目標姿勢へ寄せる(回転切りの複数回転分はfmodfで落とす)
+			float fBlend = (m_nCntBlend + 1) / (float)nBlendFrame;
+
+			fPosX = m_aBlendPos[i].x + (fPosX - m_aBlendPos[i].x) * fBlend;
+			fPosY = m_aBlendPos[i].y + (fPosY - m_aBlendPos[i].y) * fBlend;
+			fPosZ = m_aBlendPos[i].z + (fPosZ - m_aBlendPos[i].z) * fBlend;
+			fRotX = m_aBlendRot[i].x + CUtility::GetNorRot(fmodf(fRotX - m_aBlendRot[i].x, D3DX_PI * 2)) * fBlend;
+			fRotY = m_aBlendRot[i].y + CUtility::GetNorRot(fmodf(fRotY - m_aBlendRot[i].y, D3DX_PI * 2)) * fBlend;
+			fRotZ = m_aBlendRot[i].z + CUtility::GetNorRot(fmodf(fRotZ - m_aBlendRot[i].z, D3DX_PI * 2)) * fBlend;
+		}
+
 		//位置の設定
 		m_pModel[i]->SetPos(D3DXVECTOR3(fPosX, fPosY, fPosZ));
 
 		//向きの設定
 		m_pModel[i]->SetRot(D3DXVECTOR3(fRotX, fRotY, fRotZ));
+	}
+
+	//補間カウンターを進める
+	if (m_nCntBlend < nBlendFrame)
+	{
+		m_nCntBlend++;
 	}
 
 	//モーションカウンターを進める
