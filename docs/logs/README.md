@@ -9,4 +9,4 @@
 | 2026-12-16 | Web(ブラウザ)対応(Emscripten + WebGL2) | #3 | 蓄積式ループと「クリックして開始」で音の自動再生制限を回避。Web 固有処理は `#ifdef __EMSCRIPTEN__` と `web/shell.html` に集約 | [20261216-web-emscripten-webgl2.md](20261216-web-emscripten-webgl2.md) |
 | 2026-12-16 | `src/` 配下へのディレクトリ整理 | #4 | 直下の約 100 ファイルを役割別の 8 フォルダへ移動(中身は変更なし)。自作 `time.h` を `timer.h` に改名し、ファイル索引を追加 | [20261216-src-directory-layout.md](20261216-src-directory-layout.md) |
 | 2026-12-16 | 空の球の修正 | #6 | 頂点を (n+1)×(n+1) にし、UV と巻き順を直して内側から継ぎ目なく表示。`OBJTYPE_SKY` を追加 | [20261216-sky-sphere-fix.md](20261216-sky-sphere-fix.md) |
-| 2026-12-16 | プレイヤー攻撃モーション3種の改良 | - | `player.txt` の通常攻撃1・2・回転切りに、溜め・加速・減速・硬直を付けて見た目を改良。判定値と総フレーム数は不変 | [20261216-player-attack-motion.md](20261216-player-attack-motion.md) |
+| 2026-12-16 | プレイヤー攻撃モーション3種の改良 | - | `player.txt` の通常攻撃1・2・回転切りに溜め・加速・減速・硬直を付け、1段→2段→回転で威力が上がって見えるよう総フレーム数と COLLISION も調整。攻撃終了時は待機へ10フレーム補間 | [20261216-player-attack-motion.md](20261216-player-attack-motion.md) |
