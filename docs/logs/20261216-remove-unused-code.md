@@ -40,6 +40,8 @@
 | commit | 内容 |
 |---|---|
 | `730c1a5` | 未使用の関数・メンバー変数・enum・コメントアウトコード・mqo を削除する |
+| `51057c8` | 未使用コード削除の振り返りログと索引を追加する |
+| `0630c9e` | 未使用の CollisionMesh・DrawFPS・MODE_FADE・OBJTYPE_STYLESHIFT を削除する |
 
 ## 未確認・既知の制約
 
