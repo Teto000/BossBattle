@@ -1,0 +1,15 @@
+# BossBattle
+
+DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscripten)でも動かす。ビルドと起動は `README.md`、ファイルの場所は `.claude/FILE_INDEX.md` を参照する。
+
+## 作業終了時のルール
+
+作業の区切り(PR にまとめる単位)で、次の2つを行う。
+
+1. `docs/logs/` に振り返りログを追加する
+   - ファイル名は `日付-内容を表す英語スラッグ.md`(例: `20261216-web-emscripten-webgl2.md`)。ブランチ名の `feature-` は付けない
+   - 先頭行は `# 振り返り: ブランチ名(日付、PR #n)`。構成は既存のログ(依頼内容 / 対応内容 / コミット / 未確認・既知の制約)に合わせる
+
+2. `docs/logs/README.md` の索引表に1行追記する(日付・日本語タイトル・PR・要約・ログへのリンク)
+
+- ファイルの追加・移動・改名をしたときは、`.claude/FILE_INDEX.md` も更新する
