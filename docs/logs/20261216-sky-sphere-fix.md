@@ -1,4 +1,4 @@
-# 振り返り: feature/sky-sphere-fix(2026-12-16、PR 未作成)
+# 振り返り: feature/sky-sphere-fix(2026-12-16、PR #6)
 
 ## 依頼内容
 
