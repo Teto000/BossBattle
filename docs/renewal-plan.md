@@ -9,7 +9,8 @@
 | 道具 | Claude Code と Muse(画像生成) |
 | 文字コード | ソースを Shift-JIS(CP932)から UTF-8 へ変換する |
 | 音源 | 圧縮する(方式は下の「提案中」) |
-| 担当範囲 | README にまとめ、AI の Author 表記の方法も見直す |
+| 担当範囲 | README にまとめる。友人の名前は README などの文書に書かず、該当ファイルの Author にだけ残す |
+| Author 表記 | AI の新規作成は `Author : Claude Code`、処理を変更した既存ファイルは `Modified : Claude Code(内容)` を併記。機械的な変更や削除だけのファイルには付けない。友人のコードは `Author : 名前(ベース)` |
 | `feature/player-combo-attacks` | マージしない。参考用 |
 
 ## 順番(提案中)
@@ -33,6 +34,3 @@
 |---|---|
 | 公開 | GitHub Actions で Web ビルドし、`master` へのマージで GitHub Pages へ配置する |
 | 音源 | BGM を OGG にして `stb_vorbis` で展開する。SE は WAV のまま |
-| UTF-8 | 単独の PR で一括変換し、`.vcxproj` に `/utf-8` を追加する |
-| Author | AI の新規作成は `Author : Claude Code`、処理を変更した既存ファイルは `Modified : Claude Code(内容)` を併記、include パス・改名・コメントだけのファイルは AI の表記を削除する |
-| README | 「自作部分」「AI で改修した部分」「自分が判断したこと」を分ける。他の作者名(katsuki mizuki、Koduna Hirohito)との関係も書く |

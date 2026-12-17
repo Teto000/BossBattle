@@ -12,6 +12,36 @@ platform_*.cpp(SDL2 + OpenGL でフックを実装)
 mac: OpenGL 3.3 core / Web: WebGL2(OpenGL ES 3.0)
 ```
 
+## 担当範囲
+
+学生時代に作ったゲームを、Claude Code を使って改修しています。
+
+### 学生時代に作った部分
+
+- ゲーム本体(プレイヤー・敵・攻撃・当たり判定・UI・画面遷移・カメラなど)
+
+- テクスチャ読み込み(`texture`)とパッド入力(`input_joypad`)は、友人が作ったコードをベースにしています
+
+### AI(Claude Code)で改修した部分
+
+| 内容 | 主な場所 |
+|---|---|
+| DirectX SDK なしでビルドするための互換ヘッダー | `dx9_compat/` |
+| mac / Web 対応(SDL2 + OpenGL / WebGL2) | `src/platform/`、`web/`、`CMakeLists.txt`、`Makefile` |
+| 不具合の修正(空の球、境界外書き込み、初期化漏れ) | `sky`、`mesh`、`object` |
+| プレイヤーの攻撃モーションの改良 | `data/MOTION/player.txt`、`player` |
+| 整理(ディレクトリ構成、未使用コードの削除、UTF-8 化) | 全体 |
+
+### 自分が判断したこと
+
+- DirectX の不足は、ゲームコードを直さず互換ヘッダー側に足す
+
+- Web 固有の処理は `#ifdef __EMSCRIPTEN__` と `web/shell.html` にまとめる
+
+- 整理の作業では、ゲームの動作を変えない
+
+ソース先頭の `Author` は作成者、`Modified` は処理を変更した人です。include パス・改名・コメントなどの機械的な変更は記載していません。経緯は `docs/logs/` にあります。
+
 ## mac ネイティブ
 
 前提: CMake 3.16 以上、SDL2(CMake から `find_package(SDL2 CONFIG)` で見つかること)。
@@ -136,6 +166,6 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 | 対象 | 内容 |
 |---|---|
 | `third_party/stb_image.h` | v2.34。MIT / Public Domain の選択制で、本プロジェクトでは MIT を選択(全文はファイル末尾) |
-| 音源(`data/BGM/`・`data/SE/`) | 元のファイル名は `data/README.md` に記録。出典・ライセンスは不明 |
-| モデル・テクスチャ・モーション | 出典・ライセンスは不明 |
+| 音源(`data/BGM/`・`data/SE/`) | 帰属表示が不要なフリー素材を使用。元のファイル名は `data/README.md` に記録 |
+| モデル・テクスチャ・モーション | 帰属表示が不要なフリー素材を使用 |
 | このプロジェクト自体 | ライセンスは未設定 |

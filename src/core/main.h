@@ -2,7 +2,6 @@
 //
 // メインヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _MAIN_H_

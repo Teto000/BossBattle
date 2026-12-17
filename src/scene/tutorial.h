@@ -2,7 +2,6 @@
 //
 // チュートリアルヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _TUTORIAL_H_

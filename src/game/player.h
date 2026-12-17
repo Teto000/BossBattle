@@ -2,7 +2,7 @@
 //
 // プレイヤーヘッダー
 // Author:Teruto Sato
-// Author : Claude Code
+// Modified : Claude Code(攻撃終了時のモーション補間)
 //
 //===================================================
 #ifndef _PLAYER_H_

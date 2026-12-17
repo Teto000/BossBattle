@@ -2,7 +2,6 @@
 //
 // オブジェクト3Dヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _OBJECT3D_H_

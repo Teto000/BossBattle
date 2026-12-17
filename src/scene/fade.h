@@ -2,7 +2,6 @@
 //
 // フェードヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _FADE_H_

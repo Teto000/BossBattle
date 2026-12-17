@@ -2,7 +2,6 @@
 //
 // レンダリングヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _RENDERER_H_

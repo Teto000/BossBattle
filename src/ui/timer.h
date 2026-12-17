@@ -2,7 +2,6 @@
 //
 // タイマーヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _CTIME_CLASS_H_

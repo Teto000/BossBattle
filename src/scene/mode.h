@@ -2,7 +2,6 @@
 //
 // モードヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _MODE_H_

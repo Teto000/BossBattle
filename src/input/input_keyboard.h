@@ -2,7 +2,6 @@
 //
 // キーボードヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _INPUT_KEYBORD_H_

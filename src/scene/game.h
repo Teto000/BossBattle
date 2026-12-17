@@ -2,7 +2,6 @@
 //
 // ゲームヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //====================================================
 #ifndef _GAME_H_

@@ -2,7 +2,7 @@
 //
 // メッシュの処理
 // Author : Sato Teruto
-// Author : Claude Code
+// Modified : Claude Code(インデックスの境界外書き込みを修正)
 //
 //===================================================
 

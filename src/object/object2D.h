@@ -2,7 +2,6 @@
 //
 // オブジェクト2Dヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //=====================================
 #ifndef _OBJECT2D_H_

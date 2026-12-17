@@ -1,8 +1,8 @@
 //**************************************************
 // 
 // texture.h
-// Author  : katsuki mizuki
-// Author : Claude Code
+// Author   : katsuki mizuki(ベース)
+// Modified : Sato Teruto
 // 
 //**************************************************
 #ifndef _TEXTURE_H_	//このマクロ定義がされてなかったら

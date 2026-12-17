@@ -2,7 +2,6 @@
 //
 // アプリケーションヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _APPLICATION_H_
