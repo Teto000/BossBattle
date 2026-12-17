@@ -1,37 +1,37 @@
 //===================================================
 //
-// ƒƒbƒVƒ…‚Ìˆ—
+// ãƒ¡ãƒƒã‚·ãƒ¥ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "sky.h"
 #include "application.h"
 #include "renderer.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CSky::CSky() : CObject(0)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//Œü‚«
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å‘ã
 
-	m_nNumVtx = 0;			//’¸“_”
-	m_nNumPolygon = 0;		//ƒ|ƒŠƒSƒ“”
-	m_nNumIndex = 0;		//ƒCƒ“ƒfƒbƒNƒX”
-	m_vertical = 0;			//‚’¼•ûŒü‚Ì•ªŠ„”
-	m_fWidth = 0.0f;		//•
+	m_nNumVtx = 0;			//é ‚ç‚¹æ•°
+	m_nNumPolygon = 0;		//ãƒãƒªã‚´ãƒ³æ•°
+	m_nNumIndex = 0;		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	m_vertical = 0;			//åž‚ç›´æ–¹å‘ã®åˆ†å‰²æ•°
+	m_fWidth = 0.0f;		//å¹…
 
-	m_pVtxBuff = nullptr;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	m_pIdxBuff = nullptr;	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	m_pVtxBuff = nullptr;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	m_pIdxBuff = nullptr;	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CSky::~CSky()
 {
@@ -39,29 +39,29 @@ CSky::~CSky()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CSky::Init(D3DXVECTOR3 pos)
 {
-	m_pos = pos;			//ˆÊ’u
-	m_vertical = 20;		//•ªŠ„”
-	m_fWidth = 10000.0f;	//•
+	m_pos = pos;			//ä½ç½®
+	m_vertical = 20;		//åˆ†å‰²æ•°
+	m_fWidth = 10000.0f;	//å¹…
 
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚ÌŽæ“¾
-
-	//----------------------------------
-	// ƒƒbƒVƒ…‚ð\¬‚·‚éî•ñ‚ÌÝ’è
-	//----------------------------------
-	m_nNumVtx = (m_vertical + 1) * (m_vertical + 1);						//’¸“_”
-	m_nNumPolygon = m_vertical * m_vertical * 2 + (m_vertical - 1) * 4;		//ƒ|ƒŠƒSƒ“”
-	m_nNumIndex = (m_vertical + 1) * 2 * m_vertical + (m_vertical - 1) * 2;	//ƒCƒ“ƒfƒbƒNƒX”
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
 	//----------------------------------
-	// ’¸“_ƒoƒbƒtƒ@‚Ì¶¬
+	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æ§‹æˆã™ã‚‹æƒ…å ±ã®è¨­å®š
 	//----------------------------------
-	if (FAILED(pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//Šm•Û‚·‚éƒoƒbƒtƒ@‚ÌƒTƒCƒY
+	m_nNumVtx = (m_vertical + 1) * (m_vertical + 1);						//é ‚ç‚¹æ•°
+	m_nNumPolygon = m_vertical * m_vertical * 2 + (m_vertical - 1) * 4;		//ãƒãƒªã‚´ãƒ³æ•°
+	m_nNumIndex = (m_vertical + 1) * 2 * m_vertical + (m_vertical - 1) * 2;	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+
+	//----------------------------------
+	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç”Ÿæˆ
+	//----------------------------------
+	if (FAILED(pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//ç¢ºä¿ã™ã‚‹ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
 								D3DUSAGE_WRITEONLY,
-								FVF_VERTEX_3D,			//’¸“_ƒtƒH[ƒ}ƒbƒg
+								FVF_VERTEX_3D,			//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆ
 								D3DPOOL_MANAGED,
 								&m_pVtxBuff,
 								NULL)))
@@ -70,11 +70,11 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 	}
 
 	//----------------------------------
-	// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ì¶¬
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ç”Ÿæˆ
 	//----------------------------------
-	if (FAILED(pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//Šm•Û‚·‚éƒoƒbƒtƒ@‚ÌƒTƒCƒY
+	if (FAILED(pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//ç¢ºä¿ã™ã‚‹ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
 								D3DUSAGE_WRITEONLY,
-								D3DFMT_INDEX16,			//’¸“_ƒtƒH[ƒ}ƒbƒg
+								D3DFMT_INDEX16,			//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆ
 								D3DPOOL_MANAGED,
 								&m_pIdxBuff,
 								NULL)))
@@ -82,52 +82,52 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 		return E_FAIL;
 	}
 
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ðƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ðŽæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	//----------------------------------
-	// ’¸“_î•ñ‚ÌÝ’è
+	// é ‚ç‚¹æƒ…å ±ã®è¨­å®š
 	//----------------------------------
-	float rotDiffZ = (D3DX_PI * 2.0f / m_vertical);		//Z•ûŒü(Œo“x)‚Ì•ªŠ„‚µ‚½ˆê•Ð
-	float rotDiffX = (D3DX_PI / m_vertical);			//X•ûŒü(ˆÜ“x)‚Ì•ªŠ„‚µ‚½ˆê•Ð
+	float rotDiffZ = (D3DX_PI * 2.0f / m_vertical);		//Zæ–¹å‘(çµŒåº¦)ã®åˆ†å‰²ã—ãŸä¸€ç‰‡
+	float rotDiffX = (D3DX_PI / m_vertical);			//Xæ–¹å‘(ç·¯åº¦)ã®åˆ†å‰²ã—ãŸä¸€ç‰‡
 
 	for (int z = 0; z <= m_vertical; z++)
 	{
-		float rotZ = rotDiffZ * z;		//Z‚ÌŠp“x‚ðÝ’è
+		float rotZ = rotDiffZ * z;		//Zã®è§’åº¦ã‚’è¨­å®š
 
 		for (int x = 0; x <= m_vertical; x++)
 		{
-			float rotX = rotDiffX * x;	//x‚ÌŠp“x‚ðÝ’è
+			float rotX = rotDiffX * x;	//xã®è§’åº¦ã‚’è¨­å®š
 
-			//’¸“_À•W‚ÌÝ’è
+			//é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 			pVtx[0].pos.x = sinf(rotX) * sinf(rotZ) * m_fWidth;
 			pVtx[0].pos.y = cosf(rotX) * m_fWidth;
 			pVtx[0].pos.z = sinf(rotX) * cosf(rotZ) * m_fWidth;
 
-			//–@ü‚ÌÝ’è
+			//æ³•ç·šã®è¨­å®š
 			pVtx[0].nor = D3DXVECTOR3(sinf(rotX), 0.0f, cosf(rotZ));
 
-			//’¸“_ƒJƒ‰[‚ÌÝ’è
+			//é ‚ç‚¹ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 			pVtx[0].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 
-			//ƒeƒNƒXƒ`ƒƒÀ•W‚ÌÝ’è
+			//ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã®è¨­å®š
 			pVtx[0].tex = D3DXVECTOR2((float)z / m_vertical, (float)x / m_vertical);
 
 			pVtx++;
 		}
 	}
 
-	//’¸“_ƒoƒbƒtƒ@‚ðƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌƒƒbƒN
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ãƒ­ãƒƒã‚¯
 	WORD* pIdx;
 	m_pIdxBuff->Lock(0, 0, (void**)&pIdx, 0);
 
 	//----------------------------------
-	// ƒCƒ“ƒfƒbƒNƒX‚ÌÝ’è
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®è¨­å®š
 	//----------------------------------
 	int nCnt = 0;
 
@@ -135,13 +135,13 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 	{
 		for (int X = 0; X <= m_vertical; X++)
 		{
-			//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌÝ’è(“à‘¤‚©‚çŒ©‚ÄŽžŒv‰ñ‚è‚É‚È‚é‡)
+			//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®è¨­å®š(å†…å´ã‹ã‚‰è¦‹ã¦æ™‚è¨ˆå›žã‚Šã«ãªã‚‹é †)
 			pIdx[nCnt] = (WORD)(X + Z * (m_vertical + 1));
 			pIdx[nCnt + 1] = (WORD)(X + (Z + 1) * (m_vertical + 1));
 
 			nCnt += 2;
 
-			//k‘Þƒ|ƒŠƒSƒ“‚Ì’Ç‰Á
+			//ç¸®é€€ãƒãƒªã‚´ãƒ³ã®è¿½åŠ 
 			if (X == m_vertical && Z < (m_vertical - 1))
 			{
 				pIdx[nCnt] = (WORD)(X + (Z + 1) * (m_vertical + 1));
@@ -152,25 +152,25 @@ HRESULT CSky::Init(D3DXVECTOR3 pos)
 		}
 	}
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌƒAƒ“ƒƒbƒN
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ã‚¢ãƒ³ãƒ­ãƒƒã‚¯
 	m_pIdxBuff->Unlock();
 
 	return S_OK;
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CSky::Uninit()
 {
-	//’¸“_ƒoƒbƒtƒ@‚Ì”j‰ó
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç ´å£Š
 	if (m_pVtxBuff != nullptr)
 	{
 		m_pVtxBuff->Release();
 		m_pVtxBuff = nullptr;
 	}
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ì”j‰ó
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ç ´å£Š
 	if (m_pIdxBuff != nullptr)
 	{
 		m_pIdxBuff->Release();
@@ -179,7 +179,7 @@ void CSky::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CSky::Update()
 {
@@ -187,88 +187,88 @@ void CSky::Update()
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CSky::Draw()
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚ÌŽæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
 	//------------------------------------
-	// ƒ}ƒgƒŠƒbƒNƒX
+	// ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 	//------------------------------------
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvŽZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//Œü‚«‚ð”½‰f
+	//å‘ãã‚’åæ˜ 
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//ˆÊ’u‚ð”½‰f
+	//ä½ç½®ã‚’åæ˜ 
 	D3DXMatrixTranslation(&mtxTrans, m_pos.x, m_pos.y, m_pos.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚ÌÝ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
-	//ƒ‰ƒCƒg‚ð–³Œø‚É‚·‚é
+	//ãƒ©ã‚¤ãƒˆã‚’ç„¡åŠ¹ã«ã™ã‚‹
 	pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
 
 	//------------------------------------
-	// ’¸“_
+	// é ‚ç‚¹
 	//------------------------------------
-	//’¸“_ƒoƒbƒtƒ@‚ðƒf[ƒ^ƒXƒgƒŠ[ƒ€‚ÉÝ’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ‡ãƒ¼ã‚¿ã‚¹ãƒˆãƒªãƒ¼ãƒ ã«è¨­å®š
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ðƒf[ƒ^ƒXƒgƒŠ[ƒ€‚ÉÝ’è
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ‡ãƒ¼ã‚¿ã‚¹ãƒˆãƒªãƒ¼ãƒ ã«è¨­å®š
 	pDevice->SetIndices(m_pIdxBuff);
 
-	//’¸“_ƒtƒH[ƒ}ƒbƒg‚ÌÝ’è
+	//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆã®è¨­å®š
 	pDevice->SetFVF(FVF_VERTEX_3D);
 
 	//------------------------------------
-	// ƒeƒNƒXƒ`ƒƒ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	//------------------------------------
-	//ƒeƒNƒXƒ`ƒƒ‚ÌŽæ“¾
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å–å¾—
 	CTexture *pTexture = CApplication::GetTexture();
 
-	//ƒeƒNƒXƒ`ƒƒ‚ÌÝ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 	pDevice->SetTexture(0, pTexture->GetTexture(m_texture));
 
-	//ƒ|ƒŠƒSƒ“‚Ì•`‰æ
-	pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLESTRIP,	//ƒvƒŠƒ~ƒeƒBƒu‚ÌŽí—Þ
+	//ãƒãƒªã‚´ãƒ³ã®æç”»
+	pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLESTRIP,	//ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ã®ç¨®é¡ž
 								  0,
 								  0,
-								  m_nNumVtx,			//’¸“_”
+								  m_nNumVtx,			//é ‚ç‚¹æ•°
 								  0,
-								  m_nNumPolygon);		//•`‰æ‚·‚éƒvƒŠƒ~ƒeƒBƒu”
+								  m_nNumPolygon);		//æç”»ã™ã‚‹ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–æ•°
 
-	//ƒeƒNƒXƒ`ƒƒ‚ÌƒŠƒZƒbƒg
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒªã‚»ãƒƒãƒˆ
 	pDevice->SetTexture(0, NULL);
 
-	//ƒ‰ƒCƒg‚Ì—LŒø‰»
+	//ãƒ©ã‚¤ãƒˆã®æœ‰åŠ¹åŒ–
 	pDevice->SetRenderState(D3DRS_LIGHTING, TRUE);
 }
 
 //===========================
-// ¶¬
+// ç”Ÿæˆ
 //===========================
 CSky* CSky::Create(CTexture::TEXTURE texture)
 {
 	CSky *pSky = nullptr;
 
 	//----------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pSky = new CSky;	//¶¬
+	pSky = new CSky;	//ç”Ÿæˆ
 
 	if (pSky != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//ƒƒ“ƒo•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ä»£å…¥
 		pSky->m_texture = texture;
 		
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pSky->Init(D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 		pSky->SetObjType(OBJTYPE_SKY);
 	}

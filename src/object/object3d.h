@@ -1,15 +1,15 @@
 //===================================================
 //
-// ƒIƒuƒWƒFƒNƒg3Dƒwƒbƒ_[
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ3Dãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 #ifndef _OBJECT3D_H_
-#define _OBJECT3D_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _OBJECT3D_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "object.h"
@@ -18,17 +18,17 @@
 #include "texture.h"
 
 //================================
-// ƒIƒuƒWƒFƒNƒg3DƒNƒ‰ƒX‚Ì’è‹`
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ3Dã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CObject3D : public CObject
 {
 public:
 	CObject3D();
-	explicit CObject3D(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~CObject3D() override;		//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CObject3D(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~CObject3D() override;		//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	virtual HRESULT Init(D3DXVECTOR3 pos) override;
 	virtual void Uninit() override;
@@ -36,38 +36,38 @@ public:
 	virtual void Draw() override;
 
 	//----------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//----------------
-	void SetPos(D3DXVECTOR3 pos);	//ˆÊ’u‚Ìİ’è
+	void SetPos(D3DXVECTOR3 pos);	//ä½ç½®ã®è¨­å®š
 	void SetRot(D3DXVECTOR3 rot);
-	void SetColor(D3DXCOLOR col);	//F‚Ìİ’è
+	void SetColor(D3DXCOLOR col);	//è‰²ã®è¨­å®š
 	void SetSize(float fWidth, float fHeight, float fDepth);
 
-	/* «ƒeƒNƒXƒ`ƒƒ« */
-	void SetTexCIE(float left, float fRight);	//ƒeƒNƒXƒ`ƒƒÀ•W‚Ìİ’è
-	void SetTexture(CTexture::TEXTURE texture);	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	/* â†“ãƒ†ã‚¯ã‚¹ãƒãƒ£â†“ */
+	void SetTexCIE(float left, float fRight);	//ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã®è¨­å®š
+	void SetTexture(CTexture::TEXTURE texture);	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override;	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override;			//•‚Ìæ“¾
-	float GetHeight() override;			//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override;	//ä½ç½®ã®å–å¾—
+	float GetWidth() override;			//å¹…ã®å–å¾—
+	float GetHeight() override;			//é«˜ã•ã®å–å¾—
 
 private:
 	//----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	D3DXVECTOR3 m_pos;	//ˆÊ’u
-	D3DXVECTOR3 m_move;	//ˆÚ“®—Ê
-	D3DXVECTOR3 m_rot;	//Œü‚«
-	float m_fWidth;		//•
-	float m_fHeight;	//‚‚³
-	float m_Depth;		//‰œs‚«
-	D3DXMATRIX m_mtxWorld;//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	D3DXVECTOR3 m_pos;	//ä½ç½®
+	D3DXVECTOR3 m_move;	//ç§»å‹•é‡
+	D3DXVECTOR3 m_rot;	//å‘ã
+	float m_fWidth;		//å¹…
+	float m_fHeight;	//é«˜ã•
+	float m_Depth;		//å¥¥è¡Œã
+	D3DXMATRIX m_mtxWorld;//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	CTexture::TEXTURE m_texture;		//ƒeƒNƒXƒ`ƒƒ
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	CTexture::TEXTURE m_texture;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£
 };
 
 #endif // !_OBJECT_H_

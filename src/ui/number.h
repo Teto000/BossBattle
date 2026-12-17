@@ -1,28 +1,28 @@
 //===================================================
 //
-// ”’l•\¦—pƒwƒbƒ_[
+// æ•°å€¤è¡¨ç¤ºç”¨ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _NUMBER_H_
-#define _NUMBER_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _NUMBER_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object2d.h"
 
 //================================
-// ƒiƒ“ƒo[ƒNƒ‰ƒX
+// ãƒŠãƒ³ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 //================================
 class CNumber : public CObject2D
 {
 public:
-	CNumber();				//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CNumber() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CNumber();				//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CNumber() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -30,28 +30,28 @@ public:
 	void Draw() override;
 
 	//------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//------------------
-	void Set(int nDigit);	//”’l‚Ìİ’è
-	void SetScaling(float fWidth, float fHeight);	//Šgk
-	void SetEnable(bool bEnable) { m_bDraw = bEnable; }	//•`‰æ‚·‚é‚©‚Ç‚¤‚©
+	void Set(int nDigit);	//æ•°å€¤ã®è¨­å®š
+	void SetScaling(float fWidth, float fHeight);	//æ‹¡ç¸®
+	void SetEnable(bool bEnable) { m_bDraw = bEnable; }	//æç”»ã™ã‚‹ã‹ã©ã†ã‹
 
 	//------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//------------------
-	int Get() { return m_nValue; }	//”’l‚Ìæ“¾
+	int Get() { return m_nValue; }	//æ•°å€¤ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CNumber* Create(D3DXVECTOR3 pos, int nValue);
 
 private:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	int m_nValue;	//”’l
-	bool m_bDraw;	//•`‰æƒtƒ‰ƒO
+	int m_nValue;	//æ•°å€¤
+	bool m_bDraw;	//æç”»ãƒ•ãƒ©ã‚°
 };
 
 #endif

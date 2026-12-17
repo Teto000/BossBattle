@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒ^ƒCƒgƒ‹‚Ìˆ—
+// ã‚¿ã‚¤ãƒˆãƒ«ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "title.h"
 #include "renderer.h"
@@ -25,23 +25,23 @@
 #include "enemy.h"
 
 //------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //------------------------
 CTitleCamera* CTitle::m_pCamera = nullptr;
 CMeshField*	CTitle::m_pMeshField = nullptr;
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTitle::CTitle()
 {
-	m_pBg = nullptr;	//”wŒi
-	m_pStage = nullptr;	//ƒXƒe[ƒW
-	m_pSky = nullptr;	//‹ó
+	m_pBg = nullptr;	//èƒŒæ™¯
+	m_pStage = nullptr;	//ã‚¹ãƒ†ãƒ¼ã‚¸
+	m_pSky = nullptr;	//ç©º
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTitle::~CTitle()
 {
@@ -49,7 +49,7 @@ CTitle::~CTitle()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CTitle::Init()
 {
@@ -62,7 +62,7 @@ HRESULT CTitle::Init()
 
 	m_pSky = CSky::Create(CTexture::TEXTURE_SKY);
 
-	//”wŒi‚Ì¶¬
+	//èƒŒæ™¯ã®ç”Ÿæˆ
 	{
 		D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 - 100.0f, 0.0f);
 		m_pBg = CBg::Create(pos, CBg::BGTYPE_TITLE);
@@ -71,18 +71,18 @@ HRESULT CTitle::Init()
 		m_pBg = CBg::Create(pos2, CBg::BGTYPE_PRESS);
 	}
 
-	//BGM‚ÌÄ¶
+	//BGMã®å†ç”Ÿ
 	CSound::PlaySound(CSound::SOUND_LABEL_TITLE);
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CTitle::Uninit()
 {
-	//ƒJƒƒ‰‚ÌI—¹
+	//ã‚«ãƒ¡ãƒ©ã®çµ‚äº†
 	if (m_pCamera != nullptr)
 	{
 		m_pCamera->Uninit();
@@ -92,28 +92,28 @@ void CTitle::Uninit()
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CTitle::Update()
 {
 	//----------------------------
-	// ƒJƒƒ‰‚ÌXV
+	// ã‚«ãƒ¡ãƒ©ã®æ›´æ–°
 	//----------------------------
 	if (m_pCamera != nullptr)
 	{
 		m_pCamera->Update();
 	}
 
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-	//‰æ–Ê‘JˆÚ
+	//ç”»é¢é·ç§»
 	if (CInputKeyboard::Trigger(DIK_RETURN) || joypad->AllTrigger())
 	{
-		//ƒQ[ƒ€‰æ–Ê‚ÉˆÚs
+		//ã‚²ãƒ¼ãƒ ç”»é¢ã«ç§»è¡Œ
 		CMode::GetFade()->SetFade(CMode::MODE_TUTORIAL);
 
-		//SE‚ÌÄ¶
+		//SEã®å†ç”Ÿ
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_BUTTOM);
 	}
 }

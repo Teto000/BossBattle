@@ -1,32 +1,32 @@
 //===================================================
 //
-// ”wŒi‚Ìˆ—
+// èƒŒæ™¯ã®å‡¦ç†
 // Author:Teruto Sato
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "bg.h"
 #include "renderer.h"
 #include "texture.h"
 
 //========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //========================
 CBg::CBg() : CObject(1)
 {
 	m_pObject2D = nullptr;
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//F
-	m_nFlashTime = 0;	//“_–ÅŽžŠÔ
-	m_fWidth = 0.0f;	//•
-	m_fHeight = 0.0f;	//‚‚³
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//è‰²
+	m_nFlashTime = 0;	//ç‚¹æ»…æ™‚é–“
+	m_fWidth = 0.0f;	//å¹…
+	m_fHeight = 0.0f;	//é«˜ã•
 }
 
 //========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //========================
 CBg::~CBg()
 {
@@ -34,11 +34,11 @@ CBg::~CBg()
 }
 
 //========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //========================
 HRESULT CBg::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚ÌÝ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	m_pos = pos;
 	m_nFlashTime = 0;
 	m_fWidth = SCREEN_WIDTH;
@@ -49,73 +49,73 @@ HRESULT CBg::Init(D3DXVECTOR3 pos)
 		m_pObject2D->Init(m_pos);
 
 		//-------------------------
-		// Ží—Þ‚²‚Æ‚Ìˆ—
+		// ç¨®é¡žã”ã¨ã®å‡¦ç†
 		//-------------------------
 		switch (m_type)
 		{
-		//ƒ^ƒCƒgƒ‹‰æ–Ê‚Ì”wŒi
+		//ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ã®èƒŒæ™¯
 		case BGTYPE_TITLE:
 			m_pObject2D->SetTexture(CTexture::TEXTURE_TITLE);
 			m_fWidth = 1000.0f;
 			m_fHeight = 300.f;
 			break;
 
-		//ƒŠƒUƒ‹ƒg‰æ–Ê‚Ì”wŒi
+		//ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã®èƒŒæ™¯
 		case BGTYPE_RESULT:
 			m_pObject2D->SetTexture(CTexture::TEXTURE_RESULT);
 			break;
 
-		//‘€ìà–¾‰æ–Ê
+		//æ“ä½œèª¬æ˜Žç”»é¢
 		case BGTYPE_MANUAL:
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_MANUAL);
 			break;
 
-		//ƒ`ƒ…[ƒgƒŠƒAƒ‹1
+		//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«1
 		case BGTYPE_TUTORIAL1:
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_TUTORIAL1);
 			break;
 
-		//ƒ`ƒ…[ƒgƒŠƒAƒ‹2
+		//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«2
 		case BGTYPE_TUTORIAL2:
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_TUTORIAL2);
 			break;
 
-		//ƒL[‰Ÿ‰º‚ÌŽwŽ¦
+		//ã‚­ãƒ¼æŠ¼ä¸‹ã®æŒ‡ç¤º
 		case BGTYPE_PRESS:
 			m_fWidth = 1000.0f;
 			m_fHeight = 150.0f;
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_PRESS);
 			break;
 
-		//ƒRƒ“ƒ{UI‚Ì”wŒi
+		//ã‚³ãƒ³ãƒœUIã®èƒŒæ™¯
 		case BGTYPE_COMBO:
 			m_fWidth = 200.0f;
 			m_fHeight = 180.0f;
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_COMBO);
 			break;
 
-		//ƒ^ƒCƒ}[UI‚Ì”wŒi
+		//ã‚¿ã‚¤ãƒžãƒ¼UIã®èƒŒæ™¯
 		case BGTYPE_TIMER:
 			m_fWidth = 200.0f;
 			m_fHeight = 180.0f;
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_TIMER);
 			break;
 
-		//ƒvƒŒƒCƒ„[‚ÌHP‚Ì•¶Žš
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®HPã®æ–‡å­—
 		case BGTYPE_PLAYER_HP:
 			m_fWidth = 330.0f;
 			m_fHeight = 50.0f;
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_PLAYER_HP);
 			break;
 
-		//“G‚ÌHP‚Ì•¶Žš
+		//æ•µã®HPã®æ–‡å­—
 		case BGTYPE_ENEMY_HP:
 			m_fWidth = 330.0f;
 			m_fHeight = 50.0f;
 			m_pObject2D->SetTexture(CTexture::TEXTURE_BG_ENEMY_HP);
 			break;
 
-		//•‚¢”Â
+		//é»’ã„æ¿
 		case BGTYPE_BLACK:
 			m_fWidth = SCREEN_WIDTH;
 			m_fHeight = SCREEN_HEIGHT;
@@ -135,7 +135,7 @@ HRESULT CBg::Init(D3DXVECTOR3 pos)
 }
 
 //========================
-// I—¹
+// çµ‚äº†
 //========================
 void CBg::Uninit()
 {
@@ -143,49 +143,49 @@ void CBg::Uninit()
 }
 
 //========================
-// XV
+// æ›´æ–°
 //========================
 void CBg::Update()
 {
 	if (m_type == BGTYPE_PRESS)
-	{//ƒL[‰Ÿ‰ºŽwŽ¦‚È‚ç
+	{//ã‚­ãƒ¼æŠ¼ä¸‹æŒ‡ç¤ºãªã‚‰
 		//---------------------------
-		// “_–Åˆ—
+		// ç‚¹æ»…å‡¦ç†
 		//---------------------------
-		//“_–ÅŽžŠÔ‚ð”‚¦‚é
+		//ç‚¹æ»…æ™‚é–“ã‚’æ•°ãˆã‚‹
 		m_nFlashTime++;
 
-		//“§–¾“x‚Ì•ÏX
+		//é€æ˜Žåº¦ã®å¤‰æ›´
 		if (m_nFlashTime <= 60)
 		{
-			//•s“§–¾‚É‚·‚é
+			//ä¸é€æ˜Žã«ã™ã‚‹
 			m_col.a -= 0.012f;
 		}
 		else
 		{
-			//”¼“§–¾‚É‚·‚é
+			//åŠé€æ˜Žã«ã™ã‚‹
 			m_col.a += 0.012f;
 
 			if (m_nFlashTime > 120)
 			{
-				m_nFlashTime = 0;	//ŽžŠÔ‚ÌƒŠƒZƒbƒg
+				m_nFlashTime = 0;	//æ™‚é–“ã®ãƒªã‚»ãƒƒãƒˆ
 			}
 		}
 	}
 	else if (m_type == BGTYPE_BLACK)
-	{//•”Â‚È‚ç
+	{//é»’æ¿ãªã‚‰
 		if (m_col.a <= 1.0f)
 		{
 			m_col.a += 0.005f;
 		}
 	}
 
-	//F‚ÌÝ’è
+	//è‰²ã®è¨­å®š
 	m_pObject2D->SetColor(m_col);
 }
 
 //========================
-// •`‰æ
+// æç”»
 //========================
 void CBg::Draw()
 {
@@ -193,24 +193,24 @@ void CBg::Draw()
 }
 
 //========================
-// ¶¬
+// ç”Ÿæˆ
 //========================
 CBg* CBg::Create(D3DXVECTOR3 pos, BGTYPE type)
 {
 	CBg *pBg = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pBg = new CBg;	//¶¬
+	pBg = new CBg;	//ç”Ÿæˆ
 	pBg->m_pObject2D = new CObject2D(1);
 
 	if (pBg != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//å¤‰æ•°ã«ä»£å…¥
 		pBg->m_type = type;
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pBg->Init(pos);
 	}
 

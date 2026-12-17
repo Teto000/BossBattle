@@ -1,6 +1,6 @@
 //===================================================
 //
-// DirectX9ŒİŠ·ƒwƒbƒ_[(ASCIIŒ`®‚ÌXƒtƒ@ƒCƒ‹‚Ì“ÇBGL”ñˆË‘¶)
+// DirectX9äº’æ›ãƒ˜ãƒƒãƒ€ãƒ¼(ASCIIå½¢å¼ã®Xãƒ•ã‚¡ã‚¤ãƒ«ã®èª­è¾¼ã€‚GLéä¾å­˜)
 // Author : Claude Code
 //
 //===================================================
@@ -15,7 +15,7 @@
 #include <vector>
 
 //=======================================
-// “ÇŒ‹‰Ê‚ÌŞ¿(DiffuseESpecularEEmissiveEŒõ‘ò)
+// èª­è¾¼çµæœã®æè³ª(Diffuseãƒ»Specularãƒ»Emissiveãƒ»å…‰æ²¢)
 //=======================================
 struct XFileMaterial
 {
@@ -26,28 +26,28 @@ struct XFileMaterial
 };
 
 //=======================================
-// “ÇŒ‹‰Ê‚ÌƒƒbƒVƒ…(’¸“_‚ÍˆÊ’u+–@ü‚Ì24ƒoƒCƒgBƒCƒ“ƒfƒbƒNƒX‚ÍŞ¿‡‚É•À‚×‚½OŠpŒ`ƒŠƒXƒg)
+// èª­è¾¼çµæœã®ãƒ¡ãƒƒã‚·ãƒ¥(é ‚ç‚¹ã¯ä½ç½®+æ³•ç·šã®24ãƒã‚¤ãƒˆã€‚ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã¯æè³ªé †ã«ä¸¦ã¹ãŸä¸‰è§’å½¢ãƒªã‚¹ãƒˆ)
 //=======================================
 struct XFileMesh
 {
-	std::vector<float> vertices;			// 1’¸“_‚ ‚½‚èx,y,z,nx,ny,nz
+	std::vector<float> vertices;			// 1é ‚ç‚¹ã‚ãŸã‚Šx,y,z,nx,ny,nz
 	std::vector<unsigned short> indices;
 	std::vector<XFileMaterial> materials;
-	std::vector<unsigned> subsetStart;		// Ş¿‚²‚Æ‚ÌŠJnƒCƒ“ƒfƒbƒNƒX
-	std::vector<unsigned> subsetTriangles;	// Ş¿‚²‚Æ‚ÌOŠpŒ`”
+	std::vector<unsigned> subsetStart;		// æè³ªã”ã¨ã®é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	std::vector<unsigned> subsetTriangles;	// æè³ªã”ã¨ã®ä¸‰è§’å½¢æ•°
 };
 
 //=======================================
-// Xƒtƒ@ƒCƒ‹(ASCII)‚Ìƒp[ƒT[
-// ‘Î‰: Mesh / MeshMaterialList / Material / MeshNormalsB‚Ù‚©‚ÌƒuƒƒbƒN(templateŠÜ‚Ş)‚Í{}‚Ì‘Î‰‚Å“Ç‚İ”ò‚Î‚·
-// ‹æØ‚è(; ,)‚Í‹ó”’‚Æ“¯‚¶‚Éˆµ‚¢A”’l‚¾‚¯‚ğ‡‚É“Ç‚Ş
+// Xãƒ•ã‚¡ã‚¤ãƒ«(ASCII)ã®ãƒ‘ãƒ¼ã‚µãƒ¼
+// å¯¾å¿œ: Mesh / MeshMaterialList / Material / MeshNormalsã€‚ã»ã‹ã®ãƒ–ãƒ­ãƒƒã‚¯(templateå«ã‚€)ã¯{}ã®å¯¾å¿œã§èª­ã¿é£›ã°ã™
+// åŒºåˆ‡ã‚Š(; ,)ã¯ç©ºç™½ã¨åŒã˜ã«æ‰±ã„ã€æ•°å€¤ã ã‘ã‚’é †ã«èª­ã‚€
 //=======================================
 class XFileParser
 {
 public:
-	static const unsigned MAX_MATERIALS = 32;	// ƒQ[ƒ€‘¤‚ÌD3DXCOLOR”z—ñ‚ÌãŒÀ
+	static const unsigned MAX_MATERIALS = 32;	// ã‚²ãƒ¼ãƒ å´ã®D3DXCOLORé…åˆ—ã®ä¸Šé™
 
-	// “Ç‚É¬Œ÷‚µ‚½‚çtrueB¸”s‚Íout‚Ì’†g‚Í•s’è
+	// èª­è¾¼ã«æˆåŠŸã—ãŸã‚‰trueã€‚å¤±æ•—æ™‚ã¯outã®ä¸­èº«ã¯ä¸å®š
 	static bool Load(const char* pPath, XFileMesh& out)
 	{
 		FILE* pFile = std::fopen(pPath, "rb");
@@ -66,7 +66,7 @@ private:
 	std::string m_src;
 	size_t m_pos = 0;
 
-	// Ÿ‚Ìƒg[ƒNƒ“(’PŒêE”’lE{E})‚ğ•Ô‚·BI’[‚Ífalse
+	// æ¬¡ã®ãƒˆãƒ¼ã‚¯ãƒ³(å˜èªãƒ»æ•°å€¤ãƒ»{ãƒ»})ã‚’è¿”ã™ã€‚çµ‚ç«¯ã¯false
 	bool Next(std::string& tok)
 	{
 		while (m_pos < m_src.size() && IsSeparator(m_src[m_pos])) m_pos++;
@@ -100,7 +100,7 @@ private:
 		return *pEnd == '\0' && t[0] != '-';
 	}
 
-	// ŠJ‚«Š‡ŒÊ‚Ì’¼Œã‚©‚çA‘Î‰‚·‚é•Â‚¶Š‡ŒÊ‚ÌŸ‚Ü‚Å‚ğ“Ç‚İ”ò‚Î‚·
+	// é–‹ãæ‹¬å¼§ã®ç›´å¾Œã‹ã‚‰ã€å¯¾å¿œã™ã‚‹é–‰ã˜æ‹¬å¼§ã®æ¬¡ã¾ã§ã‚’èª­ã¿é£›ã°ã™
 	bool SkipBlock()
 	{
 		std::string t;
@@ -113,7 +113,7 @@ private:
 		return true;
 	}
 
-	// ƒuƒƒbƒN‚Ìæ“ª(Œ^–¼ [–¼‘O] {)‚ğ“Ç‚ŞB•Â‚¶Š‡ŒÊ‚È‚çbEnd‚ğtrue‚É‚µ‚Ä•Ô‚·B{‚¾‚¯‚ÌQÆƒuƒƒbƒN‚Ítype‚ğ"{"‚É‚µ‚Ä•Ô‚·
+	// ãƒ–ãƒ­ãƒƒã‚¯ã®å…ˆé ­(å‹å [åå‰] {)ã‚’èª­ã‚€ã€‚é–‰ã˜æ‹¬å¼§ãªã‚‰bEndã‚’trueã«ã—ã¦è¿”ã™ã€‚{ã ã‘ã®å‚ç…§ãƒ–ãƒ­ãƒƒã‚¯ã¯typeã‚’"{"ã«ã—ã¦è¿”ã™
 	bool ReadBlockHead(std::string& type, bool& bEnd)
 	{
 		bEnd = false;
@@ -124,19 +124,19 @@ private:
 		if (!Next(t)) return false;
 		if (t != "{")
 		{
-			if (!Next(t) || t != "{") return false;	// t = –¼‘O
+			if (!Next(t) || t != "{") return false;	// t = åå‰
 		}
 		return true;
 	}
 
 	bool ParseFile(XFileMesh& out)
 	{
-		// 1s–Ú‚Í "xof 0302txt 0064"
+		// 1è¡Œç›®ã¯ "xof 0302txt 0064"
 		const size_t eol = m_src.find('\n');
 		if (m_src.size() < 16 || m_src.compare(0, 4, "xof ") != 0 || m_src.compare(8, 4, "txt ") != 0 || eol == std::string::npos) return false;
 		m_pos = eol;
 
-		// Å‰‚ÌMesh‚¾‚¯‚ğ“Ç‚Ş
+		// æœ€åˆã®Meshã ã‘ã‚’èª­ã‚€
 		std::string type;
 		bool bEnd = false;
 		while (ReadBlockHead(type, bEnd) && !bEnd)
@@ -190,7 +190,7 @@ private:
 		if (materials.size() > MAX_MATERIALS) return false;
 		for (unsigned f = 0; f < nFaces; f++) if (faceMaterial[f] >= materials.size()) return false;
 
-		// (’¸“_“Yš, –@ü“Yš)‚Ì‘g‚²‚Æ‚É’¸“_‚ğì‚èAlŠpŒ`ˆÈã‚Í(0,k,k+1)‚Ìî‚É•ª‚¯‚é
+		// (é ‚ç‚¹æ·»å­—, æ³•ç·šæ·»å­—)ã®çµ„ã”ã¨ã«é ‚ç‚¹ã‚’ä½œã‚Šã€å››è§’å½¢ä»¥ä¸Šã¯(0,k,k+1)ã®æ‰‡ã«åˆ†ã‘ã‚‹
 		std::map<std::pair<unsigned, unsigned>, unsigned short> remap;
 		std::vector<std::vector<unsigned short> > perMaterial(materials.size());
 		for (unsigned f = 0; f < nFaces; f++)
@@ -230,7 +230,7 @@ private:
 		return true;
 	}
 
-	// Ş¿”; –Ê”; –Ê‚²‚Æ‚ÌŞ¿”Ô†; Material{...}...(–Ê”‚ª1‚È‚ç‘S–Ê‚ª“¯‚¶Ş¿)
+	// æè³ªæ•°; é¢æ•°; é¢ã”ã¨ã®æè³ªç•ªå·; Material{...}...(é¢æ•°ãŒ1ãªã‚‰å…¨é¢ãŒåŒã˜æè³ª)
 	bool ParseMaterialList(unsigned nFaces, std::vector<unsigned>& faceMaterial, std::vector<XFileMaterial>& materials)
 	{
 		unsigned nMaterials = 0, nIndices = 0;
@@ -254,7 +254,7 @@ private:
 		return bEnd && materials.size() == nMaterials;
 	}
 
-	// Diffuse(4); Power; Specular(3); Emissive(3)BqƒuƒƒbƒN(TextureFilename“™)‚Í“Ç‚İ”ò‚Î‚·
+	// Diffuse(4); Power; Specular(3); Emissive(3)ã€‚å­ãƒ–ãƒ­ãƒƒã‚¯(TextureFilenameç­‰)ã¯èª­ã¿é£›ã°ã™
 	bool ParseMaterial(XFileMaterial& m)
 	{
 		for (int i = 0; i < 4; i++) if (!ReadFloat(m.diffuse[i])) return false;
@@ -271,7 +271,7 @@ private:
 		return bEnd;
 	}
 
-	// –@ü”; –@ü...; –Ê”; –Ê‚²‚Æ‚Ì–@ü“Yš(’¸“_“Yš‚Æ‚Í•Ê‚Ì‘ÌŒn)
+	// æ³•ç·šæ•°; æ³•ç·š...; é¢æ•°; é¢ã”ã¨ã®æ³•ç·šæ·»å­—(é ‚ç‚¹æ·»å­—ã¨ã¯åˆ¥ã®ä½“ç³»)
 	bool ParseNormals(unsigned nFaces, std::vector<float>& normals, std::vector<std::vector<unsigned> >& normalFaces)
 	{
 		unsigned nNormals = 0, n = 0;

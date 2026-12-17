@@ -1,24 +1,24 @@
 //===================================================
 //
-// ƒL[ƒ{[ƒh‚Ìˆ—
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®å‡¦ç†
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 
 //---------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //---------------------------
 #include "dx9_compat/d3dx9.h"
 #include "input_keyboard.h"
 
 //---------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //---------------------------
 CInputKeyboard::Keyboard CInputKeyboard::m_Keyboard = {};
 
 //===========================================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================================
 CInputKeyboard::CInputKeyboard()
 {
@@ -26,7 +26,7 @@ CInputKeyboard::CInputKeyboard()
 }
 
 //===========================================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================================
 CInputKeyboard::~CInputKeyboard()
 {
@@ -34,56 +34,56 @@ CInputKeyboard::~CInputKeyboard()
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚Ì‰Šú‰»ˆ—
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®åˆæœŸåŒ–å‡¦ç†
 //===========================================
 HRESULT CInputKeyboard::Init(HINSTANCE hInstance, HWND hWnd)
 {
-	// DirectInputƒIƒuƒWƒFƒNƒg‚Ì¶¬
+	// DirectInputã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆ
 	if (FAILED(DirectInput8Create(hInstance, DIRECTINPUT_VERSION,
 		IID_IDirectInput8, (void**)&m_Keyboard.pInput, NULL)))
 	{
 		return E_FAIL;
 	}
 
-	// “ü—ÍƒfƒoƒCƒXiƒL[ƒ{[ƒhj‚Ì¶¬
+	// å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼‰ã®ç”Ÿæˆ
 	if (FAILED(m_Keyboard.pInput->CreateDevice(GUID_SysKeyboard, &m_Keyboard.pDevKeyboard, NULL)))
 	{
 		return E_FAIL;
 	}
 
-	// ƒf[ƒ^ƒtƒH[ƒ}ƒbƒg‚ğİ’è
+	// ãƒ‡ãƒ¼ã‚¿ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’è¨­å®š
 	if (FAILED(m_Keyboard.pDevKeyboard->SetDataFormat(&c_dfDIKeyboard)))
 	{
 		return E_FAIL;
 	}
 
-	// ‹¦’²ƒ‚[ƒh‚ğİ’è
+	// å”èª¿ãƒ¢ãƒ¼ãƒ‰ã‚’è¨­å®š
 	if (FAILED(m_Keyboard.pDevKeyboard->SetCooperativeLevel(hWnd,
 		(DISCL_FOREGROUND | DISCL_NONEXCLUSIVE))))
 	{
 		return E_FAIL;
 	}
 
-	// ƒL[ƒ{[ƒh‚Ö‚ÌƒAƒNƒZƒXŒ ‚ğŠl“¾
+	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹æ¨©ã‚’ç²å¾—
 	m_Keyboard.pDevKeyboard->Acquire();
 
 	return S_OK;
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚ÌI—¹ˆ—
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®çµ‚äº†å‡¦ç†
 //===========================================
 void CInputKeyboard::Uninit(void)
 {
-	// “ü—ÍƒfƒoƒCƒXiƒL[ƒ{[ƒhj‚Ì•úŠü
+	// å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼‰ã®æ”¾æ£„
 	if (m_Keyboard.pDevKeyboard != NULL)
 	{
-		m_Keyboard.pDevKeyboard->Unacquire();		// ƒL[ƒ{[ƒh‚Ö‚ÌƒAƒNƒZƒXŒ ‚ğ•úŠü
+		m_Keyboard.pDevKeyboard->Unacquire();		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹æ¨©ã‚’æ”¾æ£„
 		m_Keyboard.pDevKeyboard->Release();
 		m_Keyboard.pDevKeyboard = NULL;
 	}
 
-	// DirectInputƒIƒuƒWƒFƒNƒg‚Ì”j‰ó
+	// DirectInputã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç ´å£Š
 	if (m_Keyboard.pInput != NULL)
 	{
 		m_Keyboard.pInput->Release();
@@ -92,31 +92,31 @@ void CInputKeyboard::Uninit(void)
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚ÌXVˆ—
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®æ›´æ–°å‡¦ç†
 //===========================================
 void CInputKeyboard::Update(void)
 {
-	BYTE aKeyState[NUM_KEY_MAX];		// ƒL[ƒ{[ƒh‚Ì“ü—Íî•ñ
+	BYTE aKeyState[NUM_KEY_MAX];		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®å…¥åŠ›æƒ…å ±
 
-	// “ü—ÍƒfƒoƒCƒX‚©‚çƒf[ƒ^‚ğæ“¾
+	// å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹ã‹ã‚‰ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
 	if (SUCCEEDED(m_Keyboard.pDevKeyboard->GetDeviceState(sizeof(aKeyState), &aKeyState[0])))
 	{
 		for (int nCntKey = 0; nCntKey < NUM_KEY_MAX; nCntKey++)
 		{
-			m_Keyboard.aKeyStateTrigger[nCntKey] = ~m_Keyboard.aKeyState[nCntKey] & aKeyState[nCntKey];		// ƒL[ƒ{[ƒh‚ÌƒgƒŠƒK[î•ñ‚ğ•Û‘¶
-			m_Keyboard.aKeyStateRelease[nCntKey] = m_Keyboard.aKeyState[nCntKey] & ~aKeyState[nCntKey];		// ƒL[ƒ{[ƒh‚ÌƒŠƒŠ[ƒXî•ñ‚ğ•Û‘¶
-			m_Keyboard.aKeyState[nCntKey] = aKeyState[nCntKey];										// ƒL[ƒ{[ƒh‚ÌƒvƒŒƒXî•ñ‚ğ•Û‘¶
+			m_Keyboard.aKeyStateTrigger[nCntKey] = ~m_Keyboard.aKeyState[nCntKey] & aKeyState[nCntKey];		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±ã‚’ä¿å­˜
+			m_Keyboard.aKeyStateRelease[nCntKey] = m_Keyboard.aKeyState[nCntKey] & ~aKeyState[nCntKey];		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒªãƒªãƒ¼ã‚¹æƒ…å ±ã‚’ä¿å­˜
+			m_Keyboard.aKeyState[nCntKey] = aKeyState[nCntKey];										// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒ—ãƒ¬ã‚¹æƒ…å ±ã‚’ä¿å­˜
 		}
 	}
 	else
 	{
-		m_Keyboard.pDevKeyboard->Acquire();			// ƒL[ƒ{[ƒh‚Ö‚ÌƒAƒNƒZƒXŒ ‚ğŠl“¾
+		m_Keyboard.pDevKeyboard->Acquire();			// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹æ¨©ã‚’ç²å¾—
 	}
 
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚ÌƒvƒŒƒXî•ñ‚ğæ“¾
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒ—ãƒ¬ã‚¹æƒ…å ±ã‚’å–å¾—
 //===========================================
 bool CInputKeyboard::Press(int nKey)
 {
@@ -124,7 +124,7 @@ bool CInputKeyboard::Press(int nKey)
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚ÌƒgƒŠƒK[î•ñ‚ğæ“¾
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±ã‚’å–å¾—
 //===========================================
 bool CInputKeyboard::Trigger(int nKey)
 {
@@ -132,7 +132,7 @@ bool CInputKeyboard::Trigger(int nKey)
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚ÌƒŠƒŠ[ƒXî•ñ‚ğæ“¾
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒªãƒªãƒ¼ã‚¹æƒ…å ±ã‚’å–å¾—
 //===========================================
 bool CInputKeyboard::Release(int nKey)
 {
@@ -140,7 +140,7 @@ bool CInputKeyboard::Release(int nKey)
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚Ì‘SƒL[ƒvƒŒƒXî•ñ‚ğæ“¾
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®å…¨ã‚­ãƒ¼ãƒ—ãƒ¬ã‚¹æƒ…å ±ã‚’å–å¾—
 //===========================================
 bool CInputKeyboard::AllPress(void)
 {
@@ -156,7 +156,7 @@ bool CInputKeyboard::AllPress(void)
 }
 
 //===========================================
-// ƒL[ƒ{[ƒh‚Ì‘SƒL[ƒgƒŠƒK[î•ñ‚ğæ“¾
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®å…¨ã‚­ãƒ¼ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±ã‚’å–å¾—
 //===========================================
 bool CInputKeyboard::AllTrigger(void)
 {

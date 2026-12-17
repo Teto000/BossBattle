@@ -1,24 +1,24 @@
 //===================================================
 //
-// ƒQ[ƒW‚ÌƒtƒŒ[ƒ€ˆ—
+// ã‚²ãƒ¼ã‚¸ã®ãƒ•ãƒ¬ãƒ¼ãƒ å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //-----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-----------------------
 #include "fream.h"
 
 //==========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //==========================
 CFream::CFream() : CObject2D(0)
 {
 }
 
 //==========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //==========================
 CFream::~CFream()
 {
@@ -26,26 +26,26 @@ CFream::~CFream()
 }
 
 //==========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //==========================
 HRESULT CFream::Init(D3DXVECTOR3 pos)
 {
 	CObject2D::Init(pos);
 
-	//‘å‚«‚³‚ÌÝ’è
+	//å¤§ãã•ã®è¨­å®š
 	CObject2D::SetSize(m_fWidth, m_fHeight);
 
-	//F‚ÌÝ’è
+	//è‰²ã®è¨­å®š
 	CObject2D::SetColor(D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f));
 
-	//ƒeƒNƒXƒ`ƒƒ‚ÌÝ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 	CObject2D::SetTexture(CTexture::TEXTURE_NONE);
 
 	return S_OK;
 }
 
 //==========================
-// I—¹
+// çµ‚äº†
 //==========================
 void CFream::Uninit()
 {
@@ -53,7 +53,7 @@ void CFream::Uninit()
 }
 
 //==========================
-// XV
+// æ›´æ–°
 //==========================
 void CFream::Update()
 {
@@ -61,7 +61,7 @@ void CFream::Update()
 }
 
 //==========================
-// •`‰æ
+// æç”»
 //==========================
 void CFream::Draw()
 {
@@ -69,25 +69,25 @@ void CFream::Draw()
 }
 
 //==========================
-// ¶¬
+// ç”Ÿæˆ
 //==========================
 CFream* CFream::Create(D3DXVECTOR3 pos, float fWidth, float fHeight)
 {
 	CFream *pFream = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pFream = new CFream;	//¶¬
+	pFream = new CFream;	//ç”Ÿæˆ
 
 	if (pFream != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//•Ï”‚É‘ã“ü
-		pFream->m_pos = pos;			//ˆÊ’u
-		pFream->m_fWidth = fWidth;		//•
-		pFream->m_fHeight = fHeight;	//‚‚³
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//å¤‰æ•°ã«ä»£å…¥
+		pFream->m_pos = pos;			//ä½ç½®
+		pFream->m_fWidth = fWidth;		//å¹…
+		pFream->m_fHeight = fHeight;	//é«˜ã•
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pFream->Init(D3DXVECTOR3(pos));
 		pFream->SetObjType(OBJTYPE_GAUGE);
 	}

@@ -1,34 +1,34 @@
 //===================================================
 //
-// ƒQ[ƒW‚Ìƒwƒbƒ_[
+// ã‚²ãƒ¼ã‚¸ã®ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _GAUGE_H_
-#define _GAUGE_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _GAUGE_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object2D.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CFream;	//ƒtƒŒ[ƒ€ˆ—
+class CFream;	//ãƒ•ãƒ¬ãƒ¼ãƒ å‡¦ç†
 
 //--------------------------------
-// ƒQ[ƒWƒNƒ‰ƒX
+// ã‚²ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 //--------------------------------
 class CGauge : public CObject2D
 {
 public:
 	CGauge();
-	explicit CGauge(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~CGauge() override;		//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CGauge(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~CGauge() override;		//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	virtual HRESULT Init(D3DXVECTOR3 pos) override;
 	virtual void Uninit() override;
@@ -36,23 +36,23 @@ public:
 	virtual void Draw() override;
 
 	//------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//------------------
-	void SetLife(float fLife, float fRemLife);		//HP‚Ìİ’è
-	bool SubHP();									//HPŒ¸­‚Ìˆ—
-	void SetPos(D3DXVECTOR3 pos) { m_pos = pos; }	//ˆÊ’u‚Ìİ’è
+	void SetLife(float fLife, float fRemLife);		//HPã®è¨­å®š
+	bool SubHP();									//HPæ¸›å°‘æ™‚ã®å‡¦ç†
+	void SetPos(D3DXVECTOR3 pos) { m_pos = pos; }	//ä½ç½®ã®è¨­å®š
 
 protected:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_pos;	//ˆÊ’u
-	float m_fLife;		//‘Ì—Íó‚¯æ‚è—p
-	float m_fRemLife;	//c‚è‘Ì—Íó‚¯æ‚è—p
-	float m_fWidth;		//•
-	float m_fHeight;	//‚‚³
-	float m_fLength;	//HPƒo[‚Ì’·‚³
-	CFream* m_pFream;	//ƒtƒŒ[ƒ€
+	D3DXVECTOR3 m_pos;	//ä½ç½®
+	float m_fLife;		//ä½“åŠ›å—ã‘å–ã‚Šç”¨
+	float m_fRemLife;	//æ®‹ã‚Šä½“åŠ›å—ã‘å–ã‚Šç”¨
+	float m_fWidth;		//å¹…
+	float m_fHeight;	//é«˜ã•
+	float m_fLength;	//HPãƒãƒ¼ã®é•·ã•
+	CFream* m_pFream;	//ãƒ•ãƒ¬ãƒ¼ãƒ 
 };
 
 #endif

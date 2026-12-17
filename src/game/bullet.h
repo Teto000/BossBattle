@@ -1,6 +1,6 @@
 //=============================================
 //
-// ƒoƒŒƒbƒgƒwƒbƒ_[
+// ãƒãƒ¬ãƒƒãƒˆãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,27 +9,27 @@
 #define _BULLET_H_
 
 //-------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------
 #include "billboard.h"
 
 //-------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //-------------------------
-class CDamage;	//ƒ_ƒ[ƒW
+class CDamage;	//ãƒ€ãƒ¡ãƒ¼ã‚¸
 
 //====================================
-// ƒoƒŒƒbƒgƒNƒ‰ƒX
+// ãƒãƒ¬ãƒƒãƒˆã‚¯ãƒ©ã‚¹
 //====================================
 class CBullet : public CBillBoard
 {
 public:
 	CBullet();
-	explicit CBullet(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~CBullet() override;		//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CBullet(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~CBullet() override;		//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//---------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//---------------------
 	virtual HRESULT Init(D3DXVECTOR3 pos) override;
 	virtual void Uninit() override;
@@ -37,16 +37,16 @@ public:
 	virtual void Draw() override;
 
 	//---------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//---------------------
 	static CBullet* Create(D3DXVECTOR3 pos);
 
 private:
 	//---------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//---------------------
-	int		 nLife;		//õ–½
-	CDamage* m_pDamage;	//ƒ_ƒ[ƒW
+	int		 nLife;		//å¯¿å‘½
+	CDamage* m_pDamage;	//ãƒ€ãƒ¡ãƒ¼ã‚¸
 };
 
 #endif // !_BULLET_H_

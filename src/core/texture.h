@@ -5,71 +5,71 @@
 // Author : Claude Code
 // 
 //**************************************************
-#ifndef _TEXTURE_H_	//‚±‚Ìƒ}ƒNƒ’è‹`‚ª‚³‚ê‚Ä‚È‚©‚Á‚½‚ç
-#define _TEXTURE_H_	//‚QdƒCƒ“ƒNƒ‹[ƒh–hŽ~‚Ìƒ}ƒNƒ’è‹`
+#ifndef _TEXTURE_H_	//ã“ã®ãƒžã‚¯ãƒ­å®šç¾©ãŒã•ã‚Œã¦ãªã‹ã£ãŸã‚‰
+#define _TEXTURE_H_	//ï¼’é‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢ã®ãƒžã‚¯ãƒ­å®šç¾©
 
 //==================================================
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //==================================================
 #include "dx9_compat/d3dx9.h"
 
 //==================================================
-// ’è‹`
+// å®šç¾©
 //==================================================
 class CTexture
 {
-public: /* ’è‹` */
+public: /* å®šç¾© */
 	enum TEXTURE
 	{
-		TEXTURE_TITLE = 0,		//ƒ^ƒCƒgƒ‹
-		TEXTURE_RESULT,			//ƒŠƒUƒ‹ƒg
-		TEXTURE_GROUND,			//’n–Ê
-		TEXTURE_AIM,			//Æ€
-		TEXTURE_NUMBER,			//”’l
-		TEXTURE_SKY,			//‹ó
-		TEXTURE_BULLET,			//’e
+		TEXTURE_TITLE = 0,		//ã‚¿ã‚¤ãƒˆãƒ«
+		TEXTURE_RESULT,			//ãƒªã‚¶ãƒ«ãƒˆ
+		TEXTURE_GROUND,			//åœ°é¢
+		TEXTURE_AIM,			//ç…§æº–
+		TEXTURE_NUMBER,			//æ•°å€¤
+		TEXTURE_SKY,			//ç©º
+		TEXTURE_BULLET,			//å¼¾
 
-		/* « ƒƒbƒZ[ƒW « */
-		TEXTURE_CLEAR,			//ƒNƒŠƒA
-		TEXTURE_GAMEOVER,		//ƒQ[ƒ€ƒI[ƒo[
-		TEXTURE_BREAK,			//ƒuƒŒƒCƒN
-		TEXTURE_START,			//ƒXƒ^[ƒg
+		/* â†“ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ â†“ */
+		TEXTURE_CLEAR,			//ã‚¯ãƒªã‚¢
+		TEXTURE_GAMEOVER,		//ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼
+		TEXTURE_BREAK,			//ãƒ–ãƒ¬ã‚¤ã‚¯
+		TEXTURE_START,			//ã‚¹ã‚¿ãƒ¼ãƒˆ
 		TEXTURE_1,				//1
 		TEXTURE_2,				//2
 		TEXTURE_3,				//3
 
-		/* « ƒAƒCƒeƒ€ « */
-		TEXTURE_ITEM_HEAL,		//‰ñ•œ
+		/* â†“ ã‚¢ã‚¤ãƒ†ãƒ  â†“ */
+		TEXTURE_ITEM_HEAL,		//å›žå¾©
 
-		/* « ”wŒi « */
+		/* â†“ èƒŒæ™¯ â†“ */
 		TEXTURE_BG_PRESS,		//Press AnyKey
-		TEXTURE_BG_COMBO,		//ƒRƒ“ƒ{”wŒi
-		TEXTURE_BG_TIMER,		//ƒ^ƒCƒ}[”wŒi
-		TEXTURE_BG_PLAYER_HP,	//ƒvƒŒƒCƒ„[”wŒi
-		TEXTURE_BG_ENEMY_HP,	//ƒGƒlƒ~[HP”wŒi
-		TEXTURE_BG_BLACK,		//•‚¢”Â
-		TEXTURE_BG_MANUAL,		//ƒ}ƒjƒ…ƒAƒ‹
-		TEXTURE_BG_TUTORIAL1,	//ƒ`ƒ…[ƒgƒŠƒAƒ‹1
-		TEXTURE_BG_TUTORIAL2,	//ƒ`ƒ…[ƒgƒŠƒAƒ‹2
+		TEXTURE_BG_COMBO,		//ã‚³ãƒ³ãƒœèƒŒæ™¯
+		TEXTURE_BG_TIMER,		//ã‚¿ã‚¤ãƒžãƒ¼èƒŒæ™¯
+		TEXTURE_BG_PLAYER_HP,	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼èƒŒæ™¯
+		TEXTURE_BG_ENEMY_HP,	//ã‚¨ãƒãƒŸãƒ¼HPèƒŒæ™¯
+		TEXTURE_BG_BLACK,		//é»’ã„æ¿
+		TEXTURE_BG_MANUAL,		//ãƒžãƒ‹ãƒ¥ã‚¢ãƒ«
+		TEXTURE_BG_TUTORIAL1,	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«1
+		TEXTURE_BG_TUTORIAL2,	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«2
 
 		TEXTURE_MAX,
-		TEXTURE_NONE,			//Žg—p‚µ‚È‚¢
+		TEXTURE_NONE,			//ä½¿ç”¨ã—ãªã„
 	};
 
-	static const char* s_FileName[];	// ƒtƒ@ƒCƒ‹ƒpƒX
+	static const char* s_FileName[];	// ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
 
 public:
-	CTexture();		// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CTexture();	// ƒfƒXƒgƒ‰ƒNƒ^
+	CTexture();		// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CTexture();	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-public: /* ƒƒ“ƒoŠÖ” */
-	void Load(TEXTURE inTexture);						// Žw’è‚Ì“Ç‚Ýž‚Ý
-	void ReleaseAll();									// ‘S‚Ä‚Ì”jŠü
-	void Release(TEXTURE inTexture);					// Žw’è‚Ì”jŠü
-	LPDIRECT3DTEXTURE9 GetTexture(TEXTURE inTexture);	// î•ñ‚ÌŽæ“¾
+public: /* ãƒ¡ãƒ³ãƒé–¢æ•° */
+	void Load(TEXTURE inTexture);						// æŒ‡å®šã®èª­ã¿è¾¼ã¿
+	void ReleaseAll();									// å…¨ã¦ã®ç ´æ£„
+	void Release(TEXTURE inTexture);					// æŒ‡å®šã®ç ´æ£„
+	LPDIRECT3DTEXTURE9 GetTexture(TEXTURE inTexture);	// æƒ…å ±ã®å–å¾—
 
-private: /* ƒƒ“ƒo•Ï” */
-	LPDIRECT3DTEXTURE9 s_pTexture[TEXTURE_MAX];	// ƒeƒNƒXƒ`ƒƒ‚Ìî•ñ
+private: /* ãƒ¡ãƒ³ãƒå¤‰æ•° */
+	LPDIRECT3DTEXTURE9 s_pTexture[TEXTURE_MAX];	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®æƒ…å ±
 };
 
 #endif // !_TEXTURE_H_

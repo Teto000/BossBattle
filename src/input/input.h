@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒCƒ“ƒvƒbƒgƒwƒbƒ_[
+// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,46 +9,46 @@
 #define _INPUT_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "main.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CInputKeyboard;	//ƒL[ƒ{[ƒh
-class CInputJoypad;		//ƒWƒ‡ƒCƒpƒbƒh
+class CInputKeyboard;	//ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰
+class CInputJoypad;		//ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰
 
 //--------------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒã‚¯ãƒ­å®šç¾©
 //--------------------------------
-#define NUM_KEY_MAX		(256)	// ƒL[‚ÌÅ‘å”iƒL[ƒ{[ƒhj
+#define NUM_KEY_MAX		(256)	// ã‚­ãƒ¼ã®æœ€å¤§æ•°ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼‰
 
 //================================
-// ƒCƒ“ƒvƒbƒgƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CInput
 {
 public:
-	CInput();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CInput();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CInput();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CInput();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
-	HRESULT Init(HINSTANCE hInstance, HWND hWnd);	//“ü—Íˆ—‘S•”‚Ì‰Šú‰»
-	void Uninit(void);								//“ü—Íˆ—‘S•”‚ÌI—¹ˆ—
-	void Update(void);								//“ü—Íˆ—‘S•”‚ÌXVˆ—
+	HRESULT Init(HINSTANCE hInstance, HWND hWnd);	//å…¥åŠ›å‡¦ç†å…¨éƒ¨ã®åˆæœŸåŒ–
+	void Uninit(void);								//å…¥åŠ›å‡¦ç†å…¨éƒ¨ã®çµ‚äº†å‡¦ç†
+	void Update(void);								//å…¥åŠ›å‡¦ç†å…¨éƒ¨ã®æ›´æ–°å‡¦ç†
 
 	static CInputJoypad* GetJoypad() { return m_pInputJoypad; }
 
 private:
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static CInputKeyboard *m_pInputKeybord;	//ƒL[ƒ{[ƒh
-	static CInputJoypad *m_pInputJoypad;	//ƒWƒ‡ƒCƒpƒbƒh
+	static CInputKeyboard *m_pInputKeybord;	//ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰
+	static CInputJoypad *m_pInputJoypad;	//ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰
 };
 
 #endif // !_INPUT_H_

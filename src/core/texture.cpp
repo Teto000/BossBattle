@@ -6,7 +6,7 @@
 //**************************************************
 
 //==================================================
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //==================================================
 #include "application.h"
 #include "texture.h"
@@ -15,46 +15,46 @@
 #include <assert.h>
 
 //==================================================
-// ’è‹`
+// å®šç¾©
 //==================================================
 const char* CTexture::s_FileName[] =
-{// ƒeƒNƒXƒ`ƒƒ‚ÌƒpƒX
-	"data/TEXTURE/Title.png",			//ƒ^ƒCƒgƒ‹
-	"data/TEXTURE/Result.png",			//ƒŠƒUƒ‹ƒg
-	"data/TEXTURE/Ground.jpg",			//’n–Ê
-	"data/TEXTURE/Aim.png",				//Æ€
-	"data/TEXTURE/Number.png",			//”’l
-	"data/TEXTURE/Sky.png",				//‹ó
-	"data/TEXTURE/Bullet.png",			//’e
+{// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒ‘ã‚¹
+	"data/TEXTURE/Title.png",			//ã‚¿ã‚¤ãƒˆãƒ«
+	"data/TEXTURE/Result.png",			//ãƒªã‚¶ãƒ«ãƒˆ
+	"data/TEXTURE/Ground.jpg",			//åœ°é¢
+	"data/TEXTURE/Aim.png",				//ç…§æº–
+	"data/TEXTURE/Number.png",			//æ•°å€¤
+	"data/TEXTURE/Sky.png",				//ç©º
+	"data/TEXTURE/Bullet.png",			//å¼¾
 
-	/* « ƒƒbƒZ[ƒW « */
-	"data/TEXTURE/Message/Clear.png",	//ƒNƒŠƒA
-	"data/TEXTURE/Message/GameOver.png",//ƒQ[ƒ€ƒI[ƒo[
-	"data/TEXTURE/Message/Break.png",	//ƒuƒŒƒCƒN
-	"data/TEXTURE/Message/Start.png",	//ƒXƒ^[ƒg
+	/* â†“ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ â†“ */
+	"data/TEXTURE/Message/Clear.png",	//ã‚¯ãƒªã‚¢
+	"data/TEXTURE/Message/GameOver.png",//ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼
+	"data/TEXTURE/Message/Break.png",	//ãƒ–ãƒ¬ã‚¤ã‚¯
+	"data/TEXTURE/Message/Start.png",	//ã‚¹ã‚¿ãƒ¼ãƒˆ
 	"data/TEXTURE/Message/One.png",		//1
 	"data/TEXTURE/Message/Two.png",		//2
 	"data/TEXTURE/Message/Three.png",	//3
 
-	/* « ƒAƒCƒeƒ€ « */
-	"data/TEXTURE/Item/Heal.png",		//‰ñ•œ
+	/* â†“ ã‚¢ã‚¤ãƒ†ãƒ  â†“ */
+	"data/TEXTURE/Item/Heal.png",		//å›å¾©
 
-	/* « ”wŒi « */
+	/* â†“ èƒŒæ™¯ â†“ */
 	"data/TEXTURE/BG/PressKey.png",		//PressAnyKey
-	"data/TEXTURE/BG/Combo.png",		//ƒRƒ“ƒ{”wŒi
-	"data/TEXTURE/BG/Timer.png",		//ƒ^ƒCƒ}[”wŒi
-	"data/TEXTURE/BG/PlayerHP.png",		//ƒvƒŒƒCƒ„[HP”wŒi
-	"data/TEXTURE/BG/EnemyHP.png",		//ƒGƒlƒ~[HP”wŒi
-	"data/TEXTURE/BG/Black.png",		//•‚¢”Â
-	"data/TEXTURE/BG/Manual.png",		//‘€ìà–¾
-	"data/TEXTURE/BG/Tutorial01.png",	//ƒ`ƒ…[ƒgƒŠƒAƒ‹1
-	"data/TEXTURE/BG/Tutorial02.png",	//ƒ`ƒ…[ƒgƒŠƒAƒ‹2
+	"data/TEXTURE/BG/Combo.png",		//ã‚³ãƒ³ãƒœèƒŒæ™¯
+	"data/TEXTURE/BG/Timer.png",		//ã‚¿ã‚¤ãƒãƒ¼èƒŒæ™¯
+	"data/TEXTURE/BG/PlayerHP.png",		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼HPèƒŒæ™¯
+	"data/TEXTURE/BG/EnemyHP.png",		//ã‚¨ãƒãƒŸãƒ¼HPèƒŒæ™¯
+	"data/TEXTURE/BG/Black.png",		//é»’ã„æ¿
+	"data/TEXTURE/BG/Manual.png",		//æ“ä½œèª¬æ˜
+	"data/TEXTURE/BG/Tutorial01.png",	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«1
+	"data/TEXTURE/BG/Tutorial02.png",	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«2
 };
 
 static_assert(sizeof(CTexture::s_FileName) / sizeof(CTexture::s_FileName[0]) == CTexture::TEXTURE_MAX, "aho");
 
 //--------------------------------------------------
-// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //--------------------------------------------------
 CTexture::CTexture() :
 	s_pTexture()
@@ -63,42 +63,42 @@ CTexture::CTexture() :
 }
 
 //--------------------------------------------------
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //--------------------------------------------------
 CTexture::~CTexture()
 {
 }
 
 //--------------------------------------------------
-// “Ç‚İ‚İ
+// èª­ã¿è¾¼ã¿
 //--------------------------------------------------
 void CTexture::Load(TEXTURE inTexture)
 {
 	assert(inTexture >= 0 && inTexture < TEXTURE_MAX);
 
 	if (s_pTexture[inTexture] != nullptr)
-	{// ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚ª‚³‚ê‚Ä‚¢‚é
+	{// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ãŒã•ã‚Œã¦ã„ã‚‹
 		return;
 	}
 
-	// ƒfƒoƒCƒX‚Ö‚Ìƒ|ƒCƒ“ƒ^‚Ìæ“¾
+	// ãƒ‡ãƒã‚¤ã‚¹ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã®å–å¾—
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	// ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿
 	D3DXCreateTextureFromFile(pDevice,
 		s_FileName[inTexture],
 		&s_pTexture[inTexture]);
 }
 
 //--------------------------------------------------
-// ‘S‚Ä‚Ì‰ğ•ú
+// å…¨ã¦ã®è§£æ”¾
 //--------------------------------------------------
 void CTexture::ReleaseAll(void)
 {
 	for (int i = 0; i < TEXTURE_MAX; ++i)
 	{
 		if (s_pTexture[i] != NULL)
-		{// ƒeƒNƒXƒ`ƒƒ‚Ì‰ğ•ú
+		{// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è§£æ”¾
 			s_pTexture[i]->Release();
 			s_pTexture[i] = NULL;
 		}
@@ -106,32 +106,32 @@ void CTexture::ReleaseAll(void)
 }
 
 //--------------------------------------------------
-// ‰ğ•ú
+// è§£æ”¾
 //--------------------------------------------------
 void CTexture::Release(TEXTURE inTexture)
 {
 	assert(inTexture >= 0 && inTexture < TEXTURE_MAX);
 
 	if (s_pTexture[inTexture] != NULL)
-	{// ƒeƒNƒXƒ`ƒƒ‚Ì‰ğ•ú
+	{// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è§£æ”¾
 		s_pTexture[inTexture]->Release();
 		s_pTexture[inTexture] = NULL;
 	}
 }
 
 //--------------------------------------------------
-// æ“¾
+// å–å¾—
 //--------------------------------------------------
 LPDIRECT3DTEXTURE9 CTexture::GetTexture(TEXTURE inTexture)
 {
 	if (inTexture == TEXTURE_NONE)
-	{// ƒeƒNƒXƒ`ƒƒ‚ğg—p‚µ‚È‚¢
+	{// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½¿ç”¨ã—ãªã„
 		return nullptr;
 	}
 
 	assert(inTexture >= 0 && inTexture < TEXTURE_MAX);
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	Load(inTexture);
 
 	return s_pTexture[inTexture];

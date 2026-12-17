@@ -1,6 +1,6 @@
 //===================================================
 //
-// ”wŒi‚Ìƒwƒbƒ_[
+// èƒŒæ™¯ã®ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
@@ -8,37 +8,37 @@
 #define _BG_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object2D.h"
 
 //--------------------------------
-// ”wŒiƒNƒ‰ƒX
+// èƒŒæ™¯ã‚¯ãƒ©ã‚¹
 //--------------------------------
 class CBg : public CObject
 {
 public:
 	enum BGTYPE
 	{
-		BGTYPE_TITLE,		//ƒ^ƒCƒgƒ‹
-		BGTYPE_RESULT,		//ƒŠƒUƒ‹ƒg
-		BGTYPE_MANUAL,		//‘€ìà–¾
-		BGTYPE_TUTORIAL1,	//ƒ`ƒ…[ƒgƒŠƒAƒ‹1
-		BGTYPE_TUTORIAL2,	//ƒ`ƒ…[ƒgƒŠƒAƒ‹2
-		BGTYPE_PRESS,		//ƒL[‰Ÿ‰º‚Ìw¦
-		BGTYPE_COMBO,		//ƒRƒ“ƒ{
-		BGTYPE_TIMER,		//ƒ^ƒCƒ}[
-		BGTYPE_PLAYER_HP,	//ƒvƒŒƒCƒ„[HP
-		BGTYPE_ENEMY_HP,	//ƒGƒlƒ~[HP
-		BGTYPE_BLACK,		//•‚¢”Â
+		BGTYPE_TITLE,		//ã‚¿ã‚¤ãƒˆãƒ«
+		BGTYPE_RESULT,		//ãƒªã‚¶ãƒ«ãƒˆ
+		BGTYPE_MANUAL,		//æ“ä½œèª¬æ˜
+		BGTYPE_TUTORIAL1,	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«1
+		BGTYPE_TUTORIAL2,	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«2
+		BGTYPE_PRESS,		//ã‚­ãƒ¼æŠ¼ä¸‹ã®æŒ‡ç¤º
+		BGTYPE_COMBO,		//ã‚³ãƒ³ãƒœ
+		BGTYPE_TIMER,		//ã‚¿ã‚¤ãƒãƒ¼
+		BGTYPE_PLAYER_HP,	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼HP
+		BGTYPE_ENEMY_HP,	//ã‚¨ãƒãƒŸãƒ¼HP
+		BGTYPE_BLACK,		//é»’ã„æ¿
 		BGTYPE_MAX
 	};
 
-	CBg();				//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CBg() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CBg();				//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CBg() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//-------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -46,28 +46,28 @@ public:
 	void Draw()	  override;
 
 	//-------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//-------------------
-	D3DXVECTOR3 GetPosition() override  { return m_pos; }		//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override			{ return 0.0f; }		//•‚Ìæ“¾
-	float GetHeight() override			{ return 0.0f; }		//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override  { return m_pos; }		//ä½ç½®ã®å–å¾—
+	float GetWidth() override			{ return 0.0f; }		//å¹…ã®å–å¾—
+	float GetHeight() override			{ return 0.0f; }		//é«˜ã•ã®å–å¾—
 
 	//-------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-------------------
-	static CBg *Create(D3DXVECTOR3 pos, BGTYPE type);	//¶¬
+	static CBg *Create(D3DXVECTOR3 pos, BGTYPE type);	//ç”Ÿæˆ
 
 private:
 	//-------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-------------------
-	CObject2D *m_pObject2D;		//ƒIƒuƒWƒFƒNƒg2D
-	D3DXVECTOR3 m_pos;			//ˆÊ’u
-	D3DXCOLOR m_col;			//F
-	int m_nFlashTime;			//“_–ÅŠÔ
-	float m_fWidth;				//•
-	float m_fHeight;			//‚‚³
-	BGTYPE m_type;				//í—Ş
+	CObject2D *m_pObject2D;		//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ2D
+	D3DXVECTOR3 m_pos;			//ä½ç½®
+	D3DXCOLOR m_col;			//è‰²
+	int m_nFlashTime;			//ç‚¹æ»…æ™‚é–“
+	float m_fWidth;				//å¹…
+	float m_fHeight;			//é«˜ã•
+	BGTYPE m_type;				//ç¨®é¡
 };
 
 #endif // !_BG_H_

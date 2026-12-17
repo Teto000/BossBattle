@@ -1,6 +1,6 @@
 //===================================================
 //
-// XInput�݊��w�b�_�[(SDK��ˑ��E�p�b�h���ڑ���Ԃ��X�^�u)
+// XInput互換ヘッダー(SDK非依存・パッド未接続を返すスタブ)
 // Author : Claude Code
 //
 //===================================================
@@ -10,7 +10,7 @@
 #include "win32.h"
 
 //=======================================
-// �^�E�萔(win32.h��SHORT��ERROR_*���������߂����ŕ₤)
+// 型・定数(win32.hにSHORTとERROR_*が無いためここで補う)
 //=======================================
 typedef short SHORT;
 
@@ -48,8 +48,8 @@ struct XINPUT_VIBRATION
 };
 
 //=======================================
-// XInput�֐�(��ɖ��ڑ���Ԃ�)
-// TODO: ���͂̕���(Gamepad API��)�����܂�����A���ۂ̃p�b�h��ԂƐU������������
+// XInput関数(常に未接続を返す)
+// TODO: 入力の方式(Gamepad API等)が決まったら、実際のパッド状態と振動を実装する
 //=======================================
 inline void XInputEnable(BOOL) {}
 inline DWORD XInputGetState(DWORD, XINPUT_STATE*) { return ERROR_DEVICE_NOT_CONNECTED; }

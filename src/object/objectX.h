@@ -1,29 +1,29 @@
 //===================================================
 //
-// ƒIƒuƒWƒFƒNƒgXƒwƒbƒ_[
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆXãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _OBJECTX_H_
-#define _OBJECTX_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _OBJECTX_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object.h"
 
 //================================
-// ƒIƒuƒWƒFƒNƒgXƒNƒ‰ƒX‚Ì’è‹`
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆXã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CObjectX : public CObject
 {
 public:
 	CObjectX();
-	explicit CObjectX(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~CObjectX() override;		//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CObjectX(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~CObjectX() override;		//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	virtual HRESULT Init(D3DXVECTOR3 pos) override;
 	virtual void Uninit() override;
@@ -31,35 +31,35 @@ public:
 	virtual void Draw() override;
 
 	//----------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//----------------
-	void SetPos(D3DXVECTOR3 pos);		//ˆÊ’u‚Ìİ’è
-	void SetRot(D3DXVECTOR3 rot);		//Œü‚«‚Ìİ’è
-	void SetFireName(LPCTSTR text);		//Xƒtƒ@ƒCƒ‹‚Ì–¼‘O‚ğİ’è
+	void SetPos(D3DXVECTOR3 pos);		//ä½ç½®ã®è¨­å®š
+	void SetRot(D3DXVECTOR3 rot);		//å‘ãã®è¨­å®š
+	void SetFireName(LPCTSTR text);		//Xãƒ•ã‚¡ã‚¤ãƒ«ã®åå‰ã‚’è¨­å®š
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override;	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override;			//•‚Ìæ“¾
-	float GetHeight() override;			//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override;	//ä½ç½®ã®å–å¾—
+	float GetWidth() override;			//å¹…ã®å–å¾—
+	float GetHeight() override;			//é«˜ã•ã®å–å¾—
 
 private:
 	void DrawShadow();
 
 private:
 	//----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	D3DXMATRIX m_mtxWorld;				//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
-	D3DXVECTOR3 m_pos;					//ˆÊ’u
-	D3DXVECTOR3 m_rot;					//Œü‚«
-	LPCTSTR m_name;						//Xƒtƒ@ƒCƒ‹‚Ì–¼‘O
+	D3DXMATRIX m_mtxWorld;				//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
+	D3DXVECTOR3 m_pos;					//ä½ç½®
+	D3DXVECTOR3 m_rot;					//å‘ã
+	LPCTSTR m_name;						//Xãƒ•ã‚¡ã‚¤ãƒ«ã®åå‰
 
-	/* « ƒ‚ƒfƒ‹î•ñ « */
-	LPD3DXMESH m_pMesh;					//ƒƒbƒVƒ…î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	LPD3DXBUFFER m_pBuffMat;			//ƒ}ƒeƒŠƒAƒ‹î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	DWORD m_nNumMat;					//ƒ}ƒeƒŠƒAƒ‹î•ñ‚Ì”
+	/* â†“ ãƒ¢ãƒ‡ãƒ«æƒ…å ± â†“ */
+	LPD3DXMESH m_pMesh;					//ãƒ¡ãƒƒã‚·ãƒ¥æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	LPD3DXBUFFER m_pBuffMat;			//ãƒãƒ†ãƒªã‚¢ãƒ«æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	DWORD m_nNumMat;					//ãƒãƒ†ãƒªã‚¢ãƒ«æƒ…å ±ã®æ•°
 };
 
 #endif

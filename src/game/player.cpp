@@ -1,13 +1,13 @@
 //=============================================================
 //
-// ƒvƒŒƒCƒ„[‚Ìˆ—
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‡¦ç†
 // Author:Teruto Sato
 // Author : Claude Code
 //
 //=============================================================
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,75 +37,75 @@
 #include "bg.h"
 
 //-------------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //-------------------------------
-const float CPlayer::fDefaultAttack = 10.0f;	//Šî–{‚ÌUŒ‚—Í
-const float CPlayer::fDefaultSpeed = 9.0f;		//Šî–{‚Ì‘¬“x
+const float CPlayer::fDefaultAttack = 10.0f;	//åŸºæœ¬ã®æ”»æ’ƒåŠ›
+const float CPlayer::fDefaultSpeed = 9.0f;		//åŸºæœ¬ã®é€Ÿåº¦
 
 //=============================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=============================
 CPlayer::CPlayer() : CObject(0)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_posOld = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//‘O‚ÌˆÊ’u
-	m_Offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//Œ•æ‚Ö‚ÌƒIƒtƒZƒbƒgÀ•W
-	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÚ“®—Ê
-	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//Œü‚«
-	m_vtxMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//‘å‚«‚³‚ÌÅ‘å’l
-	m_vtxMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//‘å‚«‚³‚ÌÅ¬’l
-	m_worldMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ƒ[ƒ‹ƒhã‚ÌÅ‘å’l
-	m_worldMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ƒ[ƒ‹ƒhã‚ÌÅ¬’l
-	m_size = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//‘å‚«‚³
-	m_nNumCombo = 0;			//ƒRƒ“ƒ{”
-	m_nCntHit = 0;				//ƒqƒbƒg”‚ğ”‚¦‚é
-	m_nHitTime = 0;				//ƒqƒbƒg‚Ü‚Å‚ÌŠÔ‚ğ”‚¦‚é
-	m_nAvoidTime = 0;			//‰ñ”ğŠÔ
-	m_nAvoidStan = 0;			//‰ñ”ğd’¼
-	m_nWheelRotValue = 0;		//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê
-	m_nBulletTime = 0;			//’e‚Ì”­ËŠÔ
-	m_nCntAttack = 0;			//˜AŒ‚”‚ğ”‚¦‚é
-	m_fSizeWidth = 0.0f;		//ƒTƒCƒY(•)
-	m_fSizeDepth = 0.0f;		//ƒTƒCƒY(‰œs‚«)
-	m_fGravity = 0.0f;			//d—Í‚Ì’l
-	m_bFinishAttack = false;	//ƒ_ƒ[ƒW‚ğ—^‚¦‚½‚©
-	m_bHit = false;				//1ƒqƒbƒg‚µ‚½ó‘Ô
-	m_bNockBack = false;		//ƒmƒbƒNƒoƒbƒN‚µ‚Ä‚¢‚éó‘Ô
-	m_bEnhance = false;			//‹Z‚ª‹­‰»‚³‚ê‚éó‘Ô
-	m_bCntAttack = false;		//˜AŒ‚”‚ğ”‚¦‚éó‘Ô
-	m_type = MOTION_IDOL;		//Œ»İ‚Ìƒ‚[ƒVƒ‡ƒ“
-	m_typeApplied = MOTION_IDOL;	//‘O‰ñ“K—p‚µ‚½ƒ‚[ƒVƒ‡ƒ“
-	m_nCntBlend = nBlendFrame;	//•âŠÔ‚È‚µ
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_posOld = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å‰ã®ä½ç½®
+	m_Offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å‰£å…ˆã¸ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆåº§æ¨™
+	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ç§»å‹•é‡
+	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å‘ã
+	m_vtxMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å¤§ãã•ã®æœ€å¤§å€¤
+	m_vtxMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å¤§ãã•ã®æœ€å°å€¤
+	m_worldMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šã®æœ€å¤§å€¤
+	m_worldMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šã®æœ€å°å€¤
+	m_size = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å¤§ãã•
+	m_nNumCombo = 0;			//ã‚³ãƒ³ãƒœæ•°
+	m_nCntHit = 0;				//ãƒ’ãƒƒãƒˆæ•°ã‚’æ•°ãˆã‚‹
+	m_nHitTime = 0;				//ãƒ’ãƒƒãƒˆã¾ã§ã®æ™‚é–“ã‚’æ•°ãˆã‚‹
+	m_nAvoidTime = 0;			//å›é¿æ™‚é–“
+	m_nAvoidStan = 0;			//å›é¿ç¡¬ç›´
+	m_nWheelRotValue = 0;		//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡
+	m_nBulletTime = 0;			//å¼¾ã®ç™ºå°„æ™‚é–“
+	m_nCntAttack = 0;			//é€£æ’ƒæ•°ã‚’æ•°ãˆã‚‹
+	m_fSizeWidth = 0.0f;		//ã‚µã‚¤ã‚º(å¹…)
+	m_fSizeDepth = 0.0f;		//ã‚µã‚¤ã‚º(å¥¥è¡Œã)
+	m_fGravity = 0.0f;			//é‡åŠ›ã®å€¤
+	m_bFinishAttack = false;	//ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆãŸã‹
+	m_bHit = false;				//1ãƒ’ãƒƒãƒˆã—ãŸçŠ¶æ…‹
+	m_bNockBack = false;		//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã—ã¦ã„ã‚‹çŠ¶æ…‹
+	m_bEnhance = false;			//æŠ€ãŒå¼·åŒ–ã•ã‚Œã‚‹çŠ¶æ…‹
+	m_bCntAttack = false;		//é€£æ’ƒæ•°ã‚’æ•°ãˆã‚‹çŠ¶æ…‹
+	m_type = MOTION_IDOL;		//ç¾åœ¨ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
+	m_typeApplied = MOTION_IDOL;	//å‰å›é©ç”¨ã—ãŸãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
+	m_nCntBlend = nBlendFrame;	//è£œé–“ãªã—
 	m_pHP = nullptr;			//HP
-	m_pCombo = nullptr;			//ƒRƒ“ƒ{
-	m_pDamage = nullptr;		//ƒ_ƒ[ƒW
-	m_pOrbit = nullptr;			//‹OÕ
-	m_pBullet = nullptr;		//’e
-	m_pMessage = nullptr;		//ƒƒbƒZ[ƒW
-	m_pBg = nullptr;			//”wŒi
+	m_pCombo = nullptr;			//ã‚³ãƒ³ãƒœ
+	m_pDamage = nullptr;		//ãƒ€ãƒ¡ãƒ¼ã‚¸
+	m_pOrbit = nullptr;			//è»Œè·¡
+	m_pBullet = nullptr;		//å¼¾
+	m_pMessage = nullptr;		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+	m_pBg = nullptr;			//èƒŒæ™¯
 
-	//ƒXƒe[ƒ^ƒX
-	m_status.nAttack = 0;			//UŒ‚—Í
-	m_status.nAttackTime = 0;		//UŒ‚ŠÔ
-	m_status.nComboValue = 0;		//ƒRƒ“ƒ{‚Ì‰ÁZ’l
-	m_status.fSpeed = 0.0f;			//‘¬“x
-	m_status.fLife = 0.0f;			//‘Ì—Í
-	m_status.fRemLife = 0.0f;		//c‚è‘Ì—Í(%)
-	m_status.fMaxLife = 0.0f;		//Å‘å‘Ì—Í
-	m_status.bAvoidance = false;	//‰ñ”ğó‘Ô
+	//ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+	m_status.nAttack = 0;			//æ”»æ’ƒåŠ›
+	m_status.nAttackTime = 0;		//æ”»æ’ƒæ™‚é–“
+	m_status.nComboValue = 0;		//ã‚³ãƒ³ãƒœã®åŠ ç®—å€¤
+	m_status.fSpeed = 0.0f;			//é€Ÿåº¦
+	m_status.fLife = 0.0f;			//ä½“åŠ›
+	m_status.fRemLife = 0.0f;		//æ®‹ã‚Šä½“åŠ›(%)
+	m_status.fMaxLife = 0.0f;		//æœ€å¤§ä½“åŠ›
+	m_status.bAvoidance = false;	//å›é¿çŠ¶æ…‹
 
-	//ƒ‚ƒfƒ‹
+	//ãƒ¢ãƒ‡ãƒ«
 	for (int i = 0; i < MAX_PARTS; i++)
 	{
 		m_pModel[i] = nullptr;
 	}
 
-	/* « ƒ‚[ƒVƒ‡ƒ“î•ñ « */
+	/* â†“ ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ± â†“ */
 	m_nCurrentKey = 0;
 	m_nCntMotion = 0;
 
 	//-----------------------------------
-	// ƒL[ƒZƒbƒgî•ñ‚Ì‰Šú‰»
+	// ã‚­ãƒ¼ã‚»ãƒƒãƒˆæƒ…å ±ã®åˆæœŸåŒ–
 	//-----------------------------------
 	for (int nCnt = 0; nCnt < MOTION_MAX; nCnt++)
 	{
@@ -113,20 +113,20 @@ CPlayer::CPlayer() : CObject(0)
 		{
 			for (int j = 0; j < MAX_PARTS; j++)
 			{
-				m_aMotionSet[nCnt].aKeySet[i].aKey[j].pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ˆÊ’u
-				m_aMotionSet[nCnt].aKeySet[i].aKey[j].rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//Œü‚«
+				m_aMotionSet[nCnt].aKeySet[i].aKey[j].pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ä½ç½®
+				m_aMotionSet[nCnt].aKeySet[i].aKey[j].rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å‘ã
 			}
 
-			m_aMotionSet[nCnt].nStartCollision = 0;		//“–‚½‚è”»’è‚ÌŠJnŠÔ
-			m_aMotionSet[nCnt].nNextAtkTime = 0;		//Ÿ‚ÌUŒ‚‚Ì“ü—ÍŠJnŠÔ
-			m_aMotionSet[nCnt].nNumPoint = 0;			//Á”ïƒ|ƒCƒ“ƒg”
-			m_aMotionSet[nCnt].nCritical = 0;			//ƒNƒŠƒeƒBƒJƒ‹—¦
-			m_aMotionSet[nCnt].nNumHit = 0;				//ƒqƒbƒg”
-			m_aMotionSet[nCnt].nHitInterval = 0;		//ƒqƒbƒgŠÔŠu
-			m_aMotionSet[nCnt].nBreakDamage = 0;		//ƒuƒŒƒCƒNƒQ[ƒW‚É—^‚¦‚éƒ_ƒ[ƒW
-			m_aMotionSet[nCnt].fDamageMag = 0.0f;		//ƒ_ƒ[ƒW”{—¦(magnification)
+			m_aMotionSet[nCnt].nStartCollision = 0;		//å½“ãŸã‚Šåˆ¤å®šã®é–‹å§‹æ™‚é–“
+			m_aMotionSet[nCnt].nNextAtkTime = 0;		//æ¬¡ã®æ”»æ’ƒã®å…¥åŠ›é–‹å§‹æ™‚é–“
+			m_aMotionSet[nCnt].nNumPoint = 0;			//æ¶ˆè²»ãƒã‚¤ãƒ³ãƒˆæ•°
+			m_aMotionSet[nCnt].nCritical = 0;			//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ç‡
+			m_aMotionSet[nCnt].nNumHit = 0;				//ãƒ’ãƒƒãƒˆæ•°
+			m_aMotionSet[nCnt].nHitInterval = 0;		//ãƒ’ãƒƒãƒˆé–“éš”
+			m_aMotionSet[nCnt].nBreakDamage = 0;		//ãƒ–ãƒ¬ã‚¤ã‚¯ã‚²ãƒ¼ã‚¸ã«ä¸ãˆã‚‹ãƒ€ãƒ¡ãƒ¼ã‚¸
+			m_aMotionSet[nCnt].fDamageMag = 0.0f;		//ãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡(magnification)
 
-			m_aMotionSet[nCnt].aKeySet[i].nFrame = 0;	//ƒtƒŒ[ƒ€”
+			m_aMotionSet[nCnt].aKeySet[i].nFrame = 0;	//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 		}
 
 		m_aMotionSet[nCnt].nNumKey = 0;
@@ -135,7 +135,7 @@ CPlayer::CPlayer() : CObject(0)
 }
 
 //=============================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=============================
 CPlayer::~CPlayer()
 {
@@ -143,52 +143,52 @@ CPlayer::~CPlayer()
 }
 
 //=============================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=============================
 HRESULT CPlayer::Init(D3DXVECTOR3 pos)
 {
 	//---------------------------
-	// ‰Šú’l‚Ìİ’è
+	// åˆæœŸå€¤ã®è¨­å®š
 	//---------------------------
-	m_pos = pos;									//ˆÊ’u
-	m_Offset = D3DXVECTOR3(0.0f, -20.0f, -100.0f);	//Œ•æ‚Ö‚ÌƒIƒtƒZƒbƒgÀ•W
-	m_rot.y = D3DX_PI;								//Œü‚«
-	m_fSizeWidth = 30.0f;							//ƒ‚ƒfƒ‹‚Ì•
-	m_fSizeDepth = 30.0f;							//ƒ‚ƒfƒ‹‚Ì‰œs‚«
-	m_nWheelRotValue = 10;							//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê
-	m_status.fLife = 800.0f;						//‘Ì—Í
-	m_status.fRemLife = 100.0f;						//c‚è‘Ì—Í(%)
-	m_status.fMaxLife = m_status.fLife;				//Å‘å‘Ì—Í
-	m_status.nAttack = 20;							//UŒ‚—Í
-	m_nNumCombo = 0;								//ƒRƒ“ƒ{”
-	m_status.nComboValue = 1;						//ƒRƒ“ƒ{‚Ì‰ÁZ’l
-	m_status.fSpeed = 7.0f;							//‘¬“x
+	m_pos = pos;									//ä½ç½®
+	m_Offset = D3DXVECTOR3(0.0f, -20.0f, -100.0f);	//å‰£å…ˆã¸ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆåº§æ¨™
+	m_rot.y = D3DX_PI;								//å‘ã
+	m_fSizeWidth = 30.0f;							//ãƒ¢ãƒ‡ãƒ«ã®å¹…
+	m_fSizeDepth = 30.0f;							//ãƒ¢ãƒ‡ãƒ«ã®å¥¥è¡Œã
+	m_nWheelRotValue = 10;							//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡
+	m_status.fLife = 800.0f;						//ä½“åŠ›
+	m_status.fRemLife = 100.0f;						//æ®‹ã‚Šä½“åŠ›(%)
+	m_status.fMaxLife = m_status.fLife;				//æœ€å¤§ä½“åŠ›
+	m_status.nAttack = 20;							//æ”»æ’ƒåŠ›
+	m_nNumCombo = 0;								//ã‚³ãƒ³ãƒœæ•°
+	m_status.nComboValue = 1;						//ã‚³ãƒ³ãƒœã®åŠ ç®—å€¤
+	m_status.fSpeed = 7.0f;							//é€Ÿåº¦
 
-	//‚ğ‚à‚Æ‚É‚µ‚½ƒ‰ƒ“ƒ_ƒ€‚È’l‚ğ¶¬
+	//æ™‚åˆ»ã‚’ã‚‚ã¨ã«ã—ãŸãƒ©ãƒ³ãƒ€ãƒ ãªå€¤ã‚’ç”Ÿæˆ
 	srand((unsigned int)time(NULL));
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//‰ñ“]ƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//å›è»¢ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxRot);
 
 	//---------------------------
-	// HP‚Ì¶¬
+	// HPã®ç”Ÿæˆ
 	//---------------------------
 	{
 		D3DXVECTOR3 hpPos(300.0f, 650.0f, 0.0f);
 		m_pHP = CHP::Create(hpPos, 500.0f, 60.0f, CHP::GAUGETYPE_HP_PLAYER);
-		m_pHP->SetLife(m_status.fLife, m_status.fRemLife);	//HP‚Ìİ’è
+		m_pHP->SetLife(m_status.fLife, m_status.fRemLife);	//HPã®è¨­å®š
 	}
 
 	//---------------------------
-	// ƒ‚ƒfƒ‹‚Ì¶¬
+	// ãƒ¢ãƒ‡ãƒ«ã®ç”Ÿæˆ
 	//---------------------------
 	SetModel();
 
 	//------------------------------
-	// ƒ‚ƒfƒ‹‚Ì‘å‚«‚³‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã®å¤§ãã•ã‚’è¨­å®š
 	//------------------------------
 	m_vtxMin = D3DXVECTOR3(-m_fSizeWidth, 10.0f, -m_fSizeDepth);
 	m_vtxMax = D3DXVECTOR3(m_fSizeWidth, 150.0f, m_fSizeDepth);
@@ -198,17 +198,17 @@ HRESULT CPlayer::Init(D3DXVECTOR3 pos)
 	m_size.z = m_vtxMax.z - m_vtxMin.z;
 
 	//------------------------------
-	// ƒ‚[ƒVƒ‡ƒ“‚Ì“Ç‚İ‚İ
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®èª­ã¿è¾¼ã¿
 	//------------------------------
 	GetFileMotion();
 
 	//------------------------------
-	// ƒRƒ“ƒ{”•\¦
+	// ã‚³ãƒ³ãƒœæ•°è¡¨ç¤º
 	//------------------------------
 	m_pCombo = CCombo::Create(D3DXVECTOR3(1110.0f, 365.0f, 0.0f), m_nNumCombo);
 
 	//--------------------------------
-	// Œ•‚Ì‹OÕ‚Ì•\¦
+	// å‰£ã®è»Œè·¡ã®è¡¨ç¤º
 	//--------------------------------
 	m_pOrbit = COrbit::Create(m_Offset, m_pModel[4]->GetmtxWorld());
 
@@ -216,17 +216,17 @@ HRESULT CPlayer::Init(D3DXVECTOR3 pos)
 }
 
 //=============================
-// I—¹
+// çµ‚äº†
 //=============================
 void CPlayer::Uninit()
 {
 	//--------------------------------
-	// ƒ‚ƒfƒ‹‚ÌI—¹
+	// ãƒ¢ãƒ‡ãƒ«ã®çµ‚äº†
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//ƒ‚ƒfƒ‹ƒp[ƒc”•ª‰ñ‚·
+	{//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„æ•°åˆ†å›ã™
 		if (m_pModel[i])
-		{//ƒ‚ƒfƒ‹‚ªnull‚¶‚á‚È‚¢‚È‚ç
+		{//ãƒ¢ãƒ‡ãƒ«ãŒnullã˜ã‚ƒãªã„ãªã‚‰
 			m_pModel[i]->Uninit();
 			delete m_pModel[i];
 			m_pModel[i] = nullptr;
@@ -237,75 +237,75 @@ void CPlayer::Uninit()
 }
 
 //=============================
-// XV
+// æ›´æ–°
 //=============================
 void CPlayer::Update()
 {
-	//1‚Â‘O‚ÌˆÊ’u‚ğ•Û‘¶
+	//1ã¤å‰ã®ä½ç½®ã‚’ä¿å­˜
 	m_posOld = m_pos;
 
 	//--------------------------------
-	// ƒ‚[ƒVƒ‡ƒ“‚ÌƒŠƒZƒbƒg
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒªã‚»ãƒƒãƒˆ
 	//--------------------------------
 	if (GetOutAttack(false, true))
-	{//UŒ‚ƒ‚[ƒVƒ‡ƒ“‚¶‚á‚È‚¢‚È‚ç
-		//‘Ò‹@ƒ‚[ƒVƒ‡ƒ“‚É‚·‚é
+	{//æ”»æ’ƒãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã˜ã‚ƒãªã„ãªã‚‰
+		//å¾…æ©Ÿãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã«ã™ã‚‹
 		ChangeMotion(MOTION_IDOL);
 	}
 
 	//--------------------------------
-	// ƒ‚ƒfƒ‹‚ÌXV
+	// ãƒ¢ãƒ‡ãƒ«ã®æ›´æ–°
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//ƒ‚ƒfƒ‹ƒp[ƒc”•ª‰ñ‚·
+	{//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„æ•°åˆ†å›ã™
 		if (m_pModel[i])
-		{//ƒ‚ƒfƒ‹‚ªnull‚¶‚á‚È‚¢‚È‚ç
+		{//ãƒ¢ãƒ‡ãƒ«ãŒnullã˜ã‚ƒãªã„ãªã‚‰
 			m_pModel[i]->Update();
 		}
 	}
 
 	if (!CGame::GetFinish() && CGame::GetStart() && !m_bNockBack)
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚È‚¢ or ŠJnƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é or ƒmƒbƒNƒoƒbƒNó‘Ô‚¶‚á‚È‚¢‚È‚ç
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ãªã„ or é–‹å§‹ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ or ãƒãƒƒã‚¯ãƒãƒƒã‚¯çŠ¶æ…‹ã˜ã‚ƒãªã„ãªã‚‰
 		//--------------------------------
-		// ˆÚ“®
+		// ç§»å‹•
 		//--------------------------------
-		// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+		// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 		CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
 		if (GetOutAttack(false, true))
-		{//UŒ‚’†‚¶‚á‚È‚¢‚È‚ç
+		{//æ”»æ’ƒä¸­ã˜ã‚ƒãªã„ãªã‚‰
 			if (!joypad->IsJoyPadUse(0))
-			{//ƒWƒ‡ƒCƒpƒbƒh‚ªg‚í‚ê‚Ä‚¢‚È‚¢‚È‚ç
-				MoveKeyboard(DIK_W, DIK_S, DIK_A, DIK_D);	//ƒL[ƒ{[ƒh
+			{//ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãŒä½¿ã‚ã‚Œã¦ã„ãªã„ãªã‚‰
+				MoveKeyboard(DIK_W, DIK_S, DIK_A, DIK_D);	//ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰
 			}
 			else
 			{
-				MoveJoypad();	//ƒWƒ‡ƒCƒpƒbƒh
+				MoveJoypad();	//ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰
 			}
 		}
 
-		//ˆÚ“®ŒÀŠE‚ÌŠm”F
+		//ç§»å‹•é™ç•Œã®ç¢ºèª
 		m_pos = CUtility::LimitMove(m_pos);
 
-		//ƒ^ƒCƒ„‚Ì‰ñ“]
+		//ã‚¿ã‚¤ãƒ¤ã®å›è»¢
 		m_pModel[0]->SetRotX(m_rotWheel);
 
-		//Œü‚«‚ğ–Ú“I‚ÌŠp“x‚É‡‚í‚¹‚é
+		//å‘ãã‚’ç›®çš„ã®è§’åº¦ã«åˆã‚ã›ã‚‹
 		SetRot();
 
 		//--------------------------------
-		// UŒ‚ˆ—
+		// æ”»æ’ƒå‡¦ç†
 		//--------------------------------
 		AttackManager();
 
 		//--------------------------------
-		// ’e‚Ì”­Ë
+		// å¼¾ã®ç™ºå°„
 		//--------------------------------
 		m_nBulletTime++;
-		int nShotTime = 10;	//’e‚ğ”­Ë‚·‚é‚Ü‚Å‚ÌŠÔ
+		int nShotTime = 10;	//å¼¾ã‚’ç™ºå°„ã™ã‚‹ã¾ã§ã®æ™‚é–“
 
 		if (m_type == MOTION_IDOL || m_type == MOTION_MOVE)
-		{//UŒ‚ˆÈŠO‚Ì‚È‚ç
+		{//æ”»æ’ƒä»¥å¤–ã®æ™‚ãªã‚‰
 			if (CInputKeyboard::Press(DIK_O) && m_nBulletTime >= nShotTime)
 			{
 				m_pBullet = CBullet::Create(D3DXVECTOR3(m_pos.x, m_pos.y + 100.0f, m_pos.z));
@@ -319,69 +319,69 @@ void CPlayer::Update()
 		}
 	}
 	else
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚½‚ç
-		//‘Ò‹@ƒ‚[ƒVƒ‡ƒ“‚É‚·‚é
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ãŸã‚‰
+		//å¾…æ©Ÿãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã«ã™ã‚‹
 		ChangeMotion(MOTION_IDOL);
 	}
 
 	//--------------------------------------
-	// ‰ñ”ğó‘Ô‚Ì‰ğœ
+	// å›é¿çŠ¶æ…‹ã®è§£é™¤
 	//--------------------------------------
 	if (m_status.bAvoidance)
-	{//‰ñ”ğó‘Ô‚È‚ç
-		m_nAvoidTime++;				//‰ñ”ğŠÔ‚Ì‰ÁZ
-		ChangeMotion(MOTION_MOVE);	//ˆÚ“®ƒ‚[ƒVƒ‡ƒ“
+	{//å›é¿çŠ¶æ…‹ãªã‚‰
+		m_nAvoidTime++;				//å›é¿æ™‚é–“ã®åŠ ç®—
+		ChangeMotion(MOTION_MOVE);	//ç§»å‹•ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
 
 		if (m_nAvoidTime >= 14)
-		{//ˆê’èŠÔŒo‰ß‚µ‚½‚ç
-			m_status.fSpeed = fDefaultSpeed;	//Œ¸‘¬
-			m_status.bAvoidance = false;		//‰ñ”ğ‚µ‚Ä‚¢‚È‚¢ó‘Ô
-			m_nAvoidTime = 0;					//‰ñ”ğŠÔ‚ÌƒŠƒZƒbƒg
-			m_nAvoidStan = 15;					//‰ñ”ğd’¼‚Ìİ’è
+		{//ä¸€å®šæ™‚é–“çµŒéã—ãŸã‚‰
+			m_status.fSpeed = fDefaultSpeed;	//æ¸›é€Ÿ
+			m_status.bAvoidance = false;		//å›é¿ã—ã¦ã„ãªã„çŠ¶æ…‹
+			m_nAvoidTime = 0;					//å›é¿æ™‚é–“ã®ãƒªã‚»ãƒƒãƒˆ
+			m_nAvoidStan = 15;					//å›é¿ç¡¬ç›´ã®è¨­å®š
 		}
 	}
 	else if (m_nAvoidStan > 0)
-	{//‰ñ”ğd’¼‚ª0‚æ‚èã‚È‚ç
-		m_nAvoidStan--;		//d’¼ŠÔ‚ÌŒ¸­
+	{//å›é¿ç¡¬ç›´ãŒ0ã‚ˆã‚Šä¸Šãªã‚‰
+		m_nAvoidStan--;		//ç¡¬ç›´æ™‚é–“ã®æ¸›å°‘
 	}
 
 	//--------------------------------
-	// d—Í‚Ì‰ÁZ
+	// é‡åŠ›ã®åŠ ç®—
 	//--------------------------------
 	if (m_pos.y > 0.0f)
-	{//”ò‚ñ‚Å‚¢‚é‚È‚ç
+	{//é£›ã‚“ã§ã„ã‚‹ãªã‚‰
 		m_pos.y -= m_fGravity;
 		m_fGravity += 0.1f;
 	}
 	else
-	{//’n–Ê‚É’…‚¢‚½‚ç
-		m_pos.y = 0.0f;			//‚‚³‚ğ’n–Ê‚É‡‚í‚¹‚é
-		m_fGravity = 0.0f;		//d—Í‚Ì’l‚ğƒŠƒZƒbƒg
-		m_bNockBack = false;	//ƒmƒbƒNƒoƒbƒN‚µ‚Ä‚¢‚È‚¢ó‘Ô
+	{//åœ°é¢ã«ç€ã„ãŸã‚‰
+		m_pos.y = 0.0f;			//é«˜ã•ã‚’åœ°é¢ã«åˆã‚ã›ã‚‹
+		m_fGravity = 0.0f;		//é‡åŠ›ã®å€¤ã‚’ãƒªã‚»ãƒƒãƒˆ
+		m_bNockBack = false;	//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã—ã¦ã„ãªã„çŠ¶æ…‹
 	}
 
 	//--------------------------------
-	// Œ•‚Ì‹OÕ‚ÌXV
+	// å‰£ã®è»Œè·¡ã®æ›´æ–°
 	//--------------------------------
 	m_pOrbit->SetMtxParent(m_pModel[4]->GetmtxWorld());
 
 	//--------------------------------
-	// ƒ‚[ƒVƒ‡ƒ“‚Ìİ’è
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®è¨­å®š
 	//--------------------------------
 	SetMotion(m_type, m_aMotionSet[m_type].bLoop, m_aMotionSet[m_type].nNumKey);
 
 	//--------------------------------
-	// “G‚Æ‚Ì“–‚½‚è”»’è
+	// æ•µã¨ã®å½“ãŸã‚Šåˆ¤å®š
 	//--------------------------------
 	m_pos = CUtility::GetCollisionPos(m_pos, m_posOld, m_size, m_mtxWorld
 		, CObject::OBJTYPE_ENEMY);
 
-	CDebugProc::Print("ƒvƒŒƒCƒ„[‚ÌˆÊ’u %f %f %f", m_pos.x, m_pos.y, m_pos.z);
+	CDebugProc::Print("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½® %f %f %f", m_pos.x, m_pos.y, m_pos.z);
 
 #ifdef _DEBUG
 	if (CInputKeyboard::Trigger(DIK_3))
 	{
-		//‘Ì—Í‚ÌŒ¸­
+		//ä½“åŠ›ã®æ¸›å°‘
 		m_status.fLife = 10.0f;
 		m_status.fRemLife = m_status.fLife * 100 / m_status.fMaxLife;
 		m_pHP->SetLife(m_status.fLife, m_status.fRemLife);
@@ -390,35 +390,35 @@ void CPlayer::Update()
 }
 
 //=============================
-// •`‰æ
+// æç”»
 //=============================
 void CPlayer::Draw()
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚Ìæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒ‚ƒfƒ‹‚Ìƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¢ãƒ‡ãƒ«ã®ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//ƒ‚ƒfƒ‹‚ÌŒü‚«‚ğ”½‰f
+	//ãƒ¢ãƒ‡ãƒ«ã®å‘ãã‚’åæ˜ 
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//ƒ‚ƒfƒ‹‚ÌˆÊ’u‚ğ”½‰f
+	//ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®ã‚’åæ˜ 
 	D3DXMatrixTranslation(&mtxTrans, m_pos.x, m_pos.y, m_pos.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
 	//--------------------------------
-	// ƒ‚ƒfƒ‹‚Ì•`‰æ
+	// ãƒ¢ãƒ‡ãƒ«ã®æç”»
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//ƒ‚ƒfƒ‹ƒp[ƒc”•ª‰ñ‚·
+	{//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„æ•°åˆ†å›ã™
 		if (!m_pModel[i])
-		{//ƒ‚ƒfƒ‹‚ªnull‚È‚ç
+		{//ãƒ¢ãƒ‡ãƒ«ãŒnullãªã‚‰
 			return;
 		}
 
@@ -427,20 +427,20 @@ void CPlayer::Draw()
 }
 
 //=============================
-// ¶¬
+// ç”Ÿæˆ
 //=============================
 CPlayer* CPlayer::Create()
 {
 	CPlayer *pPlayer = nullptr;
 
 	//-----------------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//-----------------------------------------
-	pPlayer = new CPlayer;	//¶¬
+	pPlayer = new CPlayer;	//ç”Ÿæˆ
 
 	if (pPlayer != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//‰Šú‰»
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//åˆæœŸåŒ–
 		pPlayer->Init(D3DXVECTOR3(0.0f, 0.0f, -300.0f));
 		pPlayer->SetObjType(OBJTYPE_PLAYER);
 	}
@@ -449,151 +449,151 @@ CPlayer* CPlayer::Create()
 }
 
 //==========================================
-// ˆÚ“®
-// ˆø”FãƒL[,‰ºƒL[,¶ƒL[,‰EƒL[
+// ç§»å‹•
+// å¼•æ•°ï¼šä¸Šã‚­ãƒ¼,ä¸‹ã‚­ãƒ¼,å·¦ã‚­ãƒ¼,å³ã‚­ãƒ¼
 //==========================================
 void CPlayer::MoveKeyboard(int nUpKey, int nDownKey, int nLeftKey, int nRightKey)
 {
-	//ƒJƒƒ‰‚Ìî•ñæ“¾
+	//ã‚«ãƒ¡ãƒ©ã®æƒ…å ±å–å¾—
 	D3DXVECTOR3 cameraRot = CGame::GetCamera()->GetRot();
 
 	//--------------------------------------
-	// ‰ñ”ğ‚·‚éˆ—
+	// å›é¿ã™ã‚‹å‡¦ç†
 	//--------------------------------------
 	if (CInputKeyboard::Trigger(DIK_P)
 		&& !m_status.bAvoidance && m_nAvoidStan <= 0)
-	{//ƒL[‚ª‰Ÿ‚³‚ê‚½ & ‰ñ”ğó‘Ô‚¶‚á‚È‚¢ & ‰ñ”ğd’¼‚ª0ˆÈ‰º‚È‚ç
-		m_status.fSpeed *= 4.0f;		//‰Á‘¬
-		m_status.bAvoidance = true;		//‰ñ”ğó‘Ô
+	{//ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ & å›é¿çŠ¶æ…‹ã˜ã‚ƒãªã„ & å›é¿ç¡¬ç›´ãŒ0ä»¥ä¸‹ãªã‚‰
+		m_status.fSpeed *= 4.0f;		//åŠ é€Ÿ
+		m_status.bAvoidance = true;		//å›é¿çŠ¶æ…‹
 	}
 
 	//--------------------------------------
-	// ƒvƒŒƒCƒ„[‚Ì‘€ì
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ“ä½œ
 	//--------------------------------------
 	if (CInputKeyboard::Press(nLeftKey))
-	{//AƒL[‚ª‰Ÿ‚³‚ê‚½
+	{//Aã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 		if (CInputKeyboard::Press(nUpKey))
-		{//WƒL[‚ª‰Ÿ‚³‚ê‚½
-			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.25f) * m_status.fSpeed;	//¶‰œˆÚ“®
+		{//Wã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.25f) * m_status.fSpeed;	//å·¦å¥¥ç§»å‹•
 			m_pos.z += cosf(cameraRot.y - D3DX_PI * 0.25f) * m_status.fSpeed;
-			m_rotDest.y = cameraRot.y + D3DX_PI * 0.75f;	//Œü‚«‚ÌØ‚è‘Ö‚¦
+			m_rotDest.y = cameraRot.y + D3DX_PI * 0.75f;	//å‘ãã®åˆ‡ã‚Šæ›¿ãˆ
 		}
 		else if (CInputKeyboard::Press(nDownKey))
-		{//SƒL[‚ª‰Ÿ‚³‚ê‚½
-			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.75f) * m_status.fSpeed;	//¶‘OˆÚ“®
+		{//Sã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.75f) * m_status.fSpeed;	//å·¦å‰ç§»å‹•
 			m_pos.z += cosf(cameraRot.y - D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y + D3DX_PI * 0.25f;
 		}
 		else
 		{
-			m_pos.x -= sinf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;	//¶ˆÚ“®
+			m_pos.x -= sinf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;	//å·¦ç§»å‹•
 			m_pos.z -= cosf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y + D3DX_PI * 0.5f;
 		}
 	}
 	else if (CInputKeyboard::Press(nRightKey))
-	{//DƒL[‚ª‰Ÿ‚³‚ê‚½
+	{//Dã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 		if (CInputKeyboard::Press(nUpKey))
-		{//WƒL[‚ª‰Ÿ‚³‚ê‚½
-			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.25f) * m_status.fSpeed;	//‰E‰œˆÚ“®
+		{//Wã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.25f) * m_status.fSpeed;	//å³å¥¥ç§»å‹•
 			m_pos.z += cosf(cameraRot.y + D3DX_PI * 0.25f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y - D3DX_PI * 0.75f;
 		}
 		else if (CInputKeyboard::Press(nDownKey))
-		{//SƒL[‚ª‰Ÿ‚³‚ê‚½
-			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.75f) * m_status.fSpeed;	//‰E‘OˆÚ“®
+		{//Sã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.75f) * m_status.fSpeed;	//å³å‰ç§»å‹•
 			m_pos.z += cosf(cameraRot.y + D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y - D3DX_PI * 0.25f;
 		}
 		else
 		{
-			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;	//‰EˆÚ“®
+			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;	//å³ç§»å‹•
 			m_pos.z += cosf(cameraRot.y + D3DX_PI * 0.5f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y - D3DX_PI * 0.5f;
 		}
 	}
 	else if (CInputKeyboard::Press(nUpKey))
-	{//WƒL[‚ª‰Ÿ‚³‚ê‚½
-		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;	//‰œˆÚ“®
+	{//Wã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;	//å¥¥ç§»å‹•
 		m_pos.z -= cosf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;
 		m_rotDest.y = cameraRot.y + D3DX_PI * 1.0f;
 	}
 	else if (CInputKeyboard::Press(nDownKey))
-	{//SƒL[‚ª‰Ÿ‚³‚ê‚½
-		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 0.0f) * m_status.fSpeed;	//‘OˆÚ“®
+	{//Sã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 0.0f) * m_status.fSpeed;	//å‰ç§»å‹•
 		m_pos.z -= cosf(cameraRot.y + D3DX_PI * 0.0f) * m_status.fSpeed;
 		m_rotDest.y = cameraRot.y + D3DX_PI * 0.0f;
 	}
 	else if (m_status.bAvoidance)
-	{//‰½‚à‰Ÿ‚³‚ê‚Ä‚¢‚È‚¢ & ‰ñ”ğó‘Ô‚È‚ç
+	{//ä½•ã‚‚æŠ¼ã•ã‚Œã¦ã„ãªã„ & å›é¿çŠ¶æ…‹ãªã‚‰
 		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;
 		m_pos.z -= cosf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;
 		m_rotDest.y = cameraRot.y + D3DX_PI * 1.0f;
 	}
 	
-	//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê‚Ì‰ÁZ
+	//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡ã®åŠ ç®—
 	m_rotWheel += D3DXToRadian(-m_nWheelRotValue);
 
 	//--------------------------------------
-	// ƒL[‰Ÿ‰ºó‘Ô‚Ìˆ—
+	// ã‚­ãƒ¼æŠ¼ä¸‹çŠ¶æ…‹ã®å‡¦ç†
 	//--------------------------------------
 	if (!CInputKeyboard::Press(nUpKey) && !CInputKeyboard::Press(nDownKey)
 		&& !CInputKeyboard::Press(nRightKey) && !CInputKeyboard::Press(nLeftKey))
-	{//ˆÚ“®ƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚È‚¢‚È‚ç
-		//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê‚ğ0‚É‚·‚é
+	{//ç§»å‹•ã‚­ãƒ¼ãŒæŠ¼ã•ã‚Œã¦ã„ãªã„ãªã‚‰
+		//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡ã‚’0ã«ã™ã‚‹
 		m_rotWheel = 0;
 	}
 	else
-	{//‚Ç‚ê‚©‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚È‚ç
-		//ˆÚ“®ƒ‚[ƒVƒ‡ƒ“‚É‚·‚é
+	{//ã©ã‚Œã‹ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ãªã‚‰
+		//ç§»å‹•ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã«ã™ã‚‹
 		ChangeMotion(MOTION_MOVE);
 	}
 }
 
 //================================
-// ƒWƒ‡ƒCƒpƒbƒh‚ğg‚Á‚½ˆÚ“®
+// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã‚’ä½¿ã£ãŸç§»å‹•
 //================================
 void CPlayer::MoveJoypad()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 	D3DXVECTOR3 stick = joypad->Stick(CInputJoypad::JOYKEY_LEFT_STICK, 0);
 
 	if (joypad->IsJoyPadUse(0) == false)
-	{//ƒWƒ‡ƒCƒpƒbƒh‚ªg‚í‚ê‚Ä‚¢‚È‚¢‚È‚ç
+	{//ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãŒä½¿ã‚ã‚Œã¦ã„ãªã„ãªã‚‰
 		return;
 	}
 
-	//ƒXƒeƒBƒbƒN‚ğ“®‚©‚·’l‚Ìİ’è
+	//ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’å‹•ã‹ã™å€¤ã®è¨­å®š
 	float fMoveValue = 0.5f;
 
-	//ƒJƒƒ‰‚Ìî•ñæ“¾
+	//ã‚«ãƒ¡ãƒ©ã®æƒ…å ±å–å¾—
 	D3DXVECTOR3 cameraRot = CGame::GetCamera()->GetRot();
 
 	//--------------------------------------
-	// ‰ñ”ğ‚·‚éˆ—
+	// å›é¿ã™ã‚‹å‡¦ç†
 	//--------------------------------------
 	if (joypad->Trigger(CInputJoypad::JOYKEY_A)
 		&& !m_status.bAvoidance && m_nAvoidStan <= 0)
-	{//ƒL[‚ª‰Ÿ‚³‚ê‚½ & ‰ñ”ğó‘Ô‚¶‚á‚È‚¢ & ‰ñ”ğd’¼‚ª0ˆÈ‰º‚È‚ç
-		m_status.fSpeed *= 4.0f;		//‰Á‘¬
-		m_status.bAvoidance = true;		//‰ñ”ğó‘Ô
+	{//ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ & å›é¿çŠ¶æ…‹ã˜ã‚ƒãªã„ & å›é¿ç¡¬ç›´ãŒ0ä»¥ä¸‹ãªã‚‰
+		m_status.fSpeed *= 4.0f;		//åŠ é€Ÿ
+		m_status.bAvoidance = true;		//å›é¿çŠ¶æ…‹
 	}
 
 	//------------------------------------------
-	// ‰EˆÚ“®
+	// å³ç§»å‹•
 	//------------------------------------------
 	if (stick.x >= fMoveValue)
 	{
-		// ƒXƒeƒBƒbƒN‚ğ“|‚µ‚½•ûŒü‚ÖˆÚ“®‚·‚é
+		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’å€’ã—ãŸæ–¹å‘ã¸ç§»å‹•ã™ã‚‹
 		if (stick.y <= -fMoveValue)
-		{//‰E‰œˆÚ“®
+		{//å³å¥¥ç§»å‹•
 			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.25f) * m_status.fSpeed;
 			m_pos.z += cosf(cameraRot.y + D3DX_PI * 0.25f) * m_status.fSpeed;
-			m_rotDest.y = cameraRot.y - D3DX_PI * 0.75f;	//Œü‚«‚ÌØ‚è‘Ö‚¦
+			m_rotDest.y = cameraRot.y - D3DX_PI * 0.75f;	//å‘ãã®åˆ‡ã‚Šæ›¿ãˆ
 		}
 		else if (stick.y >= fMoveValue)
-		{//‰E‘OˆÚ“®
+		{//å³å‰ç§»å‹•
 			m_pos.x += sinf(cameraRot.y + D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_pos.z += cosf(cameraRot.y + D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y - D3DX_PI * 0.25f;
@@ -606,18 +606,18 @@ void CPlayer::MoveJoypad()
 		}
 	}
 	//------------------------------------------
-	// ¶ˆÚ“®
+	// å·¦ç§»å‹•
 	//------------------------------------------
 	else if (stick.x <= -fMoveValue)
 	{
 		if (stick.y <= -fMoveValue)
-		{//¶‰œˆÚ“®
+		{//å·¦å¥¥ç§»å‹•
 			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.25f) * m_status.fSpeed;
 			m_pos.z += cosf(cameraRot.y - D3DX_PI * 0.25f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y + D3DX_PI * 0.75f;
 		}
 		else if (stick.y >= fMoveValue)
-		{//¶‘OˆÚ“®
+		{//å·¦å‰ç§»å‹•
 			m_pos.x += sinf(cameraRot.y - D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_pos.z += cosf(cameraRot.y - D3DX_PI * 0.75f) * m_status.fSpeed;
 			m_rotDest.y = cameraRot.y + D3DX_PI * 0.25f;
@@ -630,7 +630,7 @@ void CPlayer::MoveJoypad()
 		}
 	}
 	//------------------------------------------
-	// ‰œˆÚ“®
+	// å¥¥ç§»å‹•
 	//------------------------------------------
 	else if (stick.y <= -fMoveValue)
 	{
@@ -639,7 +639,7 @@ void CPlayer::MoveJoypad()
 		m_rotDest.y = cameraRot.y + D3DX_PI * 1.0f;
 	}
 	//------------------------------------------
-	// ‘OˆÚ“®
+	// å‰ç§»å‹•
 	//------------------------------------------
 	else if (stick.y >= fMoveValue)
 	{
@@ -648,102 +648,102 @@ void CPlayer::MoveJoypad()
 		m_rotDest.y = cameraRot.y + D3DX_PI * 0.0f;
 	}
 	else if (m_status.bAvoidance)
-	{//‰½‚à‰Ÿ‚³‚ê‚Ä‚¢‚È‚¢ & ‰ñ”ğó‘Ô‚È‚ç
+	{//ä½•ã‚‚æŠ¼ã•ã‚Œã¦ã„ãªã„ & å›é¿çŠ¶æ…‹ãªã‚‰
 		m_pos.x -= sinf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;
 		m_pos.z -= cosf(cameraRot.y + D3DX_PI * 1.0f) * m_status.fSpeed;
 		m_rotDest.y = cameraRot.y + D3DX_PI * 1.0f;
 	}
 
-	//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê‚Ì‰ÁZ
+	//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡ã®åŠ ç®—
 	m_rotWheel += D3DXToRadian(-m_nWheelRotValue);
 
 	if (stick.x < fMoveValue && stick.x > -fMoveValue
 		&& stick.y < fMoveValue && stick.y > -fMoveValue)
-	{//ƒXƒeƒBƒbƒN‚ª“®‚©‚³‚ê‚Ä‚¢‚È‚¢‚È‚ç
-		//ƒ^ƒCƒ„‚Ì‰ñ“]—Ê‚ğ0‚É‚·‚é
+	{//ã‚¹ãƒ†ã‚£ãƒƒã‚¯ãŒå‹•ã‹ã•ã‚Œã¦ã„ãªã„ãªã‚‰
+		//ã‚¿ã‚¤ãƒ¤ã®å›è»¢é‡ã‚’0ã«ã™ã‚‹
 		m_rotWheel = 0;
 	}
 	else
-	{//‚Ç‚ê‚©‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚È‚ç
-	 //ˆÚ“®ƒ‚[ƒVƒ‡ƒ“‚É‚·‚é
+	{//ã©ã‚Œã‹ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ãªã‚‰
+	 //ç§»å‹•ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã«ã™ã‚‹
 		ChangeMotion(MOTION_MOVE);
 	}
 }
 
 //================================
-// Šp“x‚Ìİ’è
+// è§’åº¦ã®è¨­å®š
 //================================
 void CPlayer::SetRot()
 {
 	//--------------------------------------
-	// í‚É“G‚Ì•ûŒü‚ğŒ©‚é
+	// å¸¸ã«æ•µã®æ–¹å‘ã‚’è¦‹ã‚‹
 	//--------------------------------------
 	if (CGame::GetCamera()->GetLockOn())
-	{//ƒƒbƒNƒIƒ“ó‘Ô‚È‚ç
-		//ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ğæ“¾
+	{//ãƒ­ãƒƒã‚¯ã‚ªãƒ³çŠ¶æ…‹ãªã‚‰
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‚’å–å¾—
 		D3DXVECTOR3 playerPos(CGame::GetEnemy()->GetPosition());
 
-		//2“_ŠÔ‚Ì‹——£‚ğ‹‚ß‚é
+		//2ç‚¹é–“ã®è·é›¢ã‚’æ±‚ã‚ã‚‹
 		float X = m_pos.x - playerPos.x;
 		float Z = m_pos.z - playerPos.z;
 
-		//Šp“x‚Ìİ’è
+		//è§’åº¦ã®è¨­å®š
 		float angle = atan2f(X, Z);
 
-		//Œü‚«‚Ìİ’è
+		//å‘ãã®è¨­å®š
 		m_rotDest = D3DXVECTOR3(0.0f, angle, 0.0f);
 	}
 
 	//--------------------------------------
-	// –Ú“I‚ÌŠp“x‚Ì³‹K‰»
+	// ç›®çš„ã®è§’åº¦ã®æ­£è¦åŒ–
 	//--------------------------------------
 	if (m_rotDest.y - m_rot.y > D3DX_PI)
-	{//‰ñ“]‚µ‚½‚¢Šp“x‚ª180ˆÈã‚È‚ç
+	{//å›è»¢ã—ãŸã„è§’åº¦ãŒ180ä»¥ä¸Šãªã‚‰
 		m_rotDest.y -= D3DX_PI * 2;
 	}
 	else if (m_rotDest.y - m_rot.y < -D3DX_PI)
-	{//‰ñ“]‚µ‚½‚¢Šp“x‚ª-180ˆÈ‰º‚È‚ç
+	{//å›è»¢ã—ãŸã„è§’åº¦ãŒ-180ä»¥ä¸‹ãªã‚‰
 		m_rotDest.y += D3DX_PI * 2;
 	}
 
 	//--------------------------------------
-	// –Ú“I‚ÌŠp“x‚Ü‚Å‰ñ“]‚·‚é
+	// ç›®çš„ã®è§’åº¦ã¾ã§å›è»¢ã™ã‚‹
 	//--------------------------------------
-	m_rot.y += (m_rotDest.y - m_rot.y) * 0.08f;	//Œ¸Šˆ—
+	m_rot.y += (m_rotDest.y - m_rot.y) * 0.08f;	//æ¸›è¡°å‡¦ç†
 
 	//--------------------------------------
-	// Šp“x‚Ì³‹K‰»
+	// è§’åº¦ã®æ­£è¦åŒ–
 	//--------------------------------------
 	m_rot.y = CUtility::GetNorRot(m_rot.y);
 }
 
 //================================
-// UŒ‚‚ÌŠÇ—
+// æ”»æ’ƒã®ç®¡ç†
 //================================
 void CPlayer::AttackManager()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-	//UŒ‚ƒL[—p•Ï”éŒ¾
+	//æ”»æ’ƒã‚­ãƒ¼ç”¨å¤‰æ•°å®£è¨€
 	int nNorAtkKey = DIK_U;
 	int nSpinAtkKey = DIK_I;
 
 	//--------------------------------
-	// UŒ‚‹­‰»ó‘Ô‚Ì‰ğœ
+	// æ”»æ’ƒå¼·åŒ–çŠ¶æ…‹ã®è§£é™¤
 	//--------------------------------
-	if (CInputKeyboard::Release(DIK_LSHIFT)						//ƒL[‚ª—£‚³‚ê‚½
-		|| joypad->Release(CInputJoypad::JOYKEY_RIGHT_SHOULDER)	//ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½
-		|| m_nNumCombo < nNeedEnhanceCombo)						//ƒRƒ“ƒ{”‚ª‘«‚è‚Ä‚¢‚È‚¢
+	if (CInputKeyboard::Release(DIK_LSHIFT)						//ã‚­ãƒ¼ãŒé›¢ã•ã‚ŒãŸ
+		|| joypad->Release(CInputJoypad::JOYKEY_RIGHT_SHOULDER)	//ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸ
+		|| m_nNumCombo < nNeedEnhanceCombo)						//ã‚³ãƒ³ãƒœæ•°ãŒè¶³ã‚Šã¦ã„ãªã„
 	{
-		//”ñ‹­‰»ó‘Ô
+		//éå¼·åŒ–çŠ¶æ…‹
 		m_bEnhance = false;
 	}
 
 	switch (m_type)
 	{
 	//------------------------------------------
-	// ‘Ò‹@’†‚È‚ç
+	// å¾…æ©Ÿä¸­ãªã‚‰
 	//------------------------------------------
 	case MOTION_IDOL:
 		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
@@ -756,13 +756,13 @@ void CPlayer::AttackManager()
 		}
 
 		//------------------------------------------
-		// UŒ‚‚Ì‹­‰»
+		// æ”»æ’ƒã®å¼·åŒ–
 		//------------------------------------------
 		EnhanceAttack();
 		break;
 
 	//------------------------------------------
-	// ˆÚ“®’†‚È‚ç
+	// ç§»å‹•ä¸­ãªã‚‰
 	//------------------------------------------
 	case MOTION_MOVE:
 		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
@@ -775,13 +775,13 @@ void CPlayer::AttackManager()
 		}
 
 		//------------------------------------------
-		// UŒ‚‚Ì‹­‰»
+		// æ”»æ’ƒã®å¼·åŒ–
 		//------------------------------------------
 		EnhanceAttack();
 		break;
 
 	//------------------------------------------
-	// ’ÊíUŒ‚(1)‚È‚ç
+	// é€šå¸¸æ”»æ’ƒ(1)ãªã‚‰
 	//------------------------------------------
 	case MOTION_ATTACK_1:
 		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
@@ -795,7 +795,7 @@ void CPlayer::AttackManager()
 		break;
 
 	//------------------------------------------
-	// ’ÊíUŒ‚(2)‚È‚ç
+	// é€šå¸¸æ”»æ’ƒ(2)ãªã‚‰
 	//------------------------------------------
 	case MOTION_ATTACK_2:
 		if (CInputKeyboard::Trigger(nSpinAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_Y))
@@ -804,41 +804,41 @@ void CPlayer::AttackManager()
 		}
 
 		if (m_typeOld == MOTION_ATTACK_1)
-		{//UŒ‚1‚©‚ç‚Ì˜AŒg‚È‚ç
+		{//æ”»æ’ƒ1ã‹ã‚‰ã®é€£æºãªã‚‰
 			//------------------------------
-			// ˜AŒ‚”‚Ì‰ÁZ
+			// é€£æ’ƒæ•°ã®åŠ ç®—
 			//------------------------------
 			if (!m_bCntAttack)
-			{//˜AŒ‚”‚ğ‰ÁZ‚Å‚«‚éó‘Ô‚È‚ç
-				m_nCntAttack++;			//˜AŒ‚”‚ğ‰ÁZ
-				m_bCntAttack = true;	//o—ˆ‚È‚¢ó‘Ô‚É‚·‚é
+			{//é€£æ’ƒæ•°ã‚’åŠ ç®—ã§ãã‚‹çŠ¶æ…‹ãªã‚‰
+				m_nCntAttack++;			//é€£æ’ƒæ•°ã‚’åŠ ç®—
+				m_bCntAttack = true;	//å‡ºæ¥ãªã„çŠ¶æ…‹ã«ã™ã‚‹
 			}
 
 			//------------------------------
-			// UŒ‚‚Ì‹­‰»
+			// æ”»æ’ƒã®å¼·åŒ–
 			//------------------------------
 			EnhanceAttack();
 		}
 		break;
 
 	//------------------------------------------
-	// ‰ñ“]Ø‚è‚È‚ç
+	// å›è»¢åˆ‡ã‚Šãªã‚‰
 	//------------------------------------------
 	case MOTION_ATTACK_SPIN:
 		if (m_typeOld == MOTION_ATTACK_1
 			|| m_typeOld == MOTION_ATTACK_2)
-		{//UŒ‚1 ‚© UŒ‚2 ‚©‚ç‚Ì˜AŒg‚È‚ç
+		{//æ”»æ’ƒ1 ã‹ æ”»æ’ƒ2 ã‹ã‚‰ã®é€£æºãªã‚‰
 			//------------------------------
-			// ˜AŒ‚”‚Ì‰ÁZ
+			// é€£æ’ƒæ•°ã®åŠ ç®—
 			//------------------------------
 			if (!m_bCntAttack)
-			{//˜AŒ‚”‚ğ‰ÁZ‚Å‚«‚éó‘Ô‚È‚ç
-				m_nCntAttack++;			//˜AŒ‚”‚ğ‰ÁZ
-				m_bCntAttack = true;	//o—ˆ‚È‚¢ó‘Ô‚É‚·‚é
+			{//é€£æ’ƒæ•°ã‚’åŠ ç®—ã§ãã‚‹çŠ¶æ…‹ãªã‚‰
+				m_nCntAttack++;			//é€£æ’ƒæ•°ã‚’åŠ ç®—
+				m_bCntAttack = true;	//å‡ºæ¥ãªã„çŠ¶æ…‹ã«ã™ã‚‹
 			}
 
 			//------------------------------
-			// UŒ‚‚Ì‹­‰»
+			// æ”»æ’ƒã®å¼·åŒ–
 			//------------------------------
 			EnhanceAttack();
 		}
@@ -848,166 +848,166 @@ void CPlayer::AttackManager()
 		break;
 	}
 
-	//UŒ‚ˆ—
+	//æ”»æ’ƒå‡¦ç†
 	Attack();
 }
 
 //================================
-// UŒ‚‚ğ‹­‰»‚·‚éˆ—
+// æ”»æ’ƒã‚’å¼·åŒ–ã™ã‚‹å‡¦ç†
 //================================
 void CPlayer::EnhanceAttack()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-	if (CInputKeyboard::Press(DIK_LSHIFT)						//ƒL[‚ª‰Ÿ‚³‚ê‚½
-		|| joypad->Press(CInputJoypad::JOYKEY_RIGHT_SHOULDER))	//ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½
+	if (CInputKeyboard::Press(DIK_LSHIFT)						//ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+		|| joypad->Press(CInputJoypad::JOYKEY_RIGHT_SHOULDER))	//ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸ
 	{
 		if (m_nNumCombo >= nNeedEnhanceCombo)
-		{//ƒRƒ“ƒ{”‚ª‘«‚è‚Ä‚¢‚é‚È‚ç
-			//‹­‰»ó‘Ô
+		{//ã‚³ãƒ³ãƒœæ•°ãŒè¶³ã‚Šã¦ã„ã‚‹ãªã‚‰
+			//å¼·åŒ–çŠ¶æ…‹
 			m_bEnhance = true;
 		}
 	}
 }
 
 //================================
-// UŒ‚ˆ—
+// æ”»æ’ƒå‡¦ç†
 //================================
 void CPlayer::Attack()
 {
 	//------------------------------------------
-	// UŒ‚‚ª‹­‰»‚³‚ê‚Ä‚¢‚é‚Ìˆ—
+	// æ”»æ’ƒãŒå¼·åŒ–ã•ã‚Œã¦ã„ã‚‹æ™‚ã®å‡¦ç†
 	//------------------------------------------
 	if (m_bEnhance)
-	{//UŒ‚‚ª‹­‰»‚³‚ê‚éó‘Ô‚È‚ç
-		//‹OÕ‚ÌF‚Ì•ÏX
+	{//æ”»æ’ƒãŒå¼·åŒ–ã•ã‚Œã‚‹çŠ¶æ…‹ãªã‚‰
+		//è»Œè·¡ã®è‰²ã®å¤‰æ›´
 		m_pOrbit->SetColor(D3DXCOLOR(1.0f, 1.0f, 0.0f, 0.5f));
 
-		//‹OÕ‚Ì’·‚³‚ğİ’è
+		//è»Œè·¡ã®é•·ã•ã‚’è¨­å®š
 		m_pOrbit->SetOffset(D3DXVECTOR3(0.0f, -20.0f, -300.0f));
 	}
 
 	if (GetOutAttack(false, true))
-	{//UŒ‚ƒ‚[ƒVƒ‡ƒ“’†‚¶‚á‚È‚¢‚È‚ç
+	{//æ”»æ’ƒãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ä¸­ã˜ã‚ƒãªã„ãªã‚‰
 		return;
 	}
 
 	//------------------------------------------
-	// ƒ‚[ƒVƒ‡ƒ“‚ÆUŒ‚ŠÔ‚ğ‡‚í‚¹‚é
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã¨æ”»æ’ƒæ™‚é–“ã‚’åˆã‚ã›ã‚‹
 	//------------------------------------------
 	int nAttackFream = 0;
 	int nOutRigor = 0;
 	for (int i = 0; i < m_aMotionSet[m_type].nNumKey; i++)
-	{//ƒL[”-1‰ñ•ª‰ñ‚·
-		//UŒ‚ƒ‚[ƒVƒ‡ƒ“‚ÌƒtƒŒ[ƒ€”‚ğ‡Œv‚·‚é
+	{//ã‚­ãƒ¼æ•°-1å›åˆ†å›ã™
+		//æ”»æ’ƒãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‚’åˆè¨ˆã™ã‚‹
 		nAttackFream += m_aMotionSet[m_type].aKeySet[i].nFrame;
 
 		if (i != m_aMotionSet[m_type].nNumKey - 1)
-		{//d’¼ƒL[‚¶‚á‚È‚¢‚È‚ç
-			//ƒtƒŒ[ƒ€”‚ğ‰ÁZ
+		{//ç¡¬ç›´ã‚­ãƒ¼ã˜ã‚ƒãªã„ãªã‚‰
+			//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã‚’åŠ ç®—
 			nOutRigor += m_aMotionSet[m_type].aKeySet[i].nFrame;
 		}
 	}
 
 	//------------------------------------------
-	// ƒtƒŒ[ƒ€”‚Ì‰ÁZ
+	// ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã®åŠ ç®—
 	//------------------------------------------
 	if (nAttackFream <= m_status.nAttackTime)
-	{//UŒ‚ŠÔ‚ªUŒ‚ƒ‚[ƒVƒ‡ƒ“‚ÌƒtƒŒ[ƒ€”‚Ì‡Œv‚ğ’´‚¦‚½‚ç
-		//˜AŒ‚”‚ğƒŠƒZƒbƒg
+	{//æ”»æ’ƒæ™‚é–“ãŒæ”»æ’ƒãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã®åˆè¨ˆã‚’è¶…ãˆãŸã‚‰
+		//é€£æ’ƒæ•°ã‚’ãƒªã‚»ãƒƒãƒˆ
 		m_nCntAttack = 0;
 
-		//‘Ò‹@ƒ‚[ƒVƒ‡ƒ“‚É‚·‚é
+		//å¾…æ©Ÿãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã«ã™ã‚‹
 		ChangeMotion(MOTION_IDOL);
 	}
 	else
 	{
-		//UŒ‚ŠÔ‚ğ‰ÁZ
+		//æ”»æ’ƒæ™‚é–“ã‚’åŠ ç®—
 		m_status.nAttackTime++;
 	}
 
 	//------------------------------------------
-	// Œ•‚Æ‚Ì“–‚½‚è”»’è
+	// å‰£ã¨ã®å½“ãŸã‚Šåˆ¤å®š
 	//------------------------------------------
 	HitSword();
 }
 
 //================================
-// Œ•‚Æ‚Ì“–‚½‚è”»’è
+// å‰£ã¨ã®å½“ãŸã‚Šåˆ¤å®š
 //================================
 void CPlayer::HitSword()
 {
 	//-------------------------------
-	// “–‚½‚è”»’è‚Ì‘å‚«‚³‚ğİ’è
+	// å½“ãŸã‚Šåˆ¤å®šã®å¤§ãã•ã‚’è¨­å®š
 	//-------------------------------
-	float fSphereSize;	//‹…‚Ì’¼Œa
+	float fSphereSize;	//çƒã®ç›´å¾„
 
 	if (m_bEnhance)
-	{//‹­‰»ó‘Ô‚È‚ç
+	{//å¼·åŒ–çŠ¶æ…‹ãªã‚‰
 		fSphereSize = 500.0f;
 	}
 	else
-	{//‹­‰»ó‘Ô‚¶‚á‚È‚¢‚È‚ç
+	{//å¼·åŒ–çŠ¶æ…‹ã˜ã‚ƒãªã„ãªã‚‰
 		fSphereSize = 250.0f;
 	}
 
 	if (CUtility::ColliaionWeapon(m_Offset, fSphereSize, m_pModel[4]->GetmtxWorld(), CObject::OBJTYPE_ENEMY)
 		&& !m_bFinishAttack
 		&& m_status.nAttackTime >= m_aMotionSet[m_type].nStartCollision)
-	{//Œ•‚Æ“–‚½‚Á‚Ä‚¢‚é & UŒ‚‚ªI‚í‚Á‚Ä‚¢‚È‚¢ & “–‚½‚è”»’è‚Ì—LŒøŠÔ‚È‚ç
+	{//å‰£ã¨å½“ãŸã£ã¦ã„ã‚‹ & æ”»æ’ƒãŒçµ‚ã‚ã£ã¦ã„ãªã„ & å½“ãŸã‚Šåˆ¤å®šã®æœ‰åŠ¹æ™‚é–“ãªã‚‰
 		//---------------------------------
-		// w’è‰ñ”ƒqƒbƒg‚³‚¹‚éˆ—
+		// æŒ‡å®šå›æ•°ãƒ’ãƒƒãƒˆã•ã›ã‚‹å‡¦ç†
 		//---------------------------------
 		if (!m_bHit)
-		{//UŒ‚‚ª“–‚½‚Á‚Ä‚¢‚È‚¢‚È‚ç
+		{//æ”»æ’ƒãŒå½“ãŸã£ã¦ã„ãªã„ãªã‚‰
 			//-----------------------------------
-			// ‹Z‚²‚Æ‚Ìƒ_ƒ[ƒW—Ê‚ğŒvZ
+			// æŠ€ã”ã¨ã®ãƒ€ãƒ¡ãƒ¼ã‚¸é‡ã‚’è¨ˆç®—
 			//-----------------------------------
 			float fDamage = m_status.nAttack * m_aMotionSet[m_type].fDamageMag;
 			float fBreakDamage = (float)m_aMotionSet[m_type].nBreakDamage;
 			float fComboDamage = (float)m_nNumCombo / 30;
 
-			//ƒRƒ“ƒ{”‚É‰‚¶‚Äƒ_ƒ[ƒWƒAƒbƒv
+			//ã‚³ãƒ³ãƒœæ•°ã«å¿œã˜ã¦ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒƒãƒ—
 			fDamage += fDamage * fComboDamage;
 
-			//˜AŒ‚”‚É‰‚¶‚Äƒ_ƒ[ƒWƒAƒbƒv
+			//é€£æ’ƒæ•°ã«å¿œã˜ã¦ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒƒãƒ—
 			fDamage += (10 * m_nCntAttack);
 
 			//-----------------------------------
-			// ƒRƒ“ƒ{‚ğÁ”ï‚µ‚Ä‹­UŒ‚
+			// ã‚³ãƒ³ãƒœã‚’æ¶ˆè²»ã—ã¦å¼·æ”»æ’ƒ
 			//-----------------------------------
 			if (m_bEnhance)
-			{//‹­UŒ‚‚È‚ç
-				//ƒ_ƒ[ƒWƒAƒbƒv
+			{//å¼·æ”»æ’ƒãªã‚‰
+				//ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒƒãƒ—
 				fDamage *= 3.0f;
 
-				//ƒuƒŒƒCƒNƒ_ƒ[ƒWƒAƒbƒv
+				//ãƒ–ãƒ¬ã‚¤ã‚¯ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒƒãƒ—
 				fBreakDamage *= 3.0f;
 			}
 
 			//-----------------------------
-			// ƒNƒŠƒeƒBƒJƒ‹‚©‚Ç‚¤‚©
+			// ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ã‹ã©ã†ã‹
 			//-----------------------------
-			int nRand = rand() % 101;	//0%`100%‚Ì’l
+			int nRand = rand() % 101;	//0%ï½100%ã®å€¤
 			bool bCritical = false;
 			if (nRand <= m_aMotionSet[m_type].nCritical)
-			{//ƒ‰ƒ“ƒ_ƒ€‚È’l‚ªƒNƒŠƒeƒBƒJƒ‹—¦ˆÈ“à‚È‚ç
-				bCritical = true;	//ƒNƒŠƒeƒBƒJƒ‹ó‘Ô‚É‚·‚é
+			{//ãƒ©ãƒ³ãƒ€ãƒ ãªå€¤ãŒã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ç‡ä»¥å†…ãªã‚‰
+				bCritical = true;	//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«çŠ¶æ…‹ã«ã™ã‚‹
 			}
 
 			//-----------------------------
-			// ƒuƒŒƒCƒNó‘Ô‚©‚Ç‚¤‚©
+			// ãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ã‹ã©ã†ã‹
 			//-----------------------------
 			if (CGame::GetEnemy()->GetState() == CEnemy::ENEMYSTATE_BREAK)
-			{//“G‚ªƒuƒŒƒCƒNó‘Ô‚È‚ç
-				bCritical = true;	//ƒNƒŠƒeƒBƒJƒ‹ó‘Ô‚É‚·‚é
+			{//æ•µãŒãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ãªã‚‰
+				bCritical = true;	//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«çŠ¶æ…‹ã«ã™ã‚‹
 			}
 
 			//-----------------------------
-			// ƒ_ƒ[ƒWƒAƒbƒvˆ—
+			// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒƒãƒ—å‡¦ç†
 			//-----------------------------
-			//ƒ_ƒ[ƒW‚Ì•\¦ˆÊ’u‚ğƒ‰ƒ“ƒ_ƒ€‚Éİ’è
+			//ãƒ€ãƒ¡ãƒ¼ã‚¸ã®è¡¨ç¤ºä½ç½®ã‚’ãƒ©ãƒ³ãƒ€ãƒ ã«è¨­å®š
 			int nWidth = 50;
 			int nRandX = rand() % nWidth - (nWidth / 2);
 			int nRandY = rand() % nWidth - (nWidth / 2);
@@ -1016,92 +1016,92 @@ void CPlayer::HitSword()
 								  , m_pos.z);
 
 			if (bCritical)
-			{//ƒNƒŠƒeƒBƒJƒ‹‚È‚ç
-				fDamage *= 1.5f;	//ƒ_ƒ[ƒW1.5”{
+			{//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ãªã‚‰
+				fDamage *= 1.5f;	//ãƒ€ãƒ¡ãƒ¼ã‚¸1.5å€
 
-				//ƒ_ƒ[ƒW”‚Ì•\¦
+				//ãƒ€ãƒ¡ãƒ¼ã‚¸æ•°ã®è¡¨ç¤º
 				m_pDamage = CDamage::Create(damagePos, (int)fDamage, CDamage::DAMAGE_TYPE_CRITICAL);
 
-				//SE‚ÌÄ¶
+				//SEã®å†ç”Ÿ
 				CSound::PlaySound(CSound::SOUND_LABEL_SE_CRITICAL);
 			}
 			else
 			{
-				//ƒ_ƒ[ƒW”‚Ì•\¦
+				//ãƒ€ãƒ¡ãƒ¼ã‚¸æ•°ã®è¡¨ç¤º
 				m_pDamage = CDamage::Create(damagePos, (int)fDamage, CDamage::DAMAGE_TYPE_NONE);
 
-				//SE‚ÌÄ¶
+				//SEã®å†ç”Ÿ
 				CSound::PlaySound(CSound::SOUND_LABEL_SE_HIT);
 			}
 
 			//-----------------------------
-			// ƒ_ƒ[ƒW‚ğ—^‚¦‚éˆ—
+			// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã‚‹å‡¦ç†
 			//-----------------------------
 			if (CGame::GetEnemy()->GetState() != CEnemy::ENEMYSTATE_BREAK)
-			{//“G‚ªƒuƒŒƒCƒNó‘Ô‚¶‚á‚È‚¢‚È‚ç
-				//‘Ì—Í‚ğŒ¸­
+			{//æ•µãŒãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ã˜ã‚ƒãªã„ãªã‚‰
+				//ä½“åŠ›ã‚’æ¸›å°‘
 				CGame::GetEnemy()->SubGauge(fDamage, CEnemy::GAUGE_HP);
 
-				//ƒuƒŒƒCƒNƒQ[ƒW‚ÌŒ¸­
+				//ãƒ–ãƒ¬ã‚¤ã‚¯ã‚²ãƒ¼ã‚¸ã®æ¸›å°‘
 				CGame::GetEnemy()->SubGauge(fBreakDamage, CEnemy::GAUGE_BREAK);
 			}
 			else
-			{//ƒuƒŒƒCƒNó‘Ô‚È‚ç
-				//“G‚Ì‘Ì—Í‚ğŒ¸­
+			{//ãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ãªã‚‰
+				//æ•µã®ä½“åŠ›ã‚’æ¸›å°‘
 				CGame::GetEnemy()->SubGauge(fDamage, CEnemy::GAUGE_HP);
 			}
 
 			//-----------------------------
-			// ƒRƒ“ƒ{”‚Ì‰ÁZ
+			// ã‚³ãƒ³ãƒœæ•°ã®åŠ ç®—
 			//-----------------------------
 			CGame::GetPlayer()->AddCombo(m_status.nComboValue);
 
 			//------------------------------
-			// UŒ‚‚ÌI—¹ˆ—
+			// æ”»æ’ƒã®çµ‚äº†å‡¦ç†
 			//------------------------------
-			m_nCntHit++;	//ƒqƒbƒg”‚ğ‰ÁZ
-			m_bHit = true;	//UŒ‚‚ª“–‚½‚Á‚½ó‘Ô
+			m_nCntHit++;	//ãƒ’ãƒƒãƒˆæ•°ã‚’åŠ ç®—
+			m_bHit = true;	//æ”»æ’ƒãŒå½“ãŸã£ãŸçŠ¶æ…‹
 
 			if (m_nCntHit >= m_aMotionSet[m_type].nNumHit)
-			{//Œ»İ‚Ìƒqƒbƒg”‚ªUŒ‚‚Ìƒqƒbƒg”ˆÈã‚È‚ç
-				m_bFinishAttack = true;	//UŒ‚‚ªI‚í‚Á‚½ó‘Ô‚É‚·‚é
-				m_nCntHit = 0;			//ƒqƒbƒg”‚ğƒŠƒZƒbƒg
+			{//ç¾åœ¨ã®ãƒ’ãƒƒãƒˆæ•°ãŒæ”»æ’ƒã®ãƒ’ãƒƒãƒˆæ•°ä»¥ä¸Šãªã‚‰
+				m_bFinishAttack = true;	//æ”»æ’ƒãŒçµ‚ã‚ã£ãŸçŠ¶æ…‹ã«ã™ã‚‹
+				m_nCntHit = 0;			//ãƒ’ãƒƒãƒˆæ•°ã‚’ãƒªã‚»ãƒƒãƒˆ
 
 				if (m_bEnhance)
-				{//‹­UŒ‚‚ğ‚µ‚½‚È‚ç
-					//ƒRƒ“ƒ{”‚ÌÁ”ï
+				{//å¼·æ”»æ’ƒã‚’ã—ãŸãªã‚‰
+					//ã‚³ãƒ³ãƒœæ•°ã®æ¶ˆè²»
 					m_nNumCombo = m_pCombo->AddNumber(-nNeedEnhanceCombo);
 
-					//‹OÕ‚Ì’·‚³‚ğİ’è
+					//è»Œè·¡ã®é•·ã•ã‚’è¨­å®š
 					m_pOrbit->SetOffset(m_Offset);
 				}
 			}
 		}
 		else if (m_bHit && m_nHitTime >= m_aMotionSet[m_type].nHitInterval)
-		{//UŒ‚‚ª“–‚½‚Á‚½ & ƒqƒbƒg‚Ü‚Å‚ÌŠÔ‚ªƒqƒbƒgŠÔŠu‚æ‚è‘å‚«‚¢‚È‚ç
-			m_bHit = false;		//UŒ‚‚ª“–‚½‚Á‚Ä‚¢‚È‚¢ó‘Ô
-			m_nHitTime = 0;		//ƒqƒbƒg‚Ü‚Å‚ÌŠÔ‚ğƒŠƒZƒbƒg
+		{//æ”»æ’ƒãŒå½“ãŸã£ãŸ & ãƒ’ãƒƒãƒˆã¾ã§ã®æ™‚é–“ãŒãƒ’ãƒƒãƒˆé–“éš”ã‚ˆã‚Šå¤§ãã„ãªã‚‰
+			m_bHit = false;		//æ”»æ’ƒãŒå½“ãŸã£ã¦ã„ãªã„çŠ¶æ…‹
+			m_nHitTime = 0;		//ãƒ’ãƒƒãƒˆã¾ã§ã®æ™‚é–“ã‚’ãƒªã‚»ãƒƒãƒˆ
 		}
 		else
 		{
-			m_nHitTime++;	//ƒqƒbƒg‚Ü‚Å‚ÌŠÔ‚ğ”‚¦‚é
+			m_nHitTime++;	//ãƒ’ãƒƒãƒˆã¾ã§ã®æ™‚é–“ã‚’æ•°ãˆã‚‹
 		}
 	}
 }
 
 //================================
-// UŒ‚ó‘Ô‚©‚Ç‚¤‚©‚ğ•Ô‚·
-// ‘æˆêˆø”Ftrue:== , false:!=
-// ‘æ“ñˆø”Ftrue:&& , false:||
+// æ”»æ’ƒçŠ¶æ…‹ã‹ã©ã†ã‹ã‚’è¿”ã™
+// ç¬¬ä¸€å¼•æ•°ï¼štrue:== , false:!=
+// ç¬¬äºŒå¼•æ•°ï¼štrue:&& , false:||
 //================================
 bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 {
 	if (equal)
-	{//UŒ‚ó‘Ô‚È‚ç
+	{//æ”»æ’ƒçŠ¶æ…‹ãªã‚‰
 		if (bAnd)
 		{
 			//----------------------------
-			// UŒ‚ó‘Ô‘S•”‚È‚ç
+			// æ”»æ’ƒçŠ¶æ…‹å…¨éƒ¨ãªã‚‰
 			//----------------------------
 			if (m_type == MOTION_ATTACK_1
 				&& m_type == MOTION_ATTACK_2
@@ -1113,7 +1113,7 @@ bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 		else
 		{
 			//----------------------------
-			// UŒ‚ó‘Ô‚Ç‚ê‚©‚È‚ç
+			// æ”»æ’ƒçŠ¶æ…‹ã©ã‚Œã‹ãªã‚‰
 			//----------------------------
 			if (m_type == MOTION_ATTACK_1
 				|| m_type == MOTION_ATTACK_2
@@ -1124,11 +1124,11 @@ bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 		}
 	}
 	else
-	{//UŒ‚ó‘Ô‚¶‚á‚È‚¢‚È‚ç
+	{//æ”»æ’ƒçŠ¶æ…‹ã˜ã‚ƒãªã„ãªã‚‰
 		if (bAnd)
 		{
 			//----------------------------
-			// UŒ‚ó‘Ô‘S•”‚¶‚á‚È‚¢‚È‚ç
+			// æ”»æ’ƒçŠ¶æ…‹å…¨éƒ¨ã˜ã‚ƒãªã„ãªã‚‰
 			//----------------------------
 			if (m_type != MOTION_ATTACK_1
 				&& m_type != MOTION_ATTACK_2
@@ -1140,7 +1140,7 @@ bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 		else
 		{
 			//----------------------------
-			// UŒ‚ó‘Ô‚Ç‚ê‚©‚¶‚á‚È‚¢‚È‚ç
+			// æ”»æ’ƒçŠ¶æ…‹ã©ã‚Œã‹ã˜ã‚ƒãªã„ãªã‚‰
 			//----------------------------
 			if (m_type != MOTION_ATTACK_1
 				|| m_type != MOTION_ATTACK_2
@@ -1155,7 +1155,7 @@ bool CPlayer::GetOutAttack(bool equal, bool bAnd)
 }
 
 //================================
-// ƒRƒ“ƒ{”‚Ì‰ÁZ
+// ã‚³ãƒ³ãƒœæ•°ã®åŠ ç®—
 //================================
 void CPlayer::AddCombo(int nNumber)
 {
@@ -1163,295 +1163,295 @@ void CPlayer::AddCombo(int nNumber)
 }
 
 //=============================
-// HPŒ¸­‚Ìˆ—
+// HPæ¸›å°‘æ™‚ã®å‡¦ç†
 //=============================
 void CPlayer::AddLife(float fDamage)
 {
 	if (m_status.fLife + fDamage <= m_status.fMaxLife)
-	{//‘Ì—Í‚ÌÅ‘å’l‚ğ’´‚¦‚È‚¢‚È‚ç
-		m_status.fLife += fDamage;	//‘Ì—Í‚ÌŒ¸­
+	{//ä½“åŠ›ã®æœ€å¤§å€¤ã‚’è¶…ãˆãªã„ãªã‚‰
+		m_status.fLife += fDamage;	//ä½“åŠ›ã®æ¸›å°‘
 	}
 	else
-	{//’´‚¦‚é‚È‚ç
-		//‘Ì—Í‚ğÅ‘å‚É‚·‚é
+	{//è¶…ãˆã‚‹ãªã‚‰
+		//ä½“åŠ›ã‚’æœ€å¤§ã«ã™ã‚‹
 		m_status.fLife = m_status.fMaxLife;
 	}
 
 	//----------------------------
-	// €–Sˆ—
+	// æ­»äº¡æ™‚å‡¦ç†
 	//----------------------------
 	if (m_status.fLife <= 0)
-	{//‘Ì—Í‚ªs‚«‚½‚ç
-		CGame::SetDeathPlayer();	//ƒvƒŒƒCƒ„[‚ª€‚ñ‚¾ó‘Ô
+	{//ä½“åŠ›ãŒå°½ããŸã‚‰
+		CGame::SetDeathPlayer();	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã çŠ¶æ…‹
 		
-		//ƒƒbƒZ[ƒW‚Ì•\¦
+		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®è¡¨ç¤º
 		{
 			D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 			m_pMessage = CMessage::Create(pos, 800.0f, 200.0f, CMessage::MESSAGE_GAMEOVER);
 		}
 
-		//•‚¢”Â‚ğ•\¦‚·‚é
+		//é»’ã„æ¿ã‚’è¡¨ç¤ºã™ã‚‹
 		{
 			D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 			m_pBg = CBg::Create(pos, CBg::BGTYPE_BLACK);
 		}
 	}
 
-	//c‚è‘Ì—Í‚ğŒvZ
+	//æ®‹ã‚Šä½“åŠ›ã‚’è¨ˆç®—
 	m_status.fRemLife = m_status.fLife * 100 / m_status.fMaxLife;
 
-	//HP‚Ìİ’è
+	//HPã®è¨­å®š
 	m_pHP->SetLife(m_status.fLife, m_status.fRemLife);
 }
 
 //==========================================
-// ƒmƒbƒNƒoƒbƒN‚·‚éˆ—
+// ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã™ã‚‹å‡¦ç†
 //==========================================
 void CPlayer::NockBack(float fHeight)
 {
-	//ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ğæ“¾
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‚’å–å¾—
 	D3DXVECTOR3 enemyPos = CGame::GetEnemy()->GetPosition();
 
-	//“G‚ÆƒvƒŒƒCƒ„[ŠÔ‚ÌƒxƒNƒgƒ‹‚ğŒvZ
+	//æ•µã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é–“ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’è¨ˆç®—
 	D3DXVECTOR3 vec = enemyPos - m_pos;
 
-	D3DXVec3Normalize(&vec, &vec);	//ƒxƒNƒgƒ‹‚Ì³‹K‰»
+	D3DXVec3Normalize(&vec, &vec);	//ãƒ™ã‚¯ãƒˆãƒ«ã®æ­£è¦åŒ–
 
-	//ƒmƒbƒNƒoƒbƒN
-	m_pos += -vec * 2.0f;	//‹tƒxƒNƒgƒ‹•ûŒü‚ÉˆÚ“®
-	m_pos.y += fHeight;		//ã¸
+	//ãƒãƒƒã‚¯ãƒãƒƒã‚¯
+	m_pos += -vec * 2.0f;	//é€†ãƒ™ã‚¯ãƒˆãƒ«æ–¹å‘ã«ç§»å‹•
+	m_pos.y += fHeight;		//ä¸Šæ˜‡
 	m_bNockBack = true;
 }
 
 //=============================
-// ƒ‚ƒfƒ‹‚Ì¶¬
+// ãƒ¢ãƒ‡ãƒ«ã®ç”Ÿæˆ
 //=============================
 void CPlayer::SetModel()
 {
-	//ƒ‚ƒfƒ‹0Fƒ^ƒCƒ„
+	//ãƒ¢ãƒ‡ãƒ«0ï¼šã‚¿ã‚¤ãƒ¤
 	m_pModel[0] = CModel::Create("data\\MODEL\\Player\\wheel.x", nullptr,
 		D3DXVECTOR3(0.0f, 30.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹1F‘Ì
+	//ãƒ¢ãƒ‡ãƒ«1ï¼šä½“
 	m_pModel[1] = CModel::Create("data\\MODEL\\Player\\body.x", nullptr,
 		D3DXVECTOR3(0.0f, 30.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹2F“ª
+	//ãƒ¢ãƒ‡ãƒ«2ï¼šé ­
 	m_pModel[2] = CModel::Create("data\\MODEL\\Player\\head.x", m_pModel[1],
 		D3DXVECTOR3(0.0f, 105.0f, 12.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹3F‰E˜r
+	//ãƒ¢ãƒ‡ãƒ«3ï¼šå³è…•
 	m_pModel[3] = CModel::Create("data\\MODEL\\Player\\armR.x", m_pModel[1],
 		D3DXVECTOR3(-25.0f, 85.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹4F‰Eè
+	//ãƒ¢ãƒ‡ãƒ«4ï¼šå³æ‰‹
 	m_pModel[4] = CModel::Create("data\\MODEL\\Player\\handR.x", m_pModel[3],
 		D3DXVECTOR3(-4.0f, -40.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹5F¶˜r
+	//ãƒ¢ãƒ‡ãƒ«5ï¼šå·¦è…•
 	m_pModel[5] = CModel::Create("data\\MODEL\\Player\\armL.x", m_pModel[1],
 		D3DXVECTOR3(25.0f, 85.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//ƒ‚ƒfƒ‹6F¶è
+	//ãƒ¢ãƒ‡ãƒ«6ï¼šå·¦æ‰‹
 	m_pModel[6] = CModel::Create("data\\MODEL\\Player\\handL.x", m_pModel[5],
 		D3DXVECTOR3(4.0f, -40.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 }
 
 //==========================================
-// ƒtƒ@ƒCƒ‹‚©‚çƒ‚[ƒVƒ‡ƒ“î•ñ‚ğæ“¾
+// ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±ã‚’å–å¾—
 //==========================================
 void CPlayer::GetFileMotion()
 {
-	const int nMaxText = 256;	//•¶š‚ÌÅ‘å”
+	const int nMaxText = 256;	//æ–‡å­—ã®æœ€å¤§æ•°
 
-	FILE *pFile;				//ƒtƒ@ƒCƒ‹ƒ|ƒCƒ“ƒ^‚ğéŒ¾‚·‚é
-	char cText[nMaxText];		//1s•ª‚Ì•¶š“Ç‚İæ‚è—p•Ï”
-	char cTextHead[nMaxText];	//“ª•¶š‚ğæ‚é‚æ‚¤‚Ì•Ï”
-	int nNumMotion = 0;			//“Ç‚İ‚İ’†‚Ìƒ‚[ƒVƒ‡ƒ“”Ô†
-	int nNumKey = 0;			//“Ç‚İ‚İ’†‚ÌƒL[”Ô†
-	int nNumParts = 0;			//“Ç‚İ‚İ’†‚Ìƒp[ƒc”Ô†
+	FILE *pFile;				//ãƒ•ã‚¡ã‚¤ãƒ«ãƒã‚¤ãƒ³ã‚¿ã‚’å®£è¨€ã™ã‚‹
+	char cText[nMaxText];		//1è¡Œåˆ†ã®æ–‡å­—èª­ã¿å–ã‚Šç”¨å¤‰æ•°
+	char cTextHead[nMaxText];	//é ­æ–‡å­—ã‚’å–ã‚‹ã‚ˆã†ã®å¤‰æ•°
+	int nNumMotion = 0;			//èª­ã¿è¾¼ã¿ä¸­ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ç•ªå·
+	int nNumKey = 0;			//èª­ã¿è¾¼ã¿ä¸­ã®ã‚­ãƒ¼ç•ªå·
+	int nNumParts = 0;			//èª­ã¿è¾¼ã¿ä¸­ã®ãƒ‘ãƒ¼ãƒ„ç•ªå·
 
 	//--------------------------------
-	// ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 	//--------------------------------
-	//ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+	//ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
 	pFile = fopen("data/MOTION/player.txt", "r");
 
 	if (pFile == nullptr)
-	{//ŠJ‚¯‚È‚©‚Á‚½‚ç
+	{//é–‹ã‘ãªã‹ã£ãŸã‚‰
 		assert(false);
 	}
 
-	//•¶š‚Ì“Ç‚İæ‚èˆ—
+	//æ–‡å­—ã®èª­ã¿å–ã‚Šå‡¦ç†
 	while (fgets(cText, nMaxText, pFile) != nullptr)
 	{
-		//•¶š—ñ‚Ì•ªÍ
+		//æ–‡å­—åˆ—ã®åˆ†æ
 		sscanf(cText, "%s", &cTextHead);
 
 		//========================================
-		// ƒ‚[ƒVƒ‡ƒ“î•ñ
+		// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±
 		//========================================
 		if (strcmp(&cTextHead[0], "MOTIONSET") == 0)
-		{//“ª•¶š‚ªMOTIONSET‚È‚ç
-			//•¶š‚Ì“Ç‚İæ‚èˆ—
+		{//é ­æ–‡å­—ãŒMOTIONSETãªã‚‰
+			//æ–‡å­—ã®èª­ã¿å–ã‚Šå‡¦ç†
 			while (fgets(cText, nMaxText, pFile) != nullptr)
 			{
-				//•¶š—ñ‚Ì•ªÍ
+				//æ–‡å­—åˆ—ã®åˆ†æ
 				sscanf(cText, "%s", &cTextHead);
 
 				//-------------------------------
-				// ƒ‹[ƒv‚·‚é‚©‚Ç‚¤‚©
+				// ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ã©ã†ã‹
 				//-------------------------------
 				if (strcmp(&cTextHead[0], "LOOP") == 0)
-				{//“ª•¶š‚ªLOOP‚È‚ç
+				{//é ­æ–‡å­—ãŒLOOPãªã‚‰
 					int nLoop = 0;
 
-					//•¶š—ñ‚©‚çƒ‹[ƒv‚Ì’l‚ğ“Ç‚İæ‚é
+					//æ–‡å­—åˆ—ã‹ã‚‰ãƒ«ãƒ¼ãƒ—ã®å€¤ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &nLoop);
 
 					if (nLoop == 0)
-					{//“Ç‚İæ‚Á‚½’l‚ª0‚È‚ç
+					{//èª­ã¿å–ã£ãŸå€¤ãŒ0ãªã‚‰
 						m_aMotionSet[nNumMotion].bLoop = false;
 					}
 					else if (nLoop == 1)
-					{//“Ç‚İæ‚Á‚½’l‚ª1‚È‚ç
+					{//èª­ã¿å–ã£ãŸå€¤ãŒ1ãªã‚‰
 						m_aMotionSet[nNumMotion].bLoop = true;
 					}
 				}
 				//-------------------------------
-				// “–‚½‚è”»’è‚ÌŠJnŠÔ
+				// å½“ãŸã‚Šåˆ¤å®šã®é–‹å§‹æ™‚é–“
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "COLLISION") == 0)
-				{//“ª•¶š‚ªCOLLISION‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒCOLLISIONãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nStartCollision);
 				}
 				//-------------------------------
-				// Ÿ‚ÌUŒ‚“ü—ÍŠJnŠÔ
+				// æ¬¡ã®æ”»æ’ƒå…¥åŠ›é–‹å§‹æ™‚é–“
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NEXT_ATTACK") == 0)
-				{//“ª•¶š‚ªNEXT_ATTACK‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒNEXT_ATTACKãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNextAtkTime);
 				}
 				//-------------------------------
-				// UŒ‚‚É•K—v‚Èƒ|ƒCƒ“ƒg”
+				// æ”»æ’ƒã«å¿…è¦ãªãƒã‚¤ãƒ³ãƒˆæ•°
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_POINT") == 0)
-				{//“ª•¶š‚ªNUM_POINT‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒNUM_POINTãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumPoint);
 				}
 				//-------------------------------
-				// ƒNƒŠƒeƒBƒJƒ‹—¦
+				// ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ç‡
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "CRITICAL") == 0)
-				{//“ª•¶š‚ªCRITICAL‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒCRITICALãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nCritical);
 				}
 				//-------------------------------
-				// ƒqƒbƒg”
+				// ãƒ’ãƒƒãƒˆæ•°
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_HIT") == 0)
-				{//“ª•¶š‚ªNUM_HIT‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒNUM_HITãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumHit);
 				}
 				//-------------------------------
-				// ƒqƒbƒgŠÔŠu
+				// ãƒ’ãƒƒãƒˆé–“éš”
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "HIT_INTERVAL") == 0)
-				{//“ª•¶š‚ªHIT_INTERVAL‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒHIT_INTERVALãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nHitInterval);
 				}
 				//-------------------------------
-				// ƒuƒŒƒCƒNƒQ[ƒW‚Ö‚Ìƒ_ƒ[ƒW
+				// ãƒ–ãƒ¬ã‚¤ã‚¯ã‚²ãƒ¼ã‚¸ã¸ã®ãƒ€ãƒ¡ãƒ¼ã‚¸
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "BREAK_DAMAGE") == 0)
-				{//“ª•¶š‚ªBREAK_DAMAGE‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒBREAK_DAMAGEãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nBreakDamage);
 				}
 				//-------------------------------
-				// ƒ_ƒ[ƒW”{—¦
+				// ãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "DAMAGE_MAG") == 0)
-				{//“ª•¶š‚ªDAMAGE_MAG‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒDAMAGE_MAGãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %f", &cTextHead, &m_aMotionSet[nNumMotion].fDamageMag);
 				}
 				//-------------------------------
-				// ƒL[‚ÌÅ‘å”
+				// ã‚­ãƒ¼ã®æœ€å¤§æ•°
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_KEY") == 0)
-				{//“ª•¶š‚ªNUM_KEY‚È‚ç
-					//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+				{//é ­æ–‡å­—ãŒNUM_KEYãªã‚‰
+					//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumKey);
 				}
 				//========================================
-				// ƒL[ƒZƒbƒgî•ñ
+				// ã‚­ãƒ¼ã‚»ãƒƒãƒˆæƒ…å ±
 				//========================================
 				else if (strcmp(&cTextHead[0], "KEYSET") == 0)
-				{//“ª•¶š‚ªKEYSET‚È‚ç
-					//•¶š‚Ì“Ç‚İæ‚èˆ—
+				{//é ­æ–‡å­—ãŒKEYSETãªã‚‰
+					//æ–‡å­—ã®èª­ã¿å–ã‚Šå‡¦ç†
 					while (fgets(cText, nMaxText, pFile) != nullptr)
 					{
-						//•¶š—ñ‚Ì•ªÍ
+						//æ–‡å­—åˆ—ã®åˆ†æ
 						sscanf(cText, "%s", &cTextHead);
 
 						//-------------------------------
-						// ƒtƒŒ[ƒ€”
+						// ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 						//-------------------------------
 						if (strcmp(&cTextHead[0], "FRAME") == 0)
-						{//“ª•¶š‚ªFRAME‚È‚ç
-							//•¶š—ñ‚©‚çƒL[‚ÌÅ‘å”‚ğ“Ç‚İæ‚é
+						{//é ­æ–‡å­—ãŒFRAMEãªã‚‰
+							//æ–‡å­—åˆ—ã‹ã‚‰ã‚­ãƒ¼ã®æœ€å¤§æ•°ã‚’èª­ã¿å–ã‚‹
 							sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].aKeySet[nNumKey].nFrame);
 						}
 						//========================================
-						// ƒL[î•ñ
+						// ã‚­ãƒ¼æƒ…å ±
 						//========================================
 						else if (strcmp(&cTextHead[0], "KEY") == 0)
-						{//“ª•¶š‚ªKEY‚È‚ç
-							//•¶š‚Ì“Ç‚İæ‚èˆ—
+						{//é ­æ–‡å­—ãŒKEYãªã‚‰
+							//æ–‡å­—ã®èª­ã¿å–ã‚Šå‡¦ç†
 							while (fgets(cText, nMaxText, pFile) != nullptr)
 							{
-								//•¶š—ñ‚Ì•ªÍ
+								//æ–‡å­—åˆ—ã®åˆ†æ
 								sscanf(cText, "%s", &cTextHead);
 
 								//-------------------------------
-								// ˆÊ’u
+								// ä½ç½®
 								//-------------------------------
 								if (strcmp(&cTextHead[0], "POS") == 0)
-								{//“ª•¶š‚ªPOS‚È‚ç
-									//•¶š—ñ‚©‚çˆÊ’u‚ğ“Ç‚İæ‚é
+								{//é ­æ–‡å­—ãŒPOSãªã‚‰
+									//æ–‡å­—åˆ—ã‹ã‚‰ä½ç½®ã‚’èª­ã¿å–ã‚‹
 									sscanf(cText, "%s = %f %f %f", &cTextHead,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.x,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.y,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.z);
 								}
 								//-------------------------------
-								// Œü‚«
+								// å‘ã
 								//-------------------------------
 								else if (strcmp(&cTextHead[0], "ROT") == 0)
-								{//“ª•¶š‚ªROT‚È‚ç
-									//•¶š—ñ‚©‚çŒü‚«‚ğ“Ç‚İæ‚é
+								{//é ­æ–‡å­—ãŒROTãªã‚‰
+									//æ–‡å­—åˆ—ã‹ã‚‰å‘ãã‚’èª­ã¿å–ã‚‹
 									sscanf(cText, "%s = %f %f %f", &cTextHead,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.x,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.y,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.z);
 								}
 								else if (strcmp(&cTextHead[0], "END_KEY") == 0)
-								{//ƒL[‚Ì“Ç‚İæ‚è‚ªI—¹‚µ‚½‚ç
+								{//ã‚­ãƒ¼ã®èª­ã¿å–ã‚ŠãŒçµ‚äº†ã—ãŸã‚‰
 									if (nNumParts + 1 < MAX_PARTS)
-									{//ƒp[ƒc”‚ğ’´‚¦‚È‚¢‚È‚ç
-										//ƒp[ƒc”Ô†‚Ì‰ÁZ
+									{//ãƒ‘ãƒ¼ãƒ„æ•°ã‚’è¶…ãˆãªã„ãªã‚‰
+										//ãƒ‘ãƒ¼ãƒ„ç•ªå·ã®åŠ ç®—
 										nNumParts++;
 									}
 									else
-									{//ƒp[ƒc”•ª“Ç‚İ‚ñ‚¾‚ç
-										//ƒp[ƒc”Ô†‚ğƒŠƒZƒbƒg
+									{//ãƒ‘ãƒ¼ãƒ„æ•°åˆ†èª­ã¿è¾¼ã‚“ã ã‚‰
+										//ãƒ‘ãƒ¼ãƒ„ç•ªå·ã‚’ãƒªã‚»ãƒƒãƒˆ
 										nNumParts = 0;
 									}
 									break;
@@ -1459,10 +1459,10 @@ void CPlayer::GetFileMotion()
 							}
 						}
 						else if (strcmp(&cTextHead[0], "END_KEYSET") == 0)
-						{//ƒL[ƒZƒbƒg‚Ì“Ç‚İæ‚è‚ªI—¹‚µ‚½‚ç
+						{//ã‚­ãƒ¼ã‚»ãƒƒãƒˆã®èª­ã¿å–ã‚ŠãŒçµ‚äº†ã—ãŸã‚‰
 							if (nNumKey < m_aMotionSet[nNumMotion].nNumKey)
-							{//ƒL[”‚ªÅ‘å‚¶‚á‚È‚¢‚È‚ç
-								//ƒL[”Ô†‚Ì‰ÁZ
+							{//ã‚­ãƒ¼æ•°ãŒæœ€å¤§ã˜ã‚ƒãªã„ãªã‚‰
+								//ã‚­ãƒ¼ç•ªå·ã®åŠ ç®—
 								nNumKey++;
 							}
 							break;
@@ -1470,10 +1470,10 @@ void CPlayer::GetFileMotion()
 					}
 				}
 				else if (strcmp(&cTextHead[0], "END_MOTIONSET") == 0)
-				{//ƒ‚[ƒVƒ‡ƒ“‚Ì“Ç‚İæ‚è‚ªI—¹‚µ‚½‚ç
-					//ƒL[”Ô†‚ğƒŠƒZƒbƒg
+				{//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®èª­ã¿å–ã‚ŠãŒçµ‚äº†ã—ãŸã‚‰
+					//ã‚­ãƒ¼ç•ªå·ã‚’ãƒªã‚»ãƒƒãƒˆ
 					nNumKey = 0;
-					//ƒ‚[ƒVƒ‡ƒ“”Ô†‚Ì‰ÁZ
+					//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ç•ªå·ã®åŠ ç®—
 					nNumMotion++;
 					break;
 				}
@@ -1481,28 +1481,28 @@ void CPlayer::GetFileMotion()
 		}
 
 		//----------------------------------
-		// •Û‘¶’†‚Ì•¶š—ñ‚Ì‰Šú‰»
+		// ä¿å­˜ä¸­ã®æ–‡å­—åˆ—ã®åˆæœŸåŒ–
 		//----------------------------------
 		ZeroMemory(&cText, sizeof(cText));
 		ZeroMemory(&cTextHead, sizeof(cTextHead));
 	}
 
-	//ƒtƒ@ƒCƒ‹‚ğ•Â‚¶‚é
+	//ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‰ã˜ã‚‹
 	fclose(pFile);
 }
 
 //==========================================
-// ƒ‚[ƒVƒ‡ƒ“‚Ìİ’è
-// ˆø”Fí—ŞAƒ‹[ƒvó‘ÔAƒL[”
+// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®è¨­å®š
+// å¼•æ•°ï¼šç¨®é¡ã€ãƒ«ãƒ¼ãƒ—çŠ¶æ…‹ã€ã‚­ãƒ¼æ•°
 //==========================================
 void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 {
 	if (type >= MOTION_ATTACK_1)
-	{//UŒ‚’†‚Í•âŠÔ‚µ‚È‚¢
+	{//æ”»æ’ƒä¸­ã¯è£œé–“ã—ãªã„
 		m_nCntBlend = nBlendFrame;
 	}
 	else if (m_typeApplied >= MOTION_ATTACK_1)
-	{//UŒ‚‚©‚ç”²‚¯‚½’¼Œã‚ÍAUŒ‚ÅIp¨‚©‚ç•âŠÔ‚·‚é
+	{//æ”»æ’ƒã‹ã‚‰æŠœã‘ãŸç›´å¾Œã¯ã€æ”»æ’ƒæœ€çµ‚å§¿å‹¢ã‹ã‚‰è£œé–“ã™ã‚‹
 		for (int i = 1; i < MAX_PARTS; i++)
 		{
 			if (m_pModel[i])
@@ -1516,10 +1516,10 @@ void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 	m_typeApplied = type;
 
 	if (m_nCurrentKey + 1 >= nNumKey)
-	{//ƒL[‚ªÅ‘å”‚É’B‚µ‚½‚ç
+	{//ã‚­ãƒ¼ãŒæœ€å¤§æ•°ã«é”ã—ãŸã‚‰
 		if (bLoop)
-		{//ƒ‹[ƒv‚·‚é‚È‚ç
-			m_nCurrentKey = 0;	//ƒL[”Ô†‚Ì‰Šú‰»
+		{//ãƒ«ãƒ¼ãƒ—ã™ã‚‹ãªã‚‰
+			m_nCurrentKey = 0;	//ã‚­ãƒ¼ç•ªå·ã®åˆæœŸåŒ–
 		}
 		else
 		{
@@ -1528,82 +1528,82 @@ void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 	}
 
 	for (int i = 1; i < MAX_PARTS; i++)
-	{//ƒ‚ƒfƒ‹ƒp[ƒc”•ª‰ñ‚·
+	{//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„æ•°åˆ†å›ã™
 		//-------------------------------------------------------
-		// NULLƒ`ƒFƒbƒN
+		// NULLãƒã‚§ãƒƒã‚¯
 		//-------------------------------------------------------
 		if (!m_pModel[i])
-		{//ƒ‚ƒfƒ‹ƒp[ƒc‚ªnull‚È‚ç
+		{//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„ãŒnullãªã‚‰
 			return;
 		}
 
-		//ƒL[î•ñ‚ğ‚Á‚½•Ï”
+		//ã‚­ãƒ¼æƒ…å ±ã‚’æŒã£ãŸå¤‰æ•°
 		KEY key = m_aMotionSet[type].aKeySet[m_nCurrentKey].aKey[i];
 		KEY keyNext = m_aMotionSet[type].aKeySet[m_nCurrentKey + 1].aKey[i];
 
 		//-------------------------------------------------------
-		// Œ»İ’l‚ğæ“¾
+		// ç¾åœ¨å€¤ã‚’å–å¾—
 		//-------------------------------------------------------
-		//ˆÊ’u‚ğæ“¾
+		//ä½ç½®ã‚’å–å¾—
 		float fPosX = m_pModel[i]->GetPos().x;
 		float fPosY = m_pModel[i]->GetPos().y;
 		float fPosZ = m_pModel[i]->GetPos().z;
 
-		//Œü‚«‚ğæ“¾
+		//å‘ãã‚’å–å¾—
 		float fRotX = m_pModel[i]->GetRot().x;
 		float fRotY = m_pModel[i]->GetRot().y;
 		float fRotZ = m_pModel[i]->GetRot().z;
 
 		//-------------------------------------------------------
-		// ·•ª‚ÌŒvZ
-		// (I—¹’l - ŠJn’l)
+		// å·®åˆ†ã®è¨ˆç®—
+		// (çµ‚äº†å€¤ - é–‹å§‹å€¤)
 		//-------------------------------------------------------
-		//ˆÊ’u
+		//ä½ç½®
 		float fDifPosX = keyNext.pos.x - key.pos.x;
 		float fDifPosY = keyNext.pos.y - key.pos.y;
 		float fDifPosZ = keyNext.pos.z - key.pos.z;
 
-		//Œü‚«
+		//å‘ã
 		float fDifRotX = keyNext.rot.x - key.rot.x;
 		float fDifRotY = keyNext.rot.y - key.rot.y;
 		float fDifRotZ = keyNext.rot.z - key.rot.z;
 
 		//-------------------------------------------------------
-		// ·•ª‚ÌŠp“x‚Ì³‹K‰»
+		// å·®åˆ†ã®è§’åº¦ã®æ­£è¦åŒ–
 		//-------------------------------------------------------
-		fDifRotX = CUtility::GetNorRot(fDifRotX);	//X‚Ì’l
-		fDifRotY = CUtility::GetNorRot(fDifRotY);	//Y‚Ì’l
-		fDifRotZ = CUtility::GetNorRot(fDifRotZ);	//Z‚Ì’l
+		fDifRotX = CUtility::GetNorRot(fDifRotX);	//Xã®å€¤
+		fDifRotY = CUtility::GetNorRot(fDifRotY);	//Yã®å€¤
+		fDifRotZ = CUtility::GetNorRot(fDifRotZ);	//Zã®å€¤
 
 		//-------------------------------------------------------
-		// ‘Š‘Î’l‚ÌŒvZ
-		// (ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[ / ƒtƒŒ[ƒ€”)
+		// ç›¸å¯¾å€¤ã®è¨ˆç®—
+		// (ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ / ãƒ•ãƒ¬ãƒ¼ãƒ æ•°)
 		//-------------------------------------------------------
 		float fNumRelative = m_nCntMotion / (float)m_aMotionSet[type].aKeySet[m_nCurrentKey].nFrame;
 
 		//-------------------------------------------------------
-		// Œ»İ’l‚ÌŒvZ
-		// (ŠJn’l + (·•ª * ‘Š‘Î’l))
+		// ç¾åœ¨å€¤ã®è¨ˆç®—
+		// (é–‹å§‹å€¤ + (å·®åˆ† * ç›¸å¯¾å€¤))
 		//-------------------------------------------------------
-		//‰Šú’l‚Ìæ“¾
+		//åˆæœŸå€¤ã®å–å¾—
 		D3DXVECTOR3 initPos = m_pModel[i]->GetInitPos();
 		D3DXVECTOR3 initRot = m_pModel[i]->GetInitRot();
 
-		//ˆÊ’u
+		//ä½ç½®
 		fPosX = initPos.x + key.pos.x + (fDifPosX * fNumRelative);
 		fPosY = initPos.y + key.pos.y + (fDifPosY * fNumRelative);
 		fPosZ = initPos.z + key.pos.z + (fDifPosZ * fNumRelative);
 
-		//Œü‚«
+		//å‘ã
 		fRotX = initRot.x + key.rot.x + (fDifRotX * fNumRelative);
 		fRotY = initRot.y + key.rot.y + (fDifRotY * fNumRelative);
 		fRotZ = initRot.z + key.rot.z + (fDifRotZ * fNumRelative);
 
 		//-------------------------------------------------------
-		// ƒ‚ƒfƒ‹î•ñ‚Ìİ’è
+		// ãƒ¢ãƒ‡ãƒ«æƒ…å ±ã®è¨­å®š
 		//-------------------------------------------------------
 		if (m_nCntBlend < nBlendFrame)
-		{//•âŠÔ’†‚È‚ç•Û‘¶‚µ‚½p¨‚©‚ç–Ú•Wp¨‚ÖŠñ‚¹‚é(‰ñ“]Ø‚è‚Ì•¡”‰ñ“]•ª‚Ífmodf‚Å—‚Æ‚·)
+		{//è£œé–“ä¸­ãªã‚‰ä¿å­˜ã—ãŸå§¿å‹¢ã‹ã‚‰ç›®æ¨™å§¿å‹¢ã¸å¯„ã›ã‚‹(å›è»¢åˆ‡ã‚Šã®è¤‡æ•°å›è»¢åˆ†ã¯fmodfã§è½ã¨ã™)
 			float fBlend = (m_nCntBlend + 1) / (float)nBlendFrame;
 
 			fPosX = m_aBlendPos[i].x + (fPosX - m_aBlendPos[i].x) * fBlend;
@@ -1614,60 +1614,60 @@ void CPlayer::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 			fRotZ = m_aBlendRot[i].z + CUtility::GetNorRot(fmodf(fRotZ - m_aBlendRot[i].z, D3DX_PI * 2)) * fBlend;
 		}
 
-		//ˆÊ’u‚Ìİ’è
+		//ä½ç½®ã®è¨­å®š
 		m_pModel[i]->SetPos(D3DXVECTOR3(fPosX, fPosY, fPosZ));
 
-		//Œü‚«‚Ìİ’è
+		//å‘ãã®è¨­å®š
 		m_pModel[i]->SetRot(D3DXVECTOR3(fRotX, fRotY, fRotZ));
 	}
 
-	//•âŠÔƒJƒEƒ“ƒ^[‚ği‚ß‚é
+	//è£œé–“ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã‚’é€²ã‚ã‚‹
 	if (m_nCntBlend < nBlendFrame)
 	{
 		m_nCntBlend++;
 	}
 
-	//ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[‚ği‚ß‚é
+	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã‚’é€²ã‚ã‚‹
 	m_nCntMotion++;
 
 	//--------------------------------
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	//--------------------------------
 	if (m_nCntMotion >= m_aMotionSet[type].aKeySet[m_nCurrentKey].nFrame)
-	{//ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[‚ªÄ¶ƒtƒŒ[ƒ€‚É’B‚µ‚½‚ç
-		m_nCurrentKey++;	//ƒL[”Ô†‚ğ‰ÁZ
-		m_nCntMotion = 0;	//ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[‚ğ‰Šú‰»
+	{//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãŒå†ç”Ÿãƒ•ãƒ¬ãƒ¼ãƒ ã«é”ã—ãŸã‚‰
+		m_nCurrentKey++;	//ã‚­ãƒ¼ç•ªå·ã‚’åŠ ç®—
+		m_nCntMotion = 0;	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã‚’åˆæœŸåŒ–
 	}
 }
 
 //==========================================
-// ƒ‚[ƒVƒ‡ƒ“‚Ì•ÏX
-// ˆø”F•ÏX‚µ‚½‚¢ƒ‚[ƒVƒ‡ƒ“‚Ì—ñ‹“
+// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å¤‰æ›´
+// å¼•æ•°ï¼šå¤‰æ›´ã—ãŸã„ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®åˆ—æŒ™
 //==========================================
 void CPlayer::ChangeMotion(MOTION_TYPE type)
 {
-	m_typeOld = m_type;		//‘O‚Ìƒ‚[ƒVƒ‡ƒ“‚ğ•Û‘¶
+	m_typeOld = m_type;		//å‰ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ä¿å­˜
 
-	m_type = type;			//ƒ‚[ƒVƒ‡ƒ“‚Ì•ÏX
+	m_type = type;			//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å¤‰æ›´
 
-	//‹OÕ‚Ì’·‚³‚ğİ’è
+	//è»Œè·¡ã®é•·ã•ã‚’è¨­å®š
 	m_pOrbit->SetOffset(m_Offset);
 
-	//ƒ‚[ƒVƒ‡ƒ“î•ñ‚Ì‰Šú‰»
+	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±ã®åˆæœŸåŒ–
 	if (GetOutAttack(true, false))
-	{//‚Ç‚ê‚©UŒ‚ƒ‚[ƒVƒ‡ƒ“‚È‚ç
-		//SE‚ÌÄ¶
+	{//ã©ã‚Œã‹æ”»æ’ƒãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ãªã‚‰
+		//SEã®å†ç”Ÿ
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_SLASH);
 
 		m_nCurrentKey = 0;
 		m_nCntMotion = 0;
-		m_status.nAttackTime = 0;	//UŒ‚ŠÔ‚ÌƒŠƒZƒbƒg
-		m_bFinishAttack = false;	//ƒ_ƒ[ƒW‚ğ—^‚¦‚Ä‚¢‚È‚¢ó‘Ô‚É‚·‚é
-		m_bCntAttack = false;		//˜AŒ‚”‚ğ”‚¦‚ç‚ê‚éó‘Ô‚É‚·‚é
+		m_status.nAttackTime = 0;	//æ”»æ’ƒæ™‚é–“ã®ãƒªã‚»ãƒƒãƒˆ
+		m_bFinishAttack = false;	//ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã¦ã„ãªã„çŠ¶æ…‹ã«ã™ã‚‹
+		m_bCntAttack = false;		//é€£æ’ƒæ•°ã‚’æ•°ãˆã‚‰ã‚Œã‚‹çŠ¶æ…‹ã«ã™ã‚‹
 
 		if (m_nNumCombo < nNeedEnhanceCombo)
-		{//ƒRƒ“ƒ{”‚ª‘«‚è‚È‚¢‚È‚ç
-			m_bEnhance = false;		//”ñ‹­‰»ó‘Ô
+		{//ã‚³ãƒ³ãƒœæ•°ãŒè¶³ã‚Šãªã„ãªã‚‰
+			m_bEnhance = false;		//éå¼·åŒ–çŠ¶æ…‹
 		}
 	}
 }

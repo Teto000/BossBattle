@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒJƒƒ‰‚Ìˆ—
+// ã‚«ãƒ¡ãƒ©ã®å‡¦ç†
 // Author:Teruto Sato
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "title_camera.h"
 #include "input.h"
@@ -20,7 +20,7 @@
 #include "utility.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTitleCamera::CTitleCamera()
 {
@@ -35,13 +35,13 @@ CTitleCamera::CTitleCamera()
 	m_TSPEED = 0.0f;
 	m_bLockOn = true;
 
-	//ƒJƒƒ‰‚ÌU“®
+	//ã‚«ãƒ¡ãƒ©ã®æŒ¯å‹•
 	m_nQuakeFreamCount = 0;
 	m_fQuakeMagnitude = 0.0f;
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTitleCamera::~CTitleCamera()
 {
@@ -49,12 +49,12 @@ CTitleCamera::~CTitleCamera()
 }
 
 //========================
-// ƒJƒƒ‰‚Ì‰Šú‰»ˆ—
+// ã‚«ãƒ¡ãƒ©ã®åˆæœŸåŒ–å‡¦ç†
 //========================
 void CTitleCamera::Init(void)
 {
 	//---------------------------------
-	// Ž‹“_E’Ž‹“_Eã•ûŒü‚ðÝ’è‚·‚é
+	// è¦–ç‚¹ãƒ»æ³¨è¦–ç‚¹ãƒ»ä¸Šæ–¹å‘ã‚’è¨­å®šã™ã‚‹
 	//---------------------------------
 	m_posV = D3DXVECTOR3(0.0f, 200.0f, -400.0f);
 	m_posR = D3DXVECTOR3(0.0f, 250.0f, 0.0f);
@@ -62,11 +62,11 @@ void CTitleCamera::Init(void)
 	m_worldPosV = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	m_worldPosR = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	m_vecU = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
-	m_TSPEED = 0.02f;		//ƒJƒƒ‰‚Ì‰ñ“]‘¬“x(Turn)
+	m_TSPEED = 0.02f;		//ã‚«ãƒ¡ãƒ©ã®å›žè»¢é€Ÿåº¦(Turn)
 }
 
 //========================
-// ƒJƒƒ‰‚ÌI—¹ˆ—
+// ã‚«ãƒ¡ãƒ©ã®çµ‚äº†å‡¦ç†
 //========================
 void CTitleCamera::Uninit(void)
 {
@@ -74,69 +74,69 @@ void CTitleCamera::Uninit(void)
 }
 
 //========================
-// ƒJƒƒ‰‚ÌXVˆ—
+// ã‚«ãƒ¡ãƒ©ã®æ›´æ–°å‡¦ç†
 //========================
 void CTitleCamera::Update(void)
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚ÌŽæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
-	//‰ñ“]
+	//å›žè»¢
 	m_rot.y -= m_TSPEED / 7.0f;
 
-	// ¶‰E‚ÌŠp“x‚Ì³‹K‰»
+	// å·¦å³ã®è§’åº¦ã®æ­£è¦åŒ–
 	m_rot.y = CUtility::GetNorRot(m_rot.y);
 
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvŽZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//s—ñ‚É‰ñ“]‚ð”½‰f
+	//è¡Œåˆ—ã«å›žè»¢ã‚’åæ˜ 
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//s—ñ‚ÉˆÚ“®‚ð”½‰f
+	//è¡Œåˆ—ã«ç§»å‹•ã‚’åæ˜ 
 	D3DXMatrixTranslation(&mtxTrans, m_posV.x, m_posV.y, m_posV.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚ÌÝ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
-	//ƒ[ƒ‹ƒh•ÏŠ·s—ñ‚ðŽg‚Á‚ÄposV,posR‚ð‹‚ß‚é
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰å¤‰æ›è¡Œåˆ—ã‚’ä½¿ã£ã¦posV,posRã‚’æ±‚ã‚ã‚‹
 	D3DXVec3TransformCoord(&m_worldPosR, &m_posR, &m_mtxWorld);
 	D3DXVec3TransformCoord(&m_worldPosV, &m_posV, &m_mtxWorld);
 }
 
 //========================
-// ƒJƒƒ‰‚ÌÝ’èˆ—
+// ã‚«ãƒ¡ãƒ©ã®è¨­å®šå‡¦ç†
 //========================
 void CTitleCamera::SetCamera(LPDIRECT3DDEVICE9 pDevice)
 {
 	//--------------------------------
-	// ƒJƒƒ‰î•ñ‚ÌÝ’è
+	// ã‚«ãƒ¡ãƒ©æƒ…å ±ã®è¨­å®š
 	//--------------------------------
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ“ãƒ¥ãƒ¼ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxView);
 
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚Ìì¬
+	//ãƒ“ãƒ¥ãƒ¼ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®ä½œæˆ
 	D3DXMatrixLookAtLH(&m_mtxView,
-					   &m_worldPosV,	//Ž‹“_
-					   &m_worldPosR,	//’Ž‹“_
-					   &m_vecU);		//ã‚ÌŒü‚«
+					   &m_worldPosV,	//è¦–ç‚¹
+					   &m_worldPosR,	//æ³¨è¦–ç‚¹
+					   &m_vecU);		//ä¸Šã®å‘ã
 
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚ÌÝ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_VIEW, &m_mtxView);
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxProjection);
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚Ìì¬
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®ä½œæˆ
 	D3DXMatrixPerspectiveFovLH(&m_mtxProjection,
-							   D3DXToRadian(45.0f),	//Ž‹–ìŠp
-							   (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT,	//ƒAƒXƒyƒNƒg”ä
+							   D3DXToRadian(45.0f),	//è¦–é‡Žè§’
+							   (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT,	//ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
 							   10.0f,		//near
 							   100000.0f);	//far
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚ÌÝ’è
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_PROJECTION, &m_mtxProjection);
 }

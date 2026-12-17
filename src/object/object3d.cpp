@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒIƒuƒWƒFƒNƒg3D‚Ìˆ—
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ3Dã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include <assert.h>
 #include "object3d.h"
@@ -17,13 +17,13 @@
 #include "texture.h"
 
 //------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒã‚¯ãƒ­å®šç¾©
 //------------------------
-#define	ROT		(0.05f)		//‰ñ“]Šp“x‚Ì‘‰Á—Ê
-#define	SCAL	(0.01f)		//Šgk‚Ì’l‚Ì‘‰Á—Ê
+#define	ROT		(0.05f)		//å›è»¢è§’åº¦ã®å¢—åŠ é‡
+#define	SCAL	(0.01f)		//æ‹¡ç¸®ã®å€¤ã®å¢—åŠ é‡
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CObject3D::CObject3D() : CObject3D(0)
 {
@@ -31,18 +31,18 @@ CObject3D::CObject3D() : CObject3D(0)
 
 CObject3D::CObject3D(int nPriority) : CObject(nPriority)
 {
-	m_pVtxBuff = nullptr;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	m_pVtxBuff = nullptr;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÚ“®—Ê
-	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//Œü‚«
-	m_fWidth = 0.0f;	//•
-	m_fHeight = 0.0f;	//‚‚³
-	m_Depth = 0.0f;		//‰œs‚«
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ç§»å‹•é‡
+	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å‘ã
+	m_fWidth = 0.0f;	//å¹…
+	m_fHeight = 0.0f;	//é«˜ã•
+	m_Depth = 0.0f;		//å¥¥è¡Œã
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CObject3D::~CObject3D()
 {
@@ -50,30 +50,30 @@ CObject3D::~CObject3D()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CObject3D::Init(D3DXVECTOR3 pos)
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚Ìæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
-	//’¸“_ƒoƒbƒtƒ@‚Ì¶¬
-	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * 4,	//Šm•Û‚·‚éƒoƒbƒtƒ@‚ÌƒTƒCƒY
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç”Ÿæˆ
+	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * 4,	//ç¢ºä¿ã™ã‚‹ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
 								D3DUSAGE_WRITEONLY,
-								FVF_VERTEX_3D,			//’¸“_ƒtƒH[ƒ}ƒbƒg
+								FVF_VERTEX_3D,			//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
 								D3DPOOL_MANAGED,
 								&m_pVtxBuff,
 								NULL);
 
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	//ƒ|ƒŠƒSƒ“‚ÌˆÊ’u
+	//ãƒãƒªã‚´ãƒ³ã®ä½ç½®
 	m_pos = pos;
 
 	//------------------------
-	// ’¸“_À•W‚Ìİ’è
+	// é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 	//------------------------
 	pVtx[0].pos = D3DXVECTOR3(-m_fWidth / 2, -m_fHeight / 2, m_Depth / 2);
 	pVtx[1].pos = D3DXVECTOR3(m_fWidth / 2, -m_fHeight / 2, m_Depth / 2);
@@ -81,7 +81,7 @@ HRESULT CObject3D::Init(D3DXVECTOR3 pos)
 	pVtx[3].pos = D3DXVECTOR3(m_fWidth / 2, m_fHeight / 2, -m_Depth / 2);
 
 	//-----------------------------------------------------------------
-	// Še’¸“_‚Ì–@ü‚Ìİ’è(¦ƒxƒNƒgƒ‹‚Ì‘å‚«‚³‚Í•K‚¸1‚É‚·‚é•K—v‚ª‚ ‚é)
+	// å„é ‚ç‚¹ã®æ³•ç·šã®è¨­å®š(â€»ãƒ™ã‚¯ãƒˆãƒ«ã®å¤§ãã•ã¯å¿…ãš1ã«ã™ã‚‹å¿…è¦ãŒã‚ã‚‹)
 	//-----------------------------------------------------------------
 	pVtx[0].nor = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
 	pVtx[1].nor = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
@@ -89,7 +89,7 @@ HRESULT CObject3D::Init(D3DXVECTOR3 pos)
 	pVtx[3].nor = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
 
 	//------------------------
-	// ’¸“_ƒJƒ‰[‚Ìİ’è
+	// é ‚ç‚¹ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 	//------------------------
 	pVtx[0].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 	pVtx[1].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
@@ -97,25 +97,25 @@ HRESULT CObject3D::Init(D3DXVECTOR3 pos)
 	pVtx[3].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 
 	//------------------------
-	// ƒeƒNƒXƒ`ƒƒÀ•W‚Ìİ’è
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã®è¨­å®š
 	//------------------------
 	pVtx[0].tex = D3DXVECTOR2(0.0f, 0.0f);
 	pVtx[1].tex = D3DXVECTOR2(1.0f, 0.0f);
 	pVtx[2].tex = D3DXVECTOR2(0.0f, 1.0f);
 	pVtx[3].tex = D3DXVECTOR2(1.0f, 1.0f);
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CObject3D::Uninit()
 {
-	//’¸“_ƒoƒbƒtƒ@‚Ì”j‰ó
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç ´å£Š
 	if (m_pVtxBuff != nullptr)
 	{
 		m_pVtxBuff->Release();
@@ -126,82 +126,82 @@ void CObject3D::Uninit()
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CObject3D::Update()
 {
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	//------------------------
-	// ’¸“_À•W‚Ìİ’è
+	// é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 	//------------------------
 	pVtx[0].pos = D3DXVECTOR3(-m_fWidth / 2, -m_fHeight / 2, m_Depth / 2);
 	pVtx[1].pos = D3DXVECTOR3(m_fWidth / 2, -m_fHeight / 2, m_Depth / 2);
 	pVtx[2].pos = D3DXVECTOR3(-m_fWidth / 2, m_fHeight / 2, -m_Depth / 2);
 	pVtx[3].pos = D3DXVECTOR3(m_fWidth / 2, m_fHeight / 2, -m_Depth / 2);
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 }
 
 //===========================
-// •`‰æ
+// æç”»
 //===========================
 void CObject3D::Draw()
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚Ìæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
 	//------------------------------------
-	// ƒ}ƒgƒŠƒbƒNƒX
+	// ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 	//------------------------------------
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//Œü‚«‚ğ”½‰f
+	//å‘ãã‚’åæ˜ 
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//ˆÊ’u‚ğ”½‰f
+	//ä½ç½®ã‚’åæ˜ 
 	D3DXMatrixTranslation(&mtxTrans, m_pos.x, m_pos.y, m_pos.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
 	//------------------------------------
-	// ’¸“_
+	// é ‚ç‚¹
 	//------------------------------------
-	//’¸“_ƒoƒbƒtƒ@‚ğƒf[ƒ^ƒXƒgƒŠ[ƒ€‚Éİ’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ‡ãƒ¼ã‚¿ã‚¹ãƒˆãƒªãƒ¼ãƒ ã«è¨­å®š
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
-	//’¸“_ƒtƒH[ƒ}ƒbƒg‚Ìİ’è
+	//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®è¨­å®š
 	pDevice->SetFVF(FVF_VERTEX_3D);
 
 	//------------------------------------
-	// ƒeƒNƒXƒ`ƒƒ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	//------------------------------------
-	//ƒeƒNƒXƒ`ƒƒ‚Ìæ“¾
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å–å¾—
 	CTexture *pTexture = CApplication::GetTexture();
 
-	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 	pDevice->SetTexture(0, pTexture->GetTexture(m_texture));
 
-	//ƒ|ƒŠƒSƒ“‚Ì•`‰æ
-	pDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP,	//ƒvƒŠƒ~ƒeƒBƒu‚Ìí—Ş
-						   0,					//•`‰æ‚·‚éÅ‰‚Ì’¸“_ƒCƒ“ƒfƒbƒNƒX
-						   2);					//•`‰æ‚·‚éƒvƒŠƒ~ƒeƒBƒu”
+	//ãƒãƒªã‚´ãƒ³ã®æç”»
+	pDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP,	//ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ã®ç¨®é¡
+						   0,					//æç”»ã™ã‚‹æœ€åˆã®é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+						   2);					//æç”»ã™ã‚‹ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–æ•°
 
-	//ƒeƒNƒXƒ`ƒƒ‚ÌƒŠƒZƒbƒg
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒªã‚»ãƒƒãƒˆ
 	pDevice->SetTexture(0, NULL);
 }
 
 //===========================
-// ˆÊ’u‚Ìİ’è
+// ä½ç½®ã®è¨­å®š
 //===========================
 void CObject3D::SetPos(D3DXVECTOR3 pos)
 {
@@ -209,7 +209,7 @@ void CObject3D::SetPos(D3DXVECTOR3 pos)
 }
 
 //===========================
-// Œü‚«‚Ìİ’è
+// å‘ãã®è¨­å®š
 //===========================
 void CObject3D::SetRot(D3DXVECTOR3 rot)
 {
@@ -217,59 +217,59 @@ void CObject3D::SetRot(D3DXVECTOR3 rot)
 }
 
 //===========================
-// F‚Ìİ’è
+// è‰²ã®è¨­å®š
 //===========================
 void CObject3D::SetColor(D3DXCOLOR col)
 {
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	//------------------------
-	// ’¸“_ƒJƒ‰[‚Ìİ’è
+	// é ‚ç‚¹ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 	//------------------------
 	pVtx[0].col = col;
 	pVtx[1].col = col;
 	pVtx[2].col = col;
 	pVtx[3].col = col;
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 }
 
 //===========================
-// ‘å‚«‚³‚Ìİ’è
+// å¤§ãã•ã®è¨­å®š
 //===========================
 void CObject3D::SetSize(float fWidth, float fHeight, float fDepth)
 {
-	m_fWidth = fWidth;		//•‚Ìİ’è
-	m_fHeight = fHeight;	//‚‚³‚Ìİ’è
-	m_Depth = fDepth;		//‰œs‚«‚Ìİ’è
+	m_fWidth = fWidth;		//å¹…ã®è¨­å®š
+	m_fHeight = fHeight;	//é«˜ã•ã®è¨­å®š
+	m_Depth = fDepth;		//å¥¥è¡Œãã®è¨­å®š
 }
 
 //===========================
-// ƒeƒNƒXƒ`ƒƒÀ•W‚Ìİ’è
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã®è¨­å®š
 //===========================
 void CObject3D::SetTexCIE(float left, float fRight)
 {
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	//ƒeƒNƒXƒ`ƒƒÀ•W‚Ìİ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã®è¨­å®š
 	pVtx[0].tex = D3DXVECTOR2(left, 0.0f);
 	pVtx[1].tex = D3DXVECTOR2(fRight, 0.0f);
 	pVtx[2].tex = D3DXVECTOR2(left, 1.0f);
 	pVtx[3].tex = D3DXVECTOR2(fRight, 1.0f);
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 }
 
 //===========================
-// ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 //===========================
 void CObject3D::SetTexture(CTexture::TEXTURE texture)
 {
@@ -277,7 +277,7 @@ void CObject3D::SetTexture(CTexture::TEXTURE texture)
 }
 
 //===========================
-// ˆÊ’u‚Ìæ“¾
+// ä½ç½®ã®å–å¾—
 //===========================
 D3DXVECTOR3 CObject3D::GetPosition()
 {
@@ -285,7 +285,7 @@ D3DXVECTOR3 CObject3D::GetPosition()
 }
 
 //===========================
-// •‚Ìæ“¾
+// å¹…ã®å–å¾—
 //===========================
 float CObject3D::GetWidth()
 {
@@ -293,7 +293,7 @@ float CObject3D::GetWidth()
 }
 
 //===========================
-// ‚‚³‚Ìæ“¾
+// é«˜ã•ã®å–å¾—
 //===========================
 float CObject3D::GetHeight()
 {

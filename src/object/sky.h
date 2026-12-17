@@ -1,30 +1,30 @@
 //===================================================
 //
-// ƒXƒJƒCƒwƒbƒ_[
+// ã‚¹ã‚«ã‚¤ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _SKY_H_
-#define _SKY_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _SKY_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object.h"
 #include "texture.h"
 #include "object3d.h"
 
 //================================
-// ƒXƒJƒCƒwƒbƒ_[‚Ì’è‹`
+// ã‚¹ã‚«ã‚¤ãƒ˜ãƒƒãƒ€ãƒ¼ã®å®šç¾©
 //================================
 class CSky : public CObject
 {
 public:
-	CSky();				//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CSky() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CSky();				//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CSky() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -32,35 +32,35 @@ public:
 	void Draw() override;
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition()override { return m_pos; }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0; };			//•‚Ìæ“¾
-	float GetHeight() override { return 0; };			//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition()override { return m_pos; }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0; };			//å¹…ã®å–å¾—
+	float GetHeight() override { return 0; };			//é«˜ã•ã®å–å¾—
 
 	//----------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	static CSky* Create(CTexture::TEXTURE texture);
 
 private:
 	//----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	D3DXVECTOR3 m_pos;				//ˆÊ’u
-	D3DXVECTOR3 m_rot;				//Œü‚«
-	D3DXMATRIX m_mtxWorld;			//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	D3DXVECTOR3 m_pos;				//ä½ç½®
+	D3DXVECTOR3 m_rot;				//å‘ã
+	D3DXMATRIX m_mtxWorld;			//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	/* « ƒƒbƒVƒ…‚ğ\¬‚·‚éî•ñ */
-	int m_nNumVtx;			//’¸“_”
-	int m_nNumPolygon;		//ƒ|ƒŠƒSƒ“”
-	int m_nNumIndex;		//ƒCƒ“ƒfƒbƒNƒX”
-	int m_vertical;			//‚’¼•ûŒü‚Ì•ªŠ„”
-	float m_fWidth;			//•
+	/* â†“ ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æ§‹æˆã™ã‚‹æƒ…å ± */
+	int m_nNumVtx;			//é ‚ç‚¹æ•°
+	int m_nNumPolygon;		//ãƒãƒªã‚´ãƒ³æ•°
+	int m_nNumIndex;		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	int m_vertical;			//å‚ç›´æ–¹å‘ã®åˆ†å‰²æ•°
+	float m_fWidth;			//å¹…
 
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	CTexture::TEXTURE m_texture;		//ƒeƒNƒXƒ`ƒƒ
-	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff;	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	CTexture::TEXTURE m_texture;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£
+	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff;	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 };
 
 #endif

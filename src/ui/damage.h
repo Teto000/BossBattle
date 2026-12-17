@@ -1,29 +1,29 @@
 //===================================================
 //
-// ƒ_ƒ[ƒWƒwƒbƒ_[
+// ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _DAMAGE_H_
-#define _DAMAGE_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _DAMAGE_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "billboard.h"
 
 //-------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //-------------------------------
-class CNumBoard;	//”š
+class CNumBoard;	//æ•°å­—
 
 //================================
-// ƒ_ƒ[ƒWƒNƒ‰ƒX
+// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 //================================
 class CDamage : CBillBoard
 {
 public:
-	//ƒ_ƒ[ƒW‚Ìí—Ş
+	//ãƒ€ãƒ¡ãƒ¼ã‚¸ã®ç¨®é¡
 	enum DAMAGE_TYPE
 	{
 		DAMAGE_TYPE_NONE = 0,
@@ -31,11 +31,11 @@ public:
 		DAMAGE_TYPE_MAX
 	};
 
-	CDamage();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CDamage();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CDamage();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CDamage();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos);
 	void Uninit();
@@ -43,35 +43,35 @@ public:
 	void Draw();
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; }				//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; }				//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; }				//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; }				//é«˜ã•ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CDamage* Create(D3DXVECTOR3 pos, int nNum, DAMAGE_TYPE type);
 
 private:
-	void SetNumber();			//”’l‚Ìİ’è
+	void SetNumber();			//æ•°å€¤ã®è¨­å®š
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxDigits = 3;	//Å‘åŒ…”
+	static const int nMaxDigits = 3;	//æœ€å¤§æ¡æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_pos;					//ˆÊ’u
-	int m_nAtkValue;					//UŒ‚—Í‚Ì’l
-	int m_aPosTexU[nMaxDigits];			//¡‚ÌŒ…‚Ì”’l
-	int m_nDeleteTime;					//Á‚¦‚é‚Ü‚Å‚ÌŠÔ
-	DAMAGE_TYPE type;					//í—Ş
-	CNumBoard* m_pNumBoard[nMaxDigits];	//”š
+	D3DXVECTOR3 m_pos;					//ä½ç½®
+	int m_nAtkValue;					//æ”»æ’ƒåŠ›ã®å€¤
+	int m_aPosTexU[nMaxDigits];			//ä»Šã®æ¡ã®æ•°å€¤
+	int m_nDeleteTime;					//æ¶ˆãˆã‚‹ã¾ã§ã®æ™‚é–“
+	DAMAGE_TYPE type;					//ç¨®é¡
+	CNumBoard* m_pNumBoard[nMaxDigits];	//æ•°å­—
 };
 
 #endif

@@ -1,48 +1,48 @@
 //===================================================
 //
-// ƒŒƒ“ƒ_ƒŠƒ“ƒOƒwƒbƒ_[
+// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 #ifndef _RENDERER_H_
-#define _RENDERER_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–hŽ~
+#define _RENDERER_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------
 #include "dx9_compat/win32.h"
 #include "dx9_compat/d3dx9.h"
 
 //--------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------
 class CCamera;
 class CTitleCamera;
 
 //*****************************************************************************
-// ’è”’è‹`
+// å®šæ•°å®šç¾©
 //*****************************************************************************
 namespace
 {
-	// ƒEƒCƒ“ƒhƒE‚ÌƒNƒ‰ƒX–¼
+	// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã®ã‚¯ãƒ©ã‚¹å
 	LPCTSTR CLASS_NAME = _T("AppClass");
-	// ƒEƒCƒ“ƒhƒE‚ÌƒLƒƒƒvƒVƒ‡ƒ“–¼
-	LPCTSTR WINDOW_NAME = _T("ƒƒJ~ƒoƒg");
+	// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã®ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³å
+	LPCTSTR WINDOW_NAME = _T("ãƒ¡ã‚«Ã—ãƒãƒˆ");
 }
 
-// ƒXƒNƒŠ[ƒ“‚Ì•
+// ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ã®å¹…
 const int SCREEN_WIDTH = 1280;
-// ƒXƒNƒŠ[ƒ“‚Ì‚‚³
+// ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ã®é«˜ã•
 const int SCREEN_HEIGHT = 720;
-// ’¸“_ƒtƒH[ƒ}ƒbƒg
+// é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆ
 const DWORD FVF_VERTEX_2D = (D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 const DWORD FVF_VERTEX_3D = (D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 
 //*****************************************************************************
-// \‘¢‘Ì’è‹`
+// æ§‹é€ ä½“å®šç¾©
 //*****************************************************************************
-// ’¸“_ƒf[ƒ^
+// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
 struct VERTEX_2D
 {
 	D3DXVECTOR3 pos;
@@ -53,46 +53,46 @@ struct VERTEX_2D
 
 typedef struct
 {
-	D3DXVECTOR3 pos;	//’¸“_À•W
-	D3DXVECTOR3 nor;	//–@üƒxƒNƒgƒ‹
-	D3DCOLOR col;		//’¸“_ƒJƒ‰[
-	D3DXVECTOR2 tex;	//ƒeƒNƒXƒ`ƒƒ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	D3DXVECTOR3 pos;	//é ‚ç‚¹åº§æ¨™
+	D3DXVECTOR3 nor;	//æ³•ç·šãƒ™ã‚¯ãƒˆãƒ«
+	D3DCOLOR col;		//é ‚ç‚¹ã‚«ãƒ©ãƒ¼
+	D3DXVECTOR2 tex;	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 }VERTEX_3D;
 
 //==============================
-// ƒŒƒ“ƒ_ƒŠƒ“ƒOƒNƒ‰ƒX‚Ì’è‹`
+// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //==============================
 class CRenderer
 {
 public:
-	CRenderer();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CRenderer();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CRenderer();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CRenderer();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//-----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-----------------
 	HRESULT Init(HWND hWnd, bool bWindow);
 	void Uninit();
 	void Update();
 	void Draw();
 
-	//ƒfƒoƒCƒX‚ÌŽæ“¾
+	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 	LPDIRECT3DDEVICE9 GetDevice() { return m_pD3DDevice; }
 
 private:
 	//-----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-----------------
-	LPDIRECT3D9 m_pD3D;					// Direct3DƒIƒuƒWƒFƒNƒg
-	LPDIRECT3DDEVICE9 m_pD3DDevice;		// DeviceƒIƒuƒWƒFƒNƒg
-	LPD3DXFONT m_pFont;					// ƒtƒHƒ“ƒg
+	LPDIRECT3D9 m_pD3D;					// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	LPDIRECT3DDEVICE9 m_pD3DDevice;		// Deviceã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	LPD3DXFONT m_pFont;					// ãƒ•ã‚©ãƒ³ãƒˆ
 	bool m_bWIRE;
 
 	//-------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-------------------
-	static CCamera*			m_pCamera;			//ƒJƒƒ‰ƒNƒ‰ƒX
-	static CTitleCamera*	m_pTitleCamera;		//ƒ^ƒCƒgƒ‹ƒJƒƒ‰
+	static CCamera*			m_pCamera;			//ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹
+	static CTitleCamera*	m_pTitleCamera;		//ã‚¿ã‚¤ãƒˆãƒ«ã‚«ãƒ¡ãƒ©
 };
 
 #endif // !_RENDERER_H_

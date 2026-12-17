@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒIƒuƒWƒFƒNƒgƒwƒbƒ_[
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,38 +9,38 @@
 #define _OBJECT_H_	
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "dx9_compat/d3dx9.h"
 
 //================================
-// ƒIƒuƒWƒFƒNƒgƒNƒ‰ƒX
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 //================================
 class CObject
 {
 public:
 	//------------------------
-	// ƒIƒuƒWƒFƒNƒg‚Ìí—Ş
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡
 	//------------------------
 	enum EObjType
 	{
-		OBJTYPE_FADE = 0,	//ƒtƒF[ƒh
-		OBJTYPE_PLAYER,		//ƒvƒŒƒCƒ„[
-		OBJTYPE_ENEMY,		//ƒGƒlƒ~[
-		OBJTYPE_MESSAGE,	//ƒƒbƒZ[ƒW
-		OBJTYPE_MESH,		//ƒƒbƒVƒ…
-		OBJTYPE_MESHORBIT,	//‹OÕ
-		OBJTYPE_GAUGE,		//ƒQ[ƒW
-		OBJTYPE_NUMBER,		//”’l
-		OBJTYPE_SKY,		//‹ó
+		OBJTYPE_FADE = 0,	//ãƒ•ã‚§ãƒ¼ãƒ‰
+		OBJTYPE_PLAYER,		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+		OBJTYPE_ENEMY,		//ã‚¨ãƒãƒŸãƒ¼
+		OBJTYPE_MESSAGE,	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+		OBJTYPE_MESH,		//ãƒ¡ãƒƒã‚·ãƒ¥
+		OBJTYPE_MESHORBIT,	//è»Œè·¡
+		OBJTYPE_GAUGE,		//ã‚²ãƒ¼ã‚¸
+		OBJTYPE_NUMBER,		//æ•°å€¤
+		OBJTYPE_SKY,		//ç©º
 		OBJTYPE_MAX,
 	};
 
-	explicit CObject(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~CObject();					//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CObject(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~CObject();					//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	virtual HRESULT Init(D3DXVECTOR3 pos) = 0;
 	virtual void Uninit() = 0;
@@ -50,45 +50,45 @@ public:
 	void Release();
 
 	//----------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	static void ReleaseAll(bool bFinish);
 	static void UpdateAll();
 	static void DrawAll();
 
 	static CObject *GETObject(EObjType type, int nNum);
-	void SetObjType(EObjType ObjType);	//í—Ş‚Ìİ’è
-	EObjType GetObjType();				//í—Ş‚Ìæ“¾
+	void SetObjType(EObjType ObjType);	//ç¨®é¡ã®è¨­å®š
+	EObjType GetObjType();				//ç¨®é¡ã®å–å¾—
 
-	//ƒQƒbƒ^[
+	//ã‚²ãƒƒã‚¿ãƒ¼
 	virtual D3DXVECTOR3 GetPosition() = 0;
 	virtual float GetWidth() = 0;
 	virtual float GetHeight() = 0;
-	static const int GetMaxPriolity() { return nMaxPriority; }	//ƒvƒ‰ƒCƒIƒŠƒeƒB‚ÌÅ‘å”‚ğ•Ô‚·
+	static const int GetMaxPriolity() { return nMaxPriority; }	//ãƒ—ãƒ©ã‚¤ã‚ªãƒªãƒ†ã‚£ã®æœ€å¤§æ•°ã‚’è¿”ã™
 
 private:
 	void Death(CObject* pObj);
 
 private:
 	//----------------
-	// ’è”
+	// å®šæ•°
 	//----------------
 	static const int nMaxPriority = 4;
 
 	//----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	CObject* m_pPrev;	//1‚Â‘O‚ÌƒIƒuƒWƒFƒNƒg
-	CObject* m_pNext;	//1‚ÂŒã‚ÌƒIƒuƒWƒFƒNƒg
-	EObjType m_ObjType;	//ƒIƒuƒWƒFƒNƒg‚Ìí—Ş
-	bool m_bDeath;		//€–Sƒtƒ‰ƒO
+	CObject* m_pPrev;	//1ã¤å‰ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	CObject* m_pNext;	//1ã¤å¾Œã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	EObjType m_ObjType;	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡
+	bool m_bDeath;		//æ­»äº¡ãƒ•ãƒ©ã‚°
 
 	//----------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	static CObject* m_Top[nMaxPriority];		//Å‰‚ÌƒIƒuƒWƒFƒNƒg
-	static CObject*	m_Current[nMaxPriority];	//ÅŒã‚ÌƒIƒuƒWƒFƒNƒg
-	int m_nPriority;	//ƒvƒ‰ƒCƒIƒŠƒeƒB‚Ì”Ô†
+	static CObject* m_Top[nMaxPriority];		//æœ€åˆã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	static CObject*	m_Current[nMaxPriority];	//æœ€å¾Œã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	int m_nPriority;	//ãƒ—ãƒ©ã‚¤ã‚ªãƒªãƒ†ã‚£ã®ç•ªå·
 };
 
 #endif // !_OBJECT_H_

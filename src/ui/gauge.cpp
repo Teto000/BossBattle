@@ -1,36 +1,36 @@
 //===================================================
 //
-// ƒQ[ƒW‚Ìˆ—
+// ã‚²ãƒ¼ã‚¸ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //-----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-----------------------
 #include "gauge.h"
 #include "fream.h"
 #include "game.h"
 
 //==========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //==========================
 CGauge::CGauge() : CObject2D(0)
 {
 }
 CGauge::CGauge(int nPriority) : CObject2D(nPriority)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ˆÊ’u
-	m_fLife = 0;		//‘Ì—Íó‚¯æ‚è—p
-	m_fRemLife = 0;		//c‚è‘Ì—Íó‚¯æ‚è—p
-	m_fWidth = 0.0f;	//•
-	m_fHeight = 0.0f;	//‚‚³
-	m_fLength = 0.0f;	//HPƒo[‚Ì’·‚³
-	m_pFream = nullptr;	//ƒtƒŒ[ƒ€
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ä½ç½®
+	m_fLife = 0;		//ä½“åŠ›å—ã‘å–ã‚Šç”¨
+	m_fRemLife = 0;		//æ®‹ã‚Šä½“åŠ›å—ã‘å–ã‚Šç”¨
+	m_fWidth = 0.0f;	//å¹…
+	m_fHeight = 0.0f;	//é«˜ã•
+	m_fLength = 0.0f;	//HPãƒãƒ¼ã®é•·ã•
+	m_pFream = nullptr;	//ãƒ•ãƒ¬ãƒ¼ãƒ 
 }
 
 //==========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //==========================
 CGauge::~CGauge()
 {
@@ -38,25 +38,25 @@ CGauge::~CGauge()
 }
 
 //==========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //==========================
 HRESULT CGauge::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
-	m_pos = pos;	//ˆÊ’u
-	m_fLength = (m_fWidth / 100);	//•
+	//åˆæœŸå€¤ã®è¨­å®š
+	m_pos = pos;	//ä½ç½®
+	m_fLength = (m_fWidth / 100);	//å¹…
 
 	CObject2D::Init(pos);
 	CObject2D::SetSize(m_fWidth, m_fHeight);
 
-	//’¸“_À•W‚Ìİ’è
+	//é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 	CObject2D::SetVtxCIE_Gauge(m_pos, -m_fWidth / 2,
 		-m_fWidth / 2 + (m_fLength * 100), -m_fHeight / 2, m_fHeight / 2);
 
-	CObject2D::SetTexture(CTexture::TEXTURE_NONE);	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	CObject2D::SetTexture(CTexture::TEXTURE_NONE);	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 
 	//---------------------------
-	// ƒtƒŒ[ƒ€‚Ì¶¬
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç”Ÿæˆ
 	//---------------------------
 	m_pFream = CFream::Create(m_pos, m_fWidth + 5.0f, m_fHeight + 5.0f);
 
@@ -64,7 +64,7 @@ HRESULT CGauge::Init(D3DXVECTOR3 pos)
 }
 
 //==========================
-// I—¹
+// çµ‚äº†
 //==========================
 void CGauge::Uninit()
 {
@@ -72,18 +72,18 @@ void CGauge::Uninit()
 }
 
 //==========================
-// XV
+// æ›´æ–°
 //==========================
 void CGauge::Update()
 {
 	CObject2D::Update();
 
-	//HPŒ¸­‚Ìˆ—
+	//HPæ¸›å°‘æ™‚ã®å‡¦ç†
 	SubHP();
 }
 
 //==========================
-// •`‰æ
+// æç”»
 //==========================
 void CGauge::Draw()
 {
@@ -91,34 +91,34 @@ void CGauge::Draw()
 }
 
 //===========================
-// HPŒ¸­‚Ìˆ—
+// HPæ¸›å°‘æ™‚ã®å‡¦ç†
 //===========================
 bool CGauge::SubHP()
 {
 	//-------------------------
-	// ’¸“_À•W‚Ìİ’è
+	// é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 	//-------------------------
 	if (m_fRemLife >= 1)
-	{//c‚è‘Ì—Í(%)‚ª‚ ‚é‚È‚ç
-		//‚»‚Ì‘Ì—Í•ª‚ÌÀ•W‚ğİ’è
+	{//æ®‹ã‚Šä½“åŠ›(%)ãŒã‚ã‚‹ãªã‚‰
+		//ãã®ä½“åŠ›åˆ†ã®åº§æ¨™ã‚’è¨­å®š
 		CObject2D::SetVtxCIE_Gauge(m_pos, -m_fWidth / 2,
 			-m_fWidth / 2 + (m_fLength * m_fRemLife), -m_fHeight / 2, m_fHeight / 2);
 	}
 	else if (m_fRemLife == 0 && m_fLife > 0)
-	{//c‚è‘Ì—Í‚ª0% ‚©‚Â ‘Ì—Í‚ª0‚¶‚á‚È‚¢‚È‚ç
-		//1%•ª‚ÌƒQ[ƒW‚ğˆÛ
+	{//æ®‹ã‚Šä½“åŠ›ãŒ0% ã‹ã¤ ä½“åŠ›ãŒ0ã˜ã‚ƒãªã„ãªã‚‰
+		//1%åˆ†ã®ã‚²ãƒ¼ã‚¸ã‚’ç¶­æŒ
 		CObject2D::SetVtxCIE_Gauge(m_pos, -m_fWidth / 2,
 			-m_fWidth / 2 + m_fLength, -m_fHeight / 2, m_fHeight / 2);
 	}
 	else if (m_fRemLife <= 0 && m_fLife <= 0)
-	{//HP‚ª0‚É‚È‚Á‚½ ‚©‚Â ‘Ì—Í‚ª‚È‚©‚Á‚½‚ç
-		//ƒtƒŒ[ƒ€‚ÌÁ‹
+	{//HPãŒ0ã«ãªã£ãŸ ã‹ã¤ ä½“åŠ›ãŒãªã‹ã£ãŸã‚‰
+		//ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ¶ˆå»
 		if (m_pFream != nullptr)
-		{//null‚¶‚á‚È‚¢‚È‚ç
+		{//nullã˜ã‚ƒãªã„ãªã‚‰
 			m_pFream->Uninit();
 		}
 
-		//I—¹ˆ—
+		//çµ‚äº†å‡¦ç†
 		Uninit();
 		return true;
 	}
@@ -127,7 +127,7 @@ bool CGauge::SubHP()
 }
 
 //===========================
-// HP‚Ìİ’è
+// HPã®è¨­å®š
 //===========================
 void CGauge::SetLife(float fLife, float fRemLife)
 {

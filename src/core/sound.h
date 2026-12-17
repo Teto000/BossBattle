@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒTƒEƒ“ƒhƒwƒbƒ_[
+// ã‚µã‚¦ãƒ³ãƒ‰ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,52 +9,52 @@
 #define _SOUND_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "dx9_compat/xaudio2.h"
 
 //================================
-// ƒTƒEƒ“ƒhƒNƒ‰ƒX‚Ì’è‹`
+// ã‚µã‚¦ãƒ³ãƒ‰ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CSound
 {
 public:
 	//*****************************************************************************
-	// ƒpƒ‰ƒ[ƒ^\‘¢‘Ì’è‹`
+	// ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿æ§‹é€ ä½“å®šç¾©
 	//*****************************************************************************
 	typedef struct
 	{
-		char *pFilename;	// ƒtƒ@ƒCƒ‹–¼
-		int nCntLoop;		// ƒ‹[ƒvƒJƒEƒ“ƒg
+		char *pFilename;	// ãƒ•ã‚¡ã‚¤ãƒ«å
+		int nCntLoop;		// ãƒ«ãƒ¼ãƒ—ã‚«ã‚¦ãƒ³ãƒˆ
 	} SOUNDPARAM;
 
 	//*****************************************************************************
-	// ƒTƒEƒ“ƒhƒtƒ@ƒCƒ‹
+	// ã‚µã‚¦ãƒ³ãƒ‰ãƒ•ã‚¡ã‚¤ãƒ«
 	//*****************************************************************************
 	typedef enum
 	{
-		/* « BGM « */
-		SOUND_LABEL_TITLE = 0,		//ƒ^ƒCƒgƒ‹
-		SOUND_LABEL_GAME,			//ƒQ[ƒ€
-		SOUND_LABEL_RESULT,			//ƒŠƒUƒ‹ƒg
+		/* â†“ BGM â†“ */
+		SOUND_LABEL_TITLE = 0,		//ã‚¿ã‚¤ãƒˆãƒ«
+		SOUND_LABEL_GAME,			//ã‚²ãƒ¼ãƒ 
+		SOUND_LABEL_RESULT,			//ãƒªã‚¶ãƒ«ãƒˆ
 
-		/*« SE «*/
-		SOUND_LABEL_SE_BUTTOM,		//Œˆ’è
-		SOUND_LABEL_SE_SLASH,		//ŽaŒ‚
-		SOUND_LABEL_SE_HIT,			//UŒ‚–½’†
-		SOUND_LABEL_SE_CRITICAL,	//ƒNƒŠƒeƒBƒJƒ‹
-		SOUND_LABEL_SE_BREAK,		//ƒuƒŒƒCƒN
-		SOUND_LABEL_SE_EXPLOSION,	//”š”­
+		/*â†“ SE â†“*/
+		SOUND_LABEL_SE_BUTTOM,		//æ±ºå®š
+		SOUND_LABEL_SE_SLASH,		//æ–¬æ’ƒ
+		SOUND_LABEL_SE_HIT,			//æ”»æ’ƒå‘½ä¸­
+		SOUND_LABEL_SE_CRITICAL,	//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«
+		SOUND_LABEL_SE_BREAK,		//ãƒ–ãƒ¬ã‚¤ã‚¯
+		SOUND_LABEL_SE_EXPLOSION,	//çˆ†ç™º
 
 		SOUND_LABEL_MAX,
 	} SOUND_LABEL;
 
-	CSound();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CSound();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CSound();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CSound();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(HWND hWnd);
 	void Uninit(void);
@@ -68,13 +68,13 @@ public:
 
 private:
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static IXAudio2 *m_pXAudio2;									// XAudio2ƒIƒuƒWƒFƒNƒg‚Ö‚ÌƒCƒ“ƒ^[ƒtƒFƒCƒX
-	static IXAudio2MasteringVoice *m_pMasteringVoice;				// ƒ}ƒXƒ^[ƒ{ƒCƒX
-	static IXAudio2SourceVoice *m_apSourceVoice[SOUND_LABEL_MAX];	// ƒ\[ƒXƒ{ƒCƒX
-	static BYTE *m_apDataAudio[SOUND_LABEL_MAX];					// ƒI[ƒfƒBƒIƒf[ƒ^
-	static DWORD m_aSizeAudio[SOUND_LABEL_MAX];						// ƒI[ƒfƒBƒIƒf[ƒ^ƒTƒCƒY
+	static IXAudio2 *m_pXAudio2;									// XAudio2ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹
+	static IXAudio2MasteringVoice *m_pMasteringVoice;				// ãƒžã‚¹ã‚¿ãƒ¼ãƒœã‚¤ã‚¹
+	static IXAudio2SourceVoice *m_apSourceVoice[SOUND_LABEL_MAX];	// ã‚½ãƒ¼ã‚¹ãƒœã‚¤ã‚¹
+	static BYTE *m_apDataAudio[SOUND_LABEL_MAX];					// ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒ‡ãƒ¼ã‚¿
+	static DWORD m_aSizeAudio[SOUND_LABEL_MAX];						// ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚º
 };
 
 #endif // !_SOUND_H_

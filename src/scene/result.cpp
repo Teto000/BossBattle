@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒŠƒUƒ‹ƒg‚Ìˆ—
+// ãƒªã‚¶ãƒ«ãƒˆã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "result.h"
 #include "renderer.h"
@@ -20,7 +20,7 @@
 #include "ranking.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CResult::CResult()
 {
@@ -28,57 +28,57 @@ CResult::CResult()
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CResult::~CResult()
 {
-	m_pBg = nullptr;	//”wŒi
+	m_pBg = nullptr;	//èƒŒæ™¯
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CResult::Init()
 {
 	{
-		//”wŒi‚Ì¶¬
+		//èƒŒæ™¯ã®ç”Ÿæˆ
 		D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 		m_pBg = CBg::Create(pos, CBg::BGTYPE_RESULT);
 	}
 
-	//BGM‚ÌÄ¶
+	//BGMã®å†ç”Ÿ
 	CSound::PlaySound(CSound::SOUND_LABEL_RESULT);
 
-	//ƒ‰ƒ“ƒLƒ“ƒO‚Ì¶¬
+	//ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®ç”Ÿæˆ
 	m_pRanking = CRanking::Create();
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CResult::Uninit()
 {
-	//BGM‚Ì’â~
+	//BGMã®åœæ­¢
 	CSound::StopSound();
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CResult::Update()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-	//‰æ–Ê‘JˆÚ
+	//ç”»é¢é·ç§»
 	if (CInputKeyboard::AllTrigger() || joypad->AllTrigger())
 	{
-		//ƒQ[ƒ€‰æ–Ê‚ÉˆÚs
+		//ã‚²ãƒ¼ãƒ ç”»é¢ã«ç§»è¡Œ
 		CMode::GetFade()->SetFade(CMode::MODE_TITLE);
 
-		//SE‚ÌÄ¶
+		//SEã®å†ç”Ÿ
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_BUTTOM);
 	}
 }

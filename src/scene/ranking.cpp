@@ -1,13 +1,13 @@
 //===================================================
 //
-// ƒ^ƒCƒ}[ˆ—
+// ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include <string>
 #include <vector>
@@ -20,25 +20,25 @@
 #include "input_keyboard.h"
 
 //----------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //----------------------
-int CRanking::m_nTime = 0;	//ŠÔ
+int CRanking::m_nTime = 0;	//æ™‚é–“
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CRanking::CRanking() : CObject(1)
 {
-	m_nRankUpdate = 0;		//XVƒ‰ƒ“ƒNNo.
+	m_nRankUpdate = 0;		//æ›´æ–°ãƒ©ãƒ³ã‚¯No.
 
 	for (int i = 0; i < nMaxRanking; i++)
 	{
-		m_pTime[i];	//ŠÔ
+		m_pTime[i];	//æ™‚é–“
 	}
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CRanking::~CRanking()
 {
@@ -46,7 +46,7 @@ CRanking::~CRanking()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CRanking::Init(D3DXVECTOR3 pos)
 {
@@ -56,15 +56,15 @@ HRESULT CRanking::Init(D3DXVECTOR3 pos)
 		m_pTime[i] = CTime::Create(pos);
 	}
 
-	Load();		//“Ç‚İ‚İ
-	Ranking();	//•À‚Ñ‘Ö‚¦
-	Save();		//‘‚«‚İ
+	Load();		//èª­ã¿è¾¼ã¿
+	Ranking();	//ä¸¦ã³æ›¿ãˆ
+	Save();		//æ›¸ãè¾¼ã¿
 
 	return S_OK;
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CRanking::Uninit()
 {
@@ -75,7 +75,7 @@ void CRanking::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CRanking::Update()
 {
@@ -85,34 +85,34 @@ void CRanking::Update()
 	}
 
 	//-------------------------------
-	// ¡‰ñ‚ÌƒXƒRƒA‚ğÔ‚­‚·‚é
+	// ä»Šå›ã®ã‚¹ã‚³ã‚¢ã‚’èµ¤ãã™ã‚‹
 	//-------------------------------
 	if (CGame::GetDeathEnemy())
-	{//“G‚ª€‚ñ‚Å‚½‚ç
+	{//æ•µãŒæ­»ã‚“ã§ãŸã‚‰
 		if (m_nTime != m_nRankUpdate)
-		{//¡‰ñ‚Ìƒ^ƒCƒ€‚ªƒ‰ƒ“ƒLƒ“ƒO‚Ì”’l‚Æ“¯‚¶‚È‚ç
+		{//ä»Šå›ã®ã‚¿ã‚¤ãƒ ãŒãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®æ•°å€¤ã¨åŒã˜ãªã‚‰
 			if (m_nRankUpdate != -1)
-			{//ƒ‰ƒ“ƒLƒ“ƒOŠO‚¶‚á‚È‚©‚Á‚½‚ç
+			{//ãƒ©ãƒ³ã‚­ãƒ³ã‚°å¤–ã˜ã‚ƒãªã‹ã£ãŸã‚‰
 				m_pTime[m_nRankUpdate]->SetColor(D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f));
 			}
 		}
 	}
 
 #ifdef _DEBUG
-	//ƒ‰ƒ“ƒLƒ“ƒO‚Ì‰Šú‰»
+	//ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®åˆæœŸåŒ–
 	if (CInputKeyboard::Trigger(DIK_1))
 	{
 		for (int i = 0; i < nMaxRanking; i++)
 		{
 			m_pTime[i]->SetTime(999);
-			Save();		//‘‚«‚İ
+			Save();		//æ›¸ãè¾¼ã¿
 		}
 	}
 #endif // _DEBUG
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CRanking::Draw()
 {
@@ -123,21 +123,21 @@ void CRanking::Draw()
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uAƒRƒ“ƒ{”
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€ã‚³ãƒ³ãƒœæ•°
 //=======================
 CRanking *CRanking::Create()
 {
 	CRanking *pRanking = nullptr;
 
 	//----------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pRanking = new CRanking;	//¶¬
+	pRanking = new CRanking;	//ç”Ÿæˆ
 
 	if (pRanking != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//‰Šú‰»
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//åˆæœŸåŒ–
 		pRanking->Init(D3DXVECTOR3(0.0f,0.0f,0.0f));
 	}
 
@@ -145,18 +145,18 @@ CRanking *CRanking::Create()
 }
 
 //=========================================
-// ‘‚«‚İ
+// æ›¸ãè¾¼ã¿
 //=========================================
 void CRanking::Save()
 {
-	FILE*fp = fopen("data/TEXT/Ranking.txt", "w");	//ƒtƒ@ƒCƒ‹“Ç‚İ‚İ
-	const int lenLine = 1024;							//1’PŒê‚ÌÅ‘å”
+	FILE*fp = fopen("data/TEXT/Ranking.txt", "w");	//ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
+	const int lenLine = 1024;							//1å˜èªã®æœ€å¤§æ•°
 
 	if (fp != nullptr)
 	{
 		for (int i = 0; i < nMaxRanking; i++)
 		{
-			fprintf(fp, "%d\n", m_pTime[i]->GetTime());	//“Ç‚İ‚ñ‚¾•¶š‚²‚Æ‚Éİ’è‚·‚é
+			fprintf(fp, "%d\n", m_pTime[i]->GetTime());	//èª­ã¿è¾¼ã‚“ã æ–‡å­—ã”ã¨ã«è¨­å®šã™ã‚‹
 		}
 
 		fclose(fp);
@@ -164,19 +164,19 @@ void CRanking::Save()
 }
 
 //=========================================
-// “Ç‚İ‚İ
+// èª­ã¿è¾¼ã¿
 //=========================================
 void CRanking::Load()
 {
-	FILE*fp = fopen("data/TEXT/Ranking.txt", "r");	//ƒtƒ@ƒCƒ‹“Ç‚İ‚İ
-	const int lenLine = 1024;							//1’PŒê‚ÌÅ‘å”
-	int nScore = 0;										//“Ç‚İ‚İ—p‚Ì•¶š—ñ
+	FILE*fp = fopen("data/TEXT/Ranking.txt", "r");	//ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
+	const int lenLine = 1024;							//1å˜èªã®æœ€å¤§æ•°
+	int nScore = 0;										//èª­ã¿è¾¼ã¿ç”¨ã®æ–‡å­—åˆ—
 
 	if (fp != nullptr)
 	{
 		for (int i = 0; i < nMaxRanking; i++)
 		{
-			fscanf(fp, "%d", &nScore);	//“Ç‚İ‚ñ‚¾•¶š‚²‚Æ‚Éİ’è‚·‚é
+			fscanf(fp, "%d", &nScore);	//èª­ã¿è¾¼ã‚“ã æ–‡å­—ã”ã¨ã«è¨­å®šã™ã‚‹
 			m_pTime[i]->SetTime(nScore);
 		}
 
@@ -185,21 +185,21 @@ void CRanking::Load()
 }
 
 //=========================================
-// ƒ‰ƒ“ƒLƒ“ƒO‚Ì•À‚Ñ‘Ö‚¦
+// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®ä¸¦ã³æ›¿ãˆ
 //=========================================
 void CRanking::Ranking()
 {
 	if (!CGame::GetDeathEnemy())
-	{//“G‚ª€‚ñ‚Å‚¢‚È‚©‚Á‚½‚ç
+	{//æ•µãŒæ­»ã‚“ã§ã„ãªã‹ã£ãŸã‚‰
 		return;
 	}
 
 	m_nRankUpdate = -1;
 	if (m_nTime <= m_pTime[nMaxRanking - 1]->GetTime())
-	{//”äŠr
+	{//æ¯”è¼ƒ
 		m_pTime[nMaxRanking - 1]->SetTime(m_nTime);
 
-		//¸‡‚É•À‚Ñ•Ï‚¦‚é
+		//æ˜‡é †ã«ä¸¦ã³å¤‰ãˆã‚‹
 		std::vector<int> rank = { m_pTime[0]->GetTime()
 								, m_pTime[1]->GetTime()
 								, m_pTime[2]->GetTime()
@@ -209,7 +209,7 @@ void CRanking::Ranking()
 		std::sort(rank.begin(), rank.end());
 
 		for (int i = 0; i < nMaxRanking; i++)
-		{//•À‚Ñ•Ï‚¦‚½‚â‚Â‚ğ‘ã“ü
+		{//ä¸¦ã³å¤‰ãˆãŸã‚„ã¤ã‚’ä»£å…¥
 			m_pTime[i]->SetTime(rank[i]);
 
 			if (m_nTime == rank[i])

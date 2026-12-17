@@ -1,12 +1,12 @@
 //==============================================
 //
-// ƒoƒŒƒbƒg‚Ìˆ—
+// ãƒãƒ¬ãƒƒãƒˆã®å‡¦ç†
 // Author : Sato Teruto
 //
 //==============================================
 
 //----------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------------
 #include "bullet.h"
 #include "application.h"
@@ -18,19 +18,19 @@
 #include "sound.h"
 
 //====================================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //====================================
 CBullet::CBullet() : CBillBoard(0)
 {
 }
 CBullet::CBullet(int nPriority) : CBillBoard(nPriority)
 {
-	nLife = 0;	//õ–½
-	m_pDamage = nullptr;	//ƒ_ƒ[ƒW
+	nLife = 0;	//å¯¿å‘½
+	m_pDamage = nullptr;	//ãƒ€ãƒ¡ãƒ¼ã‚¸
 }
 
 //====================================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //====================================
 CBullet::~CBullet()
 {
@@ -38,11 +38,11 @@ CBullet::~CBullet()
 }
 
 //====================================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //====================================
 HRESULT CBullet::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	nLife = 100;
 	m_fWidth = 50.0f;
 	m_fHeight = 50.0f;
@@ -59,7 +59,7 @@ HRESULT CBullet::Init(D3DXVECTOR3 pos)
 }
 
 //====================================
-// I—¹
+// çµ‚äº†
 //====================================
 void CBullet::Uninit()
 {
@@ -67,36 +67,36 @@ void CBullet::Uninit()
 }
 
 //====================================
-// XV
+// æ›´æ–°
 //====================================
 void CBullet::Update()
 {
 	CBillBoard::Update();
 
 	//------------------------------
-	// “G‚ÉŒü‚©‚Á‚ÄˆÚ“®
+	// æ•µã«å‘ã‹ã£ã¦ç§»å‹•
 	//------------------------------
-	//“G‚ÌˆÊ’u‚ğæ“¾
+	//æ•µã®ä½ç½®ã‚’å–å¾—
 	D3DXVECTOR3 enemyPos = CGame::GetEnemy()->GetPosition();
 	enemyPos.y += 200.0f;
 
-	//ƒxƒNƒgƒ‹‚ğ‹‚ß‚é
+	//ãƒ™ã‚¯ãƒˆãƒ«ã‚’æ±‚ã‚ã‚‹
 	D3DXVECTOR3 vec(enemyPos - m_pos);
 
-	//ƒxƒNƒgƒ‹‚Ì³‹K‰»
+	//ãƒ™ã‚¯ãƒˆãƒ«ã®æ­£è¦åŒ–
 	D3DXVec3Normalize(&vec, &vec);
 
-	//ƒvƒŒƒCƒ„[‚ÉŒü‚©‚Á‚ÄˆÚ“®
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å‘ã‹ã£ã¦ç§»å‹•
 	m_move = vec * 10.0f;
 	m_pos += m_move;
 
 	//------------------------------
-	// “G‚Æ‚Ì“–‚½‚è”»’è
+	// æ•µã¨ã®å½“ãŸã‚Šåˆ¤å®š
 	//------------------------------
-	//“G‚Ì‘å‚«‚³‚Ìæ“¾
+	//æ•µã®å¤§ãã•ã®å–å¾—
 	D3DXVECTOR3 enemySize = CGame::GetEnemy()->GetSize();
 
-	//“G‚Ì’[‚Ìİ’è
+	//æ•µã®ç«¯ã®è¨­å®š
 	float fLeft = enemyPos.x - enemySize.x;
 	float fRight = enemyPos.x + enemySize.x;
 	float fTop = enemyPos.y + enemySize.y;
@@ -105,12 +105,12 @@ void CBullet::Update()
 	float fBack = enemyPos.z + enemySize.z;
 
 	//--------------------------------
-	// ƒvƒŒƒCƒ„[‚Æ‚Ì“–‚½‚è”»’è
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã®å½“ãŸã‚Šåˆ¤å®š
 	//--------------------------------
-	float fRange = 30.0f;	//“–‚½‚è”»’è‚Ì”ÍˆÍ
-	int nDamage = rand() % 3 + 1;		//ƒ_ƒ[ƒW”
+	float fRange = 30.0f;	//å½“ãŸã‚Šåˆ¤å®šã®ç¯„å›²
+	int nDamage = rand() % 3 + 1;		//ãƒ€ãƒ¡ãƒ¼ã‚¸æ•°
 	
-	//ƒ_ƒ[ƒW‚Ì•\¦ˆÊ’u‚ğƒ‰ƒ“ƒ_ƒ€‚Éİ’è
+	//ãƒ€ãƒ¡ãƒ¼ã‚¸ã®è¡¨ç¤ºä½ç½®ã‚’ãƒ©ãƒ³ãƒ€ãƒ ã«è¨­å®š
 	int nWidth = 50;
 	int nRandX = rand() % nWidth - (nWidth / 2);
 	int nRandY = rand() % nWidth - (nWidth / 2);
@@ -124,14 +124,14 @@ void CBullet::Update()
 		&& m_pos.y - fRange <= fTop
 		&& m_pos.z + fRange >= fFront
 		&& m_pos.z - fRange <= fBack)
-	{//ƒvƒŒƒCƒ„[‚ª”ÍˆÍ“à‚É“ü‚Á‚½‚ç
-		CGame::GetEnemy()->SubGauge((float)nDamage, CEnemy::GAUGE_HP);	//“G‚Ì‘Ì—Í‚ÌŒ¸­
-		CGame::GetPlayer()->AddCombo(1);	//ƒRƒ“ƒ{‚Ì‰ÁZ
+	{//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒç¯„å›²å†…ã«å…¥ã£ãŸã‚‰
+		CGame::GetEnemy()->SubGauge((float)nDamage, CEnemy::GAUGE_HP);	//æ•µã®ä½“åŠ›ã®æ¸›å°‘
+		CGame::GetPlayer()->AddCombo(1);	//ã‚³ãƒ³ãƒœã®åŠ ç®—
 
-		//ƒ_ƒ[ƒW”
+		//ãƒ€ãƒ¡ãƒ¼ã‚¸æ•°
 		m_pDamage = CDamage::Create(damagePos, nDamage, CDamage::DAMAGE_TYPE_NONE);
 
-		//SE‚ÌÄ¶
+		//SEã®å†ç”Ÿ
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_HIT);
 
 		Uninit();
@@ -139,41 +139,41 @@ void CBullet::Update()
 	}
 
 	//------------------------------
-	// ’e‚ªÁ‚¦‚éˆ—
+	// å¼¾ãŒæ¶ˆãˆã‚‹å‡¦ç†
 	//------------------------------
 	nLife--;
 
 	if (nLife <= 0)
-	{//õ–½‚ªs‚«‚½‚ç
+	{//å¯¿å‘½ãŒå°½ããŸã‚‰
 		Uninit();
 		return;
 	}
 }
 
 //====================================
-// •`‰æ
+// æç”»
 //====================================
 void CBullet::Draw()
 {
-	//ƒIƒuƒWƒFƒNƒg‚Ì•`‰æ
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æç”»
 	CBillBoard::Draw();
 }
 
 //====================================
-// ¶¬
+// ç”Ÿæˆ
 //====================================
 CBullet* CBullet::Create(D3DXVECTOR3 pos)
 {
 	CBullet *pBullet = nullptr;
 
 	//----------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pBullet = new CBullet;	//¶¬
+	pBullet = new CBullet;	//ç”Ÿæˆ
 
 	if (pBullet != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//‰Šú‰»
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//åˆæœŸåŒ–
 		pBullet->Init(D3DXVECTOR3(pos));
 	}
 

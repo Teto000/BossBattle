@@ -1,28 +1,28 @@
 //===================================================
 //
-// ‹OÕƒwƒbƒ_[
+// è»Œè·¡ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _ORBIT_H_
-#define _ORBIT_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _ORBIT_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object.h"
 
 //--------------------------------
-// Œ•‚Ì‹OÕƒNƒ‰ƒX
+// å‰£ã®è»Œè·¡ã‚¯ãƒ©ã‚¹
 //--------------------------------
 class COrbit : public CObject
 {
 public:
-	COrbit();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~COrbit();	//ƒfƒXƒgƒ‰ƒNƒ^
+	COrbit();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~COrbit();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -30,41 +30,41 @@ public:
 	void Draw() override;
 
 	//------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//------------------
-	void SetMtxParent(D3DXMATRIX pMtx) { m_pMtxParent = pMtx; };	//e‚Ìƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
-	void SetOffset(D3DXVECTOR3 offset) { m_offsetPos = offset; }	//ƒIƒtƒZƒbƒgÀ•W‚Ìİ’è
-	void SetColor(D3DXCOLOR col);			//F‚Ìİ’è
+	void SetMtxParent(D3DXMATRIX pMtx) { m_pMtxParent = pMtx; };	//è¦ªã®ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
+	void SetOffset(D3DXVECTOR3 offset) { m_offsetPos = offset; }	//ã‚ªãƒ•ã‚»ãƒƒãƒˆåº§æ¨™ã®è¨­å®š
+	void SetColor(D3DXCOLOR col);			//è‰²ã®è¨­å®š
 
 	//------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//------------------
-	D3DXVECTOR3 GetPosition() override { return m_offsetPos; }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; }					//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; }					//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return m_offsetPos; }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; }					//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; }					//é«˜ã•ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static COrbit* Create(D3DXVECTOR3 offset, D3DXMATRIX mtx);
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxVtx = 2048;	//’¸“_‚ÌÅ‘å”
+	static const int nMaxVtx = 2048;	//é ‚ç‚¹ã®æœ€å¤§æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_offsetPos;			//ƒIƒtƒZƒbƒgÀ•W
-	D3DXVECTOR3 m_worldPos;				//ƒ[ƒ‹ƒhÀ•W
-	D3DXMATRIX	m_mtxWorld;				//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
-	D3DXMATRIX m_pMtxParent;			//‹OÕ‚Ìeƒ‚ƒfƒ‹‚Ìƒ}ƒgƒŠƒbƒNƒX
-	D3DXCOLOR m_initCol;				//F‚Ì‰Šú’l
-	int m_nNumVtx;						//’¸“_”
+	D3DXVECTOR3 m_offsetPos;			//ã‚ªãƒ•ã‚»ãƒƒãƒˆåº§æ¨™
+	D3DXVECTOR3 m_worldPos;				//ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™
+	D3DXMATRIX	m_mtxWorld;				//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
+	D3DXMATRIX m_pMtxParent;			//è»Œè·¡ã®è¦ªãƒ¢ãƒ‡ãƒ«ã®ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
+	D3DXCOLOR m_initCol;				//è‰²ã®åˆæœŸå€¤
+	int m_nNumVtx;						//é ‚ç‚¹æ•°
 
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 };
 
 #endif

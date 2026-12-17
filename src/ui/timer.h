@@ -1,34 +1,34 @@
 //===================================================
 //
-// ƒ^ƒCƒ}[ƒwƒbƒ_[
+// ã‚¿ã‚¤ãƒãƒ¼ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 #ifndef _CTIME_CLASS_H_
-#define _CTIME_CLASS_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _CTIME_CLASS_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object.h"
 
 //-------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //-------------------------------
-class CNumber;	//”’l
+class CNumber;	//æ•°å€¤
 
 //================================
-// ƒ^ƒCƒ}[ƒNƒ‰ƒX
+// ã‚¿ã‚¤ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 //================================
 class CTime : CObject
 {
 public:
-	CTime();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CTime();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CTime();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CTime();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos);
 	void Uninit();
@@ -36,43 +36,43 @@ public:
 	void Draw();
 
 	//----------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//----------------
-	void SetTime(int nTime);		//ŠÔ‚Ìİ’è
-	void SetColor(D3DXCOLOR col);	//F‚Ìİ’è
+	void SetTime(int nTime);		//æ™‚é–“ã®è¨­å®š
+	void SetColor(D3DXCOLOR col);	//è‰²ã®è¨­å®š
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; }				//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; }				//‚‚³‚Ìæ“¾
-	int GetTime() { return m_nTime; }		//ŠÔ‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; }				//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; }				//é«˜ã•ã®å–å¾—
+	int GetTime() { return m_nTime; }		//æ™‚é–“ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CTime* Create(D3DXVECTOR3 pos);
 
 private:
-	void SetNumber();			//”’l‚Ìİ’è
+	void SetNumber();			//æ•°å€¤ã®è¨­å®š
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxDigits = 3;	//Å‘åŒ…”
+	static const int nMaxDigits = 3;	//æœ€å¤§æ¡æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_pos;				//ˆÊ’u
-	D3DXVECTOR3 m_numberPos;		//”š‚ÌˆÊ’u
-	int m_nTime;					//ŠÔ
-	int m_nCntFream;				//ƒtƒŒ[ƒ€”‚ÌƒJƒEƒ“ƒg
-	int m_aPosTexU[nMaxDigits];		//¡‚ÌŒ…‚Ì”’l
-	float fInterval;				//”’l‚ÌŠÔŠu
-	CNumber* m_pNumber[nMaxDigits];	//”’l
+	D3DXVECTOR3 m_pos;				//ä½ç½®
+	D3DXVECTOR3 m_numberPos;		//æ•°å­—ã®ä½ç½®
+	int m_nTime;					//æ™‚é–“
+	int m_nCntFream;				//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã®ã‚«ã‚¦ãƒ³ãƒˆ
+	int m_aPosTexU[nMaxDigits];		//ä»Šã®æ¡ã®æ•°å€¤
+	float fInterval;				//æ•°å€¤ã®é–“éš”
+	CNumber* m_pNumber[nMaxDigits];	//æ•°å€¤
 };
 
 #endif

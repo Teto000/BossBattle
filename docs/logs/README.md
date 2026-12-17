@@ -12,3 +12,4 @@
 | 2026-12-16 | プレイヤー攻撃モーション3種の改良 | #7 | `player.txt` の通常攻撃1・2・回転切りに溜め・加速・減速・硬直を付け、1段→2段→回転で威力が上がって見えるよう総フレーム数と COLLISION も調整。攻撃終了時は待機へ10フレーム補間。Web 版の Makefile(`make web` / `serve` / `run`)も追加 | [20261216-player-attack-motion.md](20261216-player-attack-motion.md) |
 | 2026-12-16 | 未使用コードの削除 | #8 | 未使用の関数・インライン・メンバー変数・enum・コメントアウトコード・`data/mqo/*.mqo` を削除。数値がずれる enum や表と対応する値は残した | [20261216-remove-unused-code.md](20261216-remove-unused-code.md) |
 | 2026-12-17 | リニューアル計画の追加 | #9 | 改修の前提・順番・方式を `docs/renewal-plan.md` にまとめ、`CLAUDE.md` から参照 | [20261217-renewal-plan.md](20261217-renewal-plan.md) |
+| 2026-12-17 | ソースの UTF-8 化 | #10 | CP932 の106ファイルを UTF-8 へ変換し、`.vcxproj` に `/utf-8` を追加 | [20261217-utf8-source.md](20261217-utf8-source.md) |

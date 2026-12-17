@@ -1,6 +1,6 @@
 //===================================================
 //
-// Direct3D9ŒİŠ·ƒwƒbƒ_[(SDK”ñˆË‘¶E•`‰æó‘Ô‚ğ•Û‚µAD3D9HooksŒo—R‚Å•`‰æ‚·‚é)
+// Direct3D9äº’æ›ãƒ˜ãƒƒãƒ€ãƒ¼(SDKéä¾å­˜ãƒ»æç”»çŠ¶æ…‹ã‚’ä¿æŒã—ã€D3D9HooksçµŒç”±ã§æç”»ã™ã‚‹)
 // Author : Claude Code
 //
 //===================================================
@@ -11,14 +11,14 @@
 #include "win32.h"
 
 //=======================================
-// F(0xAARRGGBB)‚ÌŒ^‚Æ‘g‚İ—§‚Äƒ}ƒNƒ
+// è‰²(0xAARRGGBB)ã®å‹ã¨çµ„ã¿ç«‹ã¦ãƒã‚¯ãƒ­
 //=======================================
 typedef DWORD D3DCOLOR;
 #define D3DCOLOR_ARGB(a, r, g, b) ((D3DCOLOR)((((a) & 0xffu) << 24) | (((r) & 0xff) << 16) | (((g) & 0xff) << 8) | ((b) & 0xff)))
 #define D3DCOLOR_RGBA(r, g, b, a) D3DCOLOR_ARGB(a, r, g, b)
 
 //=======================================
-// F(float4¬•ªBƒ}ƒeƒŠƒAƒ‹Eƒ‰ƒCƒg‚ÌFƒƒ“ƒo)
+// è‰²(float4æˆåˆ†ã€‚ãƒãƒ†ãƒªã‚¢ãƒ«ãƒ»ãƒ©ã‚¤ãƒˆã®è‰²ãƒ¡ãƒ³ãƒ)
 //=======================================
 struct D3DCOLORVALUE
 {
@@ -26,7 +26,7 @@ struct D3DCOLORVALUE
 };
 
 //=======================================
-// 3ŸŒ³ƒxƒNƒgƒ‹(D3DXVECTOR3‚ÌŠî’êBƒ‰ƒCƒg‚Ì•ûŒüƒƒ“ƒo)
+// 3æ¬¡å…ƒãƒ™ã‚¯ãƒˆãƒ«(D3DXVECTOR3ã®åŸºåº•ã€‚ãƒ©ã‚¤ãƒˆã®æ–¹å‘ãƒ¡ãƒ³ãƒ)
 //=======================================
 struct D3DVECTOR
 {
@@ -34,7 +34,7 @@ struct D3DVECTOR
 };
 
 //=======================================
-// 4x4s—ñ(D3DXMATRIX‚ÌŠî’êBSetTransform‚É“n‚·Œ^)
+// 4x4è¡Œåˆ—(D3DXMATRIXã®åŸºåº•ã€‚SetTransformã«æ¸¡ã™å‹)
 //=======================================
 struct D3DMATRIX
 {
@@ -52,7 +52,7 @@ struct D3DMATRIX
 };
 
 //=======================================
-// ƒ}ƒeƒŠƒAƒ‹(SetMaterial‚É“n‚·F‚ÆŒõ‘ò)
+// ãƒãƒ†ãƒªã‚¢ãƒ«(SetMaterialã«æ¸¡ã™è‰²ã¨å…‰æ²¢)
 //=======================================
 struct D3DMATERIAL9
 {
@@ -61,7 +61,7 @@ struct D3DMATERIAL9
 };
 
 //=======================================
-// ’è”(Àg—p‚Ì‚İB’l‚ÍÀDX9 SDK‚Æ“¯‚¶)
+// å®šæ•°(å®Ÿä½¿ç”¨ã®ã¿ã€‚å€¤ã¯å®ŸDX9 SDKã¨åŒã˜)
 //=======================================
 #define D3D_SDK_VERSION 32
 #define D3DADAPTER_DEFAULT 0
@@ -111,7 +111,7 @@ enum D3DTEXTUREOP { D3DTOP_MODULATE = 4 };
 #define D3DTA_TEXTURE 0x00000002
 
 //=======================================
-// ƒ‰ƒCƒg(SetLight‚É“n‚·ŒõŒ¹‚Ìİ’è)
+// ãƒ©ã‚¤ãƒˆ(SetLightã«æ¸¡ã™å…‰æºã®è¨­å®š)
 //=======================================
 struct D3DLIGHT9
 {
@@ -122,7 +122,7 @@ struct D3DLIGHT9
 };
 
 //=======================================
-// ƒrƒ…[ƒ|[ƒg(•`‰æ—ÌˆæBƒƒ“ƒoéŒ¾‚Ì‚İ‚Åg—p)
+// ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆ(æç”»é ˜åŸŸã€‚ãƒ¡ãƒ³ãƒå®£è¨€ã®ã¿ã§ä½¿ç”¨)
 //=======================================
 struct D3DVIEWPORT9
 {
@@ -131,7 +131,7 @@ struct D3DVIEWPORT9
 };
 
 //=======================================
-// ‹éŒ`(Clear‚Ì‘ÎÛ—Ìˆæ)
+// çŸ©å½¢(Clearã®å¯¾è±¡é ˜åŸŸ)
 //=======================================
 struct D3DRECT
 {
@@ -139,7 +139,7 @@ struct D3DRECT
 };
 
 //=======================================
-// ƒfƒBƒXƒvƒŒƒCƒ‚[ƒh(GetAdapterDisplayMode‚ÌŒ‹‰Ê)
+// ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰(GetAdapterDisplayModeã®çµæœ)
 //=======================================
 struct D3DDISPLAYMODE
 {
@@ -148,7 +148,7 @@ struct D3DDISPLAYMODE
 };
 
 //=======================================
-// ƒfƒoƒCƒX¶¬ƒpƒ‰ƒ[ƒ^(CreateDevice‚É“n‚·İ’è)
+// ãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿(CreateDeviceã«æ¸¡ã™è¨­å®š)
 //=======================================
 struct D3DPRESENT_PARAMETERS
 {
@@ -165,7 +165,7 @@ struct D3DPRESENT_PARAMETERS
 };
 
 //=======================================
-// ƒeƒNƒXƒ`ƒƒ(CPU‘¤‚ÌRGBA8ƒsƒNƒZƒ‹‚ğ•ÛBGPU‚Ö‚Ì“]‘—‚Íƒvƒ‰ƒbƒgƒtƒH[ƒ€‘¤‚ª‰‰ñ•`‰æ‚És‚¤)
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£(CPUå´ã®RGBA8ãƒ”ã‚¯ã‚»ãƒ«ã‚’ä¿æŒã€‚GPUã¸ã®è»¢é€ã¯ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å´ãŒåˆå›æç”»æ™‚ã«è¡Œã†)
 //=======================================
 struct IDirect3DTexture9
 {
@@ -177,13 +177,13 @@ struct IDirect3DTexture9
 	unsigned long Release() { delete this; return 0; }
 
 	int width, height;
-	std::vector<unsigned char> pixels;	// RGBA8Bs‚Íã‚©‚ç‰º
-	mutable unsigned int glHandle = 0;	// ƒvƒ‰ƒbƒgƒtƒH[ƒ€‘¤‚ÌƒeƒNƒXƒ`ƒƒ”Ô†(0‚Í–¢“]‘—)
+	std::vector<unsigned char> pixels;	// RGBA8ã€‚è¡Œã¯ä¸Šã‹ã‚‰ä¸‹
+	mutable unsigned int glHandle = 0;	// ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å´ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ç•ªå·(0ã¯æœªè»¢é€)
 };
 typedef IDirect3DTexture9* LPDIRECT3DTEXTURE9;
 
 //=======================================
-// ’¸“_ƒoƒbƒtƒ@(Šm•Û‚µ‚½ƒƒ‚ƒŠ‚ğLock‚Å‚»‚Ì‚Ü‚Ü•Ô‚·)
+// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡(ç¢ºä¿ã—ãŸãƒ¡ãƒ¢ãƒªã‚’Lockã§ãã®ã¾ã¾è¿”ã™)
 //=======================================
 struct IDirect3DVertexBuffer9
 {
@@ -205,7 +205,7 @@ private:
 typedef IDirect3DVertexBuffer9* LPDIRECT3DVERTEXBUFFER9;
 
 //=======================================
-// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@(Šm•Û‚µ‚½ƒƒ‚ƒŠ‚ğLock‚Å‚»‚Ì‚Ü‚Ü•Ô‚·)
+// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡(ç¢ºä¿ã—ãŸãƒ¡ãƒ¢ãƒªã‚’Lockã§ãã®ã¾ã¾è¿”ã™)
 //=======================================
 struct IDirect3DIndexBuffer9
 {
@@ -227,7 +227,7 @@ private:
 typedef IDirect3DIndexBuffer9* LPDIRECT3DINDEXBUFFER9;
 
 //=======================================
-// •`‰æ1‰ñ•ª‚Ìî•ñ(DrawƒtƒbƒN‚É“n‚·B’¸“_EƒCƒ“ƒfƒbƒNƒX‚ÍƒfƒoƒCƒX‚ª•Û‚·‚éƒoƒbƒtƒ@‚ğw‚·)
+// æç”»1å›åˆ†ã®æƒ…å ±(Drawãƒ•ãƒƒã‚¯ã«æ¸¡ã™ã€‚é ‚ç‚¹ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã¯ãƒ‡ãƒã‚¤ã‚¹ãŒä¿æŒã™ã‚‹ãƒãƒƒãƒ•ã‚¡ã‚’æŒ‡ã™)
 //=======================================
 struct D3D9DrawCall
 {
@@ -235,35 +235,35 @@ struct D3D9DrawCall
 
 	D3DPRIMITIVETYPE type;
 	DWORD fvf;
-	const void* pVertices;	// ƒXƒgƒŠ[ƒ€æ“ª(ƒIƒtƒZƒbƒg‰ÁZÏ‚İ)
+	const void* pVertices;	// ã‚¹ãƒˆãƒªãƒ¼ãƒ å…ˆé ­(ã‚ªãƒ•ã‚»ãƒƒãƒˆåŠ ç®—æ¸ˆã¿)
 	UINT vertexBytes;
 	UINT stride;
-	const void* pIndices;	// 16bitB”ñƒCƒ“ƒfƒbƒNƒX•`‰æ‚Å‚Ínullptr
+	const void* pIndices;	// 16bitã€‚éã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æç”»ã§ã¯nullptr
 	UINT startIndex;
-	UINT startVertex;	// ”ñƒCƒ“ƒfƒbƒNƒX•`‰æ‚ÌŠJn’¸“_
+	UINT startVertex;	// éã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æç”»ã®é–‹å§‹é ‚ç‚¹
 	INT baseVertex;
 	UINT primCount;
 	D3DMATRIX world, view, proj;
 	DWORD zEnable, cullMode, alphaBlend, srcBlend, destBlend;
-	UINT width, height;	// ƒoƒbƒNƒoƒbƒtƒ@(XYZRHW‚ÌÀ•WŒn)
-	const IDirect3DTexture9* pTexture;	// ƒXƒe[ƒW0B–¢İ’è‚Ínullptr
-	DWORD minFilter, magFilter, addressU, addressV;	// ƒXƒe[ƒW0‚ÌƒTƒ“ƒvƒ‰[
+	UINT width, height;	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡(XYZRHWã®åº§æ¨™ç³»)
+	const IDirect3DTexture9* pTexture;	// ã‚¹ãƒ†ãƒ¼ã‚¸0ã€‚æœªè¨­å®šã¯nullptr
+	DWORD minFilter, magFilter, addressU, addressV;	// ã‚¹ãƒ†ãƒ¼ã‚¸0ã®ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 	DWORD alphaTest, alphaRef, alphaFunc;
 	D3DMATERIAL9 material;
 	DWORD lighting;	// D3DRS_LIGHTING
-	UINT numLights;	// —LŒø‚Èƒ‰ƒCƒg‚¾‚¯‚ğ‹l‚ß‚½”
-	D3DLIGHT9 lights[MAX_LIGHTS];	// •½sŒõ‚Ì‚İB•ûŒü‚Íƒ[ƒ‹ƒh‹óŠÔ
+	UINT numLights;	// æœ‰åŠ¹ãªãƒ©ã‚¤ãƒˆã ã‘ã‚’è©°ã‚ãŸæ•°
+	D3DLIGHT9 lights[MAX_LIGHTS];	// å¹³è¡Œå…‰ã®ã¿ã€‚æ–¹å‘ã¯ãƒ¯ãƒ¼ãƒ«ãƒ‰ç©ºé–“
 };
 
 //=======================================
-// ƒfƒoƒCƒX‚ÌƒtƒbƒN(ƒvƒ‰ƒbƒgƒtƒH[ƒ€‘¤‚ª·‚µ‚ŞB–¢İ’è‚È‚ç‰½‚à‚µ‚È‚¢)
+// ãƒ‡ãƒã‚¤ã‚¹ã®ãƒ•ãƒƒã‚¯(ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å´ãŒå·®ã—è¾¼ã‚€ã€‚æœªè¨­å®šãªã‚‰ä½•ã‚‚ã—ãªã„)
 //=======================================
 struct D3D9Hooks
 {
 	void (*Clear)(DWORD flags, D3DCOLOR color, float z);
 	void (*Present)();
 	void (*Draw)(const D3D9DrawCall& call);
-	bool (*DecodeImage)(const char* path, int& w, int& h, std::vector<unsigned char>& rgba);	// RGBA8‚ÖƒfƒR[ƒh
+	bool (*DecodeImage)(const char* path, int& w, int& h, std::vector<unsigned char>& rgba);	// RGBA8ã¸ãƒ‡ã‚³ãƒ¼ãƒ‰
 	void (*DeleteTexture)(unsigned int glHandle);
 
 	static D3D9Hooks& Get()
@@ -279,7 +279,7 @@ inline IDirect3DTexture9::~IDirect3DTexture9()
 }
 
 //=======================================
-// ƒfƒoƒCƒX(•`‰æó‘Ô‚ğ•Û‚µAD3D9Hooks‚Ö“n‚·BƒtƒbƒN–¢İ’è‚È‚ç‰½‚à‚µ‚È‚¢)
+// ãƒ‡ãƒã‚¤ã‚¹(æç”»çŠ¶æ…‹ã‚’ä¿æŒã—ã€D3D9Hooksã¸æ¸¡ã™ã€‚ãƒ•ãƒƒã‚¯æœªè¨­å®šãªã‚‰ä½•ã‚‚ã—ãªã„)
 //=======================================
 struct IDirect3DDevice9
 {
@@ -289,7 +289,7 @@ struct IDirect3DDevice9
 			for (int j = 0; j < 4; j++)
 				m_mtxWorld.m[i][j] = m_mtxView.m[i][j] = m_mtxProj.m[i][j] = (i == j) ? 1.0f : 0.0f;
 
-		// D3D9‚ÌŠù’è’l(g‚¤‚à‚Ì‚¾‚¯)
+		// D3D9ã®æ—¢å®šå€¤(ä½¿ã†ã‚‚ã®ã ã‘)
 		m_renderState[D3DRS_ZENABLE] = TRUE;
 		m_renderState[D3DRS_CULLMODE] = D3DCULL_CCW;
 		m_renderState[D3DRS_ALPHABLENDENABLE] = FALSE;
@@ -320,7 +320,7 @@ struct IDirect3DDevice9
 	}
 	HRESULT SetSamplerState(DWORD stage, D3DSAMPLERSTATETYPE type, DWORD value)
 	{
-		// ƒXƒe[ƒW0‚Ì‚İ•Û‚·‚é
+		// ã‚¹ãƒ†ãƒ¼ã‚¸0ã®ã¿ä¿æŒã™ã‚‹
 		if (stage == 0)
 		{
 			if (type == D3DSAMP_MINFILTER) m_minFilter = value;
@@ -408,7 +408,7 @@ struct IDirect3DDevice9
 	unsigned long Release() { delete this; return 0; }
 
 private:
-	// •`‰æƒtƒbƒN‚ª–¢İ’èA‚Ü‚½‚Íƒoƒbƒtƒ@–¢İ’èEprimCount0ˆÈ‰º‚Ì‚Æ‚«‚Ífalse
+	// æç”»ãƒ•ãƒƒã‚¯ãŒæœªè¨­å®šã€ã¾ãŸã¯ãƒãƒƒãƒ•ã‚¡æœªè¨­å®šãƒ»primCount0ä»¥ä¸‹ã®ã¨ãã¯false
 	bool BuildDrawCall(D3DPRIMITIVETYPE type, UINT primCount, D3D9DrawCall& call) const
 	{
 		if (!D3D9Hooks::Get().Draw || !m_pVB || static_cast<INT>(primCount) <= 0) return false;
@@ -447,13 +447,13 @@ private:
 		return true;
 	}
 
-	// ƒ[ƒ‹ƒhEƒrƒ…[EƒvƒƒWƒFƒNƒVƒ‡ƒ“ˆÈŠO‚Í•Û‘¶‚µ‚È‚¢
+	// ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒ»ãƒ“ãƒ¥ãƒ¼ãƒ»ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ä»¥å¤–ã¯ä¿å­˜ã—ãªã„
 	D3DMATRIX* Transform(D3DTRANSFORMSTATETYPE state)
 	{
 		return state == D3DTS_WORLD ? &m_mtxWorld : state == D3DTS_VIEW ? &m_mtxView : state == D3DTS_PROJECTION ? &m_mtxProj : nullptr;
 	}
 
-	static const unsigned RENDER_STATE_MAX = 256;	// D3DRENDERSTATETYPE‚ÌÅ‘å’l‚Í171
+	static const unsigned RENDER_STATE_MAX = 256;	// D3DRENDERSTATETYPEã®æœ€å¤§å€¤ã¯171
 
 	D3DMATRIX m_mtxWorld, m_mtxView, m_mtxProj;
 	D3DMATERIAL9 m_material = {};
@@ -466,13 +466,13 @@ private:
 	DWORD m_fvf = 0;
 	UINT m_width = 0, m_height = 0;
 	IDirect3DTexture9* m_pTexture = nullptr;
-	DWORD m_minFilter = D3DTEXF_POINT, m_magFilter = D3DTEXF_POINT;	// D3D9‚ÌŠù’è’l
+	DWORD m_minFilter = D3DTEXF_POINT, m_magFilter = D3DTEXF_POINT;	// D3D9ã®æ—¢å®šå€¤
 	DWORD m_addressU = D3DTADDRESS_WRAP, m_addressV = D3DTADDRESS_WRAP;
 };
 typedef IDirect3DDevice9* LPDIRECT3DDEVICE9;
 
 //=======================================
-// Direct3DƒIƒuƒWƒFƒNƒg(ƒfƒBƒXƒvƒŒƒCƒ‚[ƒhæ“¾‚ÆƒfƒoƒCƒX¶¬)
+// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰å–å¾—ã¨ãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆ)
 //=======================================
 struct IDirect3D9
 {
@@ -495,7 +495,7 @@ struct IDirect3D9
 typedef IDirect3D9* LPDIRECT3D9;
 
 //=======================================
-// Direct3DƒIƒuƒWƒFƒNƒg‚Ì¶¬
+// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆ
 //=======================================
 inline IDirect3D9* Direct3DCreate9(UINT) { return new IDirect3D9; }
 

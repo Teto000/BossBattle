@@ -1,6 +1,6 @@
 //===================================================
 //
-// DirectX9ŒİŠ·ƒwƒbƒ_[(SDK”ñˆË‘¶Eg‚¤Œ^‚ğ‡Ÿ’Ç‰ÁBD3D9–{‘Ì‚Íd3d9.h‚ÉˆË‘¶)
+// DirectX9äº’æ›ãƒ˜ãƒƒãƒ€ãƒ¼(SDKéä¾å­˜ãƒ»ä½¿ã†å‹ã‚’é †æ¬¡è¿½åŠ ã€‚D3D9æœ¬ä½“ã¯d3d9.hã«ä¾å­˜)
 // Author : Claude Code
 //
 //===================================================
@@ -18,11 +18,11 @@
 #include "xfile.h"
 
 //=======================================
-// 3ŸŒ³ƒxƒNƒgƒ‹(ˆÊ’uEŒü‚«EƒTƒCƒY)
+// 3æ¬¡å…ƒãƒ™ã‚¯ãƒˆãƒ«(ä½ç½®ãƒ»å‘ããƒ»ã‚µã‚¤ã‚º)
 //=======================================
 struct D3DXVECTOR3 : public D3DVECTOR
 {
-	D3DXVECTOR3() {}	//Àd3dx9‚Æ“¯‚¶‚­–¢‰Šú‰»
+	D3DXVECTOR3() {}	//å®Ÿd3dx9ã¨åŒã˜ãæœªåˆæœŸåŒ–
 	D3DXVECTOR3(FLOAT fx, FLOAT fy, FLOAT fz) { x = fx; y = fy; z = fz; }
 
 	D3DXVECTOR3& operator += (const D3DXVECTOR3& v) { x += v.x; y += v.y; z += v.z; return *this; }
@@ -45,13 +45,13 @@ struct D3DXVECTOR3 : public D3DVECTOR
 };
 
 //=======================================
-// ‰~ü—¦‚Æ“x‚©‚çƒ‰ƒWƒAƒ“‚Ö‚Ì•ÏŠ·(Šp“xŒvZ—p)
+// å††å‘¨ç‡ã¨åº¦ã‹ã‚‰ãƒ©ã‚¸ã‚¢ãƒ³ã¸ã®å¤‰æ›(è§’åº¦è¨ˆç®—ç”¨)
 //=======================================
 #define D3DX_PI (3.14159265358979323846f)
 #define D3DXToRadian(degree) ((degree) * (D3DX_PI / 180.0f))
 
 //=======================================
-// 2ŸŒ³ƒxƒNƒgƒ‹(ƒeƒNƒXƒ`ƒƒÀ•W)
+// 2æ¬¡å…ƒãƒ™ã‚¯ãƒˆãƒ«(ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™)
 //=======================================
 struct D3DXVECTOR2
 {
@@ -62,7 +62,7 @@ struct D3DXVECTOR2
 };
 
 //=======================================
-// 4ŸŒ³ƒxƒNƒgƒ‹(‰e—p‚Ìƒ‰ƒCƒg•ûŒü)
+// 4æ¬¡å…ƒãƒ™ã‚¯ãƒˆãƒ«(å½±ç”¨ã®ãƒ©ã‚¤ãƒˆæ–¹å‘)
 //=======================================
 struct D3DXVECTOR4
 {
@@ -74,7 +74,7 @@ struct D3DXVECTOR4
 };
 
 //=======================================
-// •½–Ê(ax + by + cz + d = 0A‰e‚Ì“Š‰e–Ê)
+// å¹³é¢(ax + by + cz + d = 0ã€å½±ã®æŠ•å½±é¢)
 //=======================================
 struct D3DXPLANE
 {
@@ -85,7 +85,7 @@ struct D3DXPLANE
 };
 
 //=======================================
-// 4x4s—ñ(ƒ[ƒ‹ƒhEƒrƒ…[EƒvƒƒWƒFƒNƒVƒ‡ƒ“BsƒxƒNƒgƒ‹Es—Dæ)
+// 4x4è¡Œåˆ—(ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒ»ãƒ“ãƒ¥ãƒ¼ãƒ»ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ã€‚è¡Œãƒ™ã‚¯ãƒˆãƒ«ãƒ»è¡Œå„ªå…ˆ)
 //=======================================
 struct D3DXMATRIX : public D3DMATRIX
 {
@@ -93,8 +93,8 @@ struct D3DXMATRIX : public D3DMATRIX
 };
 
 //=======================================
-// F(Še¬•ª0.0`1.0B0xAARRGGBB‚¨‚æ‚ÑD3DCOLORVALUE‚Æ‚Ì‘ŠŒİ•ÏŠ·‚ ‚è)
-// ÀSDK‚ÌDWORD•ÏŠ·‚Æ“¯“™‚Éunsigned int‚Åó‚¯“n‚·
+// è‰²(å„æˆåˆ†0.0ï½1.0ã€‚0xAARRGGBBãŠã‚ˆã³D3DCOLORVALUEã¨ã®ç›¸äº’å¤‰æ›ã‚ã‚Š)
+// å®ŸSDKã®DWORDå¤‰æ›ã¨åŒç­‰ã«unsigned intã§å—ã‘æ¸¡ã™
 //=======================================
 struct D3DXCOLOR
 {
@@ -115,7 +115,7 @@ private:
 };
 
 //=======================================
-// s—ñ‚Ì‰Šú‰»(’PˆÊs—ñ‚É‚·‚é)
+// è¡Œåˆ—ã®åˆæœŸåŒ–(å˜ä½è¡Œåˆ—ã«ã™ã‚‹)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixIdentity(D3DXMATRIX* pOut)
 {
@@ -126,7 +126,7 @@ inline D3DXMATRIX* D3DXMatrixIdentity(D3DXMATRIX* pOut)
 }
 
 //=======================================
-// s—ñ‚ÌæZ(ƒ[ƒ‹ƒhs—ñ‚Ì‡¬BpOut‚ª“ü—Í‚Æ“¯ˆê‚Å‚à‰Â)
+// è¡Œåˆ—ã®ä¹—ç®—(ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®åˆæˆã€‚pOutãŒå…¥åŠ›ã¨åŒä¸€ã§ã‚‚å¯)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixMultiply(D3DXMATRIX* pOut, const D3DXMATRIX* pM1, const D3DXMATRIX* pM2)
 {
@@ -140,7 +140,7 @@ inline D3DXMATRIX* D3DXMatrixMultiply(D3DXMATRIX* pOut, const D3DXMATRIX* pM1, c
 }
 
 //=======================================
-// •½sˆÚ“®s—ñ‚Ìì¬
+// å¹³è¡Œç§»å‹•è¡Œåˆ—ã®ä½œæˆ
 //=======================================
 inline D3DXMATRIX* D3DXMatrixTranslation(D3DXMATRIX* pOut, FLOAT x, FLOAT y, FLOAT z)
 {
@@ -150,7 +150,7 @@ inline D3DXMATRIX* D3DXMatrixTranslation(D3DXMATRIX* pOut, FLOAT x, FLOAT y, FLO
 }
 
 //=======================================
-// ‰ñ“]s—ñ‚Ìì¬(yExEz²‚Ì‡‚É‰ñ“])
+// å›è»¢è¡Œåˆ—ã®ä½œæˆ(yãƒ»xãƒ»zè»¸ã®é †ã«å›è»¢)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixRotationYawPitchRoll(D3DXMATRIX* pOut, FLOAT Yaw, FLOAT Pitch, FLOAT Roll)
 {
@@ -171,7 +171,7 @@ inline D3DXMATRIX* D3DXMatrixRotationYawPitchRoll(D3DXMATRIX* pOut, FLOAT Yaw, F
 }
 
 //=======================================
-// ƒxƒNƒgƒ‹‚Ì“àÏ
+// ãƒ™ã‚¯ãƒˆãƒ«ã®å†…ç©
 //=======================================
 inline FLOAT D3DXVec3Dot(const D3DXVECTOR3* pV1, const D3DXVECTOR3* pV2)
 {
@@ -179,7 +179,7 @@ inline FLOAT D3DXVec3Dot(const D3DXVECTOR3* pV1, const D3DXVECTOR3* pV2)
 }
 
 //=======================================
-// ƒxƒNƒgƒ‹‚ÌŠOÏ(¶èŒnBpOut‚ª“ü—Í‚Æ“¯ˆê‚Å‚à‰Â)
+// ãƒ™ã‚¯ãƒˆãƒ«ã®å¤–ç©(å·¦æ‰‹ç³»ã€‚pOutãŒå…¥åŠ›ã¨åŒä¸€ã§ã‚‚å¯)
 //=======================================
 inline D3DXVECTOR3* D3DXVec3Cross(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV1, const D3DXVECTOR3* pV2)
 {
@@ -191,7 +191,7 @@ inline D3DXVECTOR3* D3DXVec3Cross(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV1, con
 }
 
 //=======================================
-// ƒxƒNƒgƒ‹‚Ì³‹K‰»(’·‚³0‚Ì‚Æ‚«‚Í0ƒxƒNƒgƒ‹)
+// ãƒ™ã‚¯ãƒˆãƒ«ã®æ­£è¦åŒ–(é•·ã•0ã®ã¨ãã¯0ãƒ™ã‚¯ãƒˆãƒ«)
 //=======================================
 inline D3DXVECTOR3* D3DXVec3Normalize(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV)
 {
@@ -201,7 +201,7 @@ inline D3DXVECTOR3* D3DXVec3Normalize(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV)
 }
 
 //=======================================
-// À•W‚ğs—ñ‚Å•ÏŠ·(w‚ÅŠ„‚é)
+// åº§æ¨™ã‚’è¡Œåˆ—ã§å¤‰æ›(wã§å‰²ã‚‹)
 //=======================================
 inline D3DXVECTOR3* D3DXVec3TransformCoord(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV, const D3DXMATRIX* pM)
 {
@@ -214,7 +214,7 @@ inline D3DXVECTOR3* D3DXVec3TransformCoord(D3DXVECTOR3* pOut, const D3DXVECTOR3*
 }
 
 //=======================================
-// ƒrƒ…[s—ñ‚Ìì¬(ƒJƒƒ‰—pE¶èŒn)
+// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—ã®ä½œæˆ(ã‚«ãƒ¡ãƒ©ç”¨ãƒ»å·¦æ‰‹ç³»)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixLookAtLH(D3DXMATRIX* pOut, const D3DXVECTOR3* pEye, const D3DXVECTOR3* pAt, const D3DXVECTOR3* pUp)
 {
@@ -234,7 +234,7 @@ inline D3DXMATRIX* D3DXMatrixLookAtLH(D3DXMATRIX* pOut, const D3DXVECTOR3* pEye,
 }
 
 //=======================================
-// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ‚Ìì¬(“§‹“Š‰eE¶èŒnEz‚Í0`1)
+// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—ã®ä½œæˆ(é€è¦–æŠ•å½±ãƒ»å·¦æ‰‹ç³»ãƒ»zã¯0ï½1)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixPerspectiveFovLH(D3DXMATRIX* pOut, FLOAT fovY, FLOAT Aspect, FLOAT zn, FLOAT zf)
 {
@@ -251,7 +251,7 @@ inline D3DXMATRIX* D3DXMatrixPerspectiveFovLH(D3DXMATRIX* pOut, FLOAT fovY, FLOA
 }
 
 //=======================================
-// ‹ts—ñ‚Ìì¬(“ÁˆÙs—ñ‚È‚çNULL‚ğ•Ô‚·BpDeterminant‚ÍNULL‰Â)
+// é€†è¡Œåˆ—ã®ä½œæˆ(ç‰¹ç•°è¡Œåˆ—ãªã‚‰NULLã‚’è¿”ã™ã€‚pDeterminantã¯NULLå¯)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixInverse(D3DXMATRIX* pOut, FLOAT* pDeterminant, const D3DXMATRIX* pM)
 {
@@ -283,7 +283,7 @@ inline D3DXMATRIX* D3DXMatrixInverse(D3DXMATRIX* pOut, FLOAT* pDeterminant, cons
 }
 
 //=======================================
-// “_‚Æ–@ü‚©‚ç•½–Ê‚ğì¬
+// ç‚¹ã¨æ³•ç·šã‹ã‚‰å¹³é¢ã‚’ä½œæˆ
 //=======================================
 inline D3DXPLANE* D3DXPlaneFromPointNormal(D3DXPLANE* pOut, const D3DXVECTOR3* pPoint, const D3DXVECTOR3* pNormal)
 {
@@ -292,7 +292,7 @@ inline D3DXPLANE* D3DXPlaneFromPointNormal(D3DXPLANE* pOut, const D3DXVECTOR3* p
 }
 
 //=======================================
-// ‰es—ñ‚Ìì¬(•½–Ê‚É“Š‰eBLight.w = 0‚Å•½sŒõŒ¹)
+// å½±è¡Œåˆ—ã®ä½œæˆ(å¹³é¢ã«æŠ•å½±ã€‚Light.w = 0ã§å¹³è¡Œå…‰æº)
 //=======================================
 inline D3DXMATRIX* D3DXMatrixShadow(D3DXMATRIX* pOut, const D3DXVECTOR4* pLight, const D3DXPLANE* pPlane)
 {
@@ -310,7 +310,7 @@ inline D3DXMATRIX* D3DXMatrixShadow(D3DXMATRIX* pOut, const D3DXVECTOR4* pLight,
 }
 
 //=======================================
-// ”Ä—pƒoƒbƒtƒ@(ƒƒbƒVƒ…‚Ìƒ}ƒeƒŠƒAƒ‹”z—ñ‚Ì“ü‚ê•¨BŠm•Û‚µ‚½ƒƒ‚ƒŠ‚ğ‚»‚Ì‚Ü‚Ü•Ô‚·)
+// æ±ç”¨ãƒãƒƒãƒ•ã‚¡(ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ†ãƒªã‚¢ãƒ«é…åˆ—ã®å…¥ã‚Œç‰©ã€‚ç¢ºä¿ã—ãŸãƒ¡ãƒ¢ãƒªã‚’ãã®ã¾ã¾è¿”ã™)
 //=======================================
 struct ID3DXBuffer
 {
@@ -326,8 +326,8 @@ private:
 typedef ID3DXBuffer* LPD3DXBUFFER;
 
 //=======================================
-// ƒƒbƒVƒ…(’¸“_EƒCƒ“ƒfƒbƒNƒX‚Ìƒoƒbƒtƒ@‚ÆŞ¿‚²‚Æ‚Ì•`‰æ”ÍˆÍ‚ğ•ÛBDrawSubset‚ÆRelease‚Ì‚İ)
-// device‚ªnullptr‚Ü‚½‚Í’¸“_‚ª–³‚¯‚ê‚ÎADrawSubset‚Í‰½‚à•`‚©‚È‚¢
+// ãƒ¡ãƒƒã‚·ãƒ¥(é ‚ç‚¹ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ãƒãƒƒãƒ•ã‚¡ã¨æè³ªã”ã¨ã®æç”»ç¯„å›²ã‚’ä¿æŒã€‚DrawSubsetã¨Releaseã®ã¿)
+// deviceãŒnullptrã¾ãŸã¯é ‚ç‚¹ãŒç„¡ã‘ã‚Œã°ã€DrawSubsetã¯ä½•ã‚‚æã‹ãªã„
 //=======================================
 struct ID3DXMesh
 {
@@ -371,7 +371,7 @@ struct ID3DXMesh
 
 private:
 	static const DWORD FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
-	static const UINT VERTEX_STRIDE = 24;	// ˆÊ’u+–@ü
+	static const UINT VERTEX_STRIDE = 24;	// ä½ç½®+æ³•ç·š
 
 	LPDIRECT3DDEVICE9 m_pDevice = nullptr;
 	IDirect3DVertexBuffer9* m_pVB = nullptr;
@@ -382,7 +382,7 @@ private:
 typedef ID3DXMesh* LPD3DXMESH;
 
 //=======================================
-// ƒƒbƒVƒ…‚Ìƒ}ƒeƒŠƒAƒ‹(pTextureFilename‚Í–¢g—p)
+// ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ†ãƒªã‚¢ãƒ«(pTextureFilenameã¯æœªä½¿ç”¨)
 //=======================================
 struct D3DXMATERIAL
 {
@@ -391,13 +391,13 @@ struct D3DXMATERIAL
 };
 
 //=======================================
-// ƒƒbƒVƒ…¶¬ƒIƒvƒVƒ‡ƒ“(ƒVƒXƒeƒ€ƒƒ‚ƒŠ‚Éì¬)
+// ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆã‚ªãƒ—ã‚·ãƒ§ãƒ³(ã‚·ã‚¹ãƒ†ãƒ ãƒ¡ãƒ¢ãƒªã«ä½œæˆ)
 //=======================================
 #define D3DXMESH_SYSTEMMEM 0x0100
 
 //=======================================
-// Xƒtƒ@ƒCƒ‹‚©‚çƒƒbƒVƒ…‚ğ“Ç(ƒpƒX‚Ì\\‚Í/‚É’¼‚µ‚ÄŠJ‚­)
-// ¸”s‚ÍE_FAIL‚ÆŒx‚ğ•Ô‚·‚ªAŒÄ‚Ño‚µ‘¤‚ªnull‚ğ’¼Úg‚¤‚½‚ßAŞ¿0ŒÂ‚Ì‹óƒƒbƒVƒ…‚Æ‹óƒoƒbƒtƒ@‚ğ•Ô‚·
+// Xãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ã‚’èª­è¾¼(ãƒ‘ã‚¹ã®\\ã¯/ã«ç›´ã—ã¦é–‹ã)
+// å¤±æ•—æ™‚ã¯E_FAILã¨è­¦å‘Šã‚’è¿”ã™ãŒã€å‘¼ã³å‡ºã—å´ãŒnullã‚’ç›´æ¥ä½¿ã†ãŸã‚ã€æè³ª0å€‹ã®ç©ºãƒ¡ãƒƒã‚·ãƒ¥ã¨ç©ºãƒãƒƒãƒ•ã‚¡ã‚’è¿”ã™
 //=======================================
 inline HRESULT D3DXLoadMeshFromX(const char* pPath, DWORD, LPDIRECT3DDEVICE9 pDevice, LPD3DXBUFFER* ppAdjacency, LPD3DXBUFFER* ppMaterials,
 	void*, DWORD* pNumMaterials, LPD3DXMESH* ppMesh)
@@ -429,7 +429,7 @@ inline HRESULT D3DXLoadMeshFromX(const char* pPath, DWORD, LPDIRECT3DDEVICE9 pDe
 		const D3DCOLORVALUE diffuse = { m.diffuse[0], m.diffuse[1], m.diffuse[2], m.diffuse[3] };
 		const D3DCOLORVALUE specular = { m.specular[0], m.specular[1], m.specular[2], 1.0f };
 		const D3DCOLORVALUE emissive = { m.emissive[0], m.emissive[1], m.emissive[2], 1.0f };
-		d.Diffuse = d.Ambient = diffuse;	// D3DX‚ÍAmbient‚ÉDiffuse‚ğ“ü‚ê‚é
+		d.Diffuse = d.Ambient = diffuse;	// D3DXã¯Ambientã«Diffuseã‚’å…¥ã‚Œã‚‹
 		d.Specular = specular;
 		d.Emissive = emissive;
 		d.Power = m.power;
@@ -444,7 +444,7 @@ inline HRESULT D3DXLoadMeshFromX(const char* pPath, DWORD, LPDIRECT3DDEVICE9 pDe
 	return bLoaded ? S_OK : E_FAIL;
 }
 
-// charˆÈŠO‚Ì•¶š—ñ‚Í–¢‘Î‰(‹óƒƒbƒVƒ…‚Å¸”s)
+// charä»¥å¤–ã®æ–‡å­—åˆ—ã¯æœªå¯¾å¿œ(ç©ºãƒ¡ãƒƒã‚·ãƒ¥ã§å¤±æ•—)
 template <class CHAR_T>
 inline HRESULT D3DXLoadMeshFromX(const CHAR_T*, DWORD flags, LPDIRECT3DDEVICE9 pDevice, LPD3DXBUFFER* ppAdjacency, LPD3DXBUFFER* ppMaterials,
 	void* pEffect, DWORD* pNumMaterials, LPD3DXMESH* ppMesh)
@@ -453,8 +453,8 @@ inline HRESULT D3DXLoadMeshFromX(const CHAR_T*, DWORD flags, LPDIRECT3DDEVICE9 p
 }
 
 //=======================================
-// ‰æ‘œƒtƒ@ƒCƒ‹‚©‚çƒeƒNƒXƒ`ƒƒ‚ğ¶¬(char”Å‚Ì‚İBƒfƒR[ƒh‚ÍD3D9Hooks::DecodeImage‚É”C‚¹‚é)
-// “¯‚¶ƒpƒX‚Ì¸”s‚ÍŒÄ‚Ño‚µ‘¤‚ª–ˆƒtƒŒ[ƒ€Äs‚·‚é‚½‚ßAŒx‚Í1‰ñ‚¾‚¯o‚·
+// ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ç”Ÿæˆ(charç‰ˆã®ã¿ã€‚ãƒ‡ã‚³ãƒ¼ãƒ‰ã¯D3D9Hooks::DecodeImageã«ä»»ã›ã‚‹)
+// åŒã˜ãƒ‘ã‚¹ã®å¤±æ•—ã¯å‘¼ã³å‡ºã—å´ãŒæ¯ãƒ•ãƒ¬ãƒ¼ãƒ å†è©¦è¡Œã™ã‚‹ãŸã‚ã€è­¦å‘Šã¯1å›ã ã‘å‡ºã™
 //=======================================
 inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const char* pPath, LPDIRECT3DTEXTURE9* ppTexture)
 {
@@ -476,7 +476,7 @@ inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const char* pPath, L
 	return S_OK;
 }
 
-// wchar_t”Å‚Í–¢‘Î‰(í‚É¸”s)
+// wchar_tç‰ˆã¯æœªå¯¾å¿œ(å¸¸ã«å¤±æ•—)
 template <class CHAR_T>
 inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const CHAR_T*, LPDIRECT3DTEXTURE9* ppTexture)
 {
@@ -485,8 +485,8 @@ inline HRESULT D3DXCreateTextureFromFile(LPDIRECT3DDEVICE9, const CHAR_T*, LPDIR
 }
 
 //=======================================
-// ƒtƒHƒ“ƒg(•¶š•`‰æ‚Æ‰ğ•ú‚Ì‚İBRECT‚Íwin32.h‚ÌtagRECT‚ğ‘O•ûéŒ¾‚Åó‚¯‚é)(‰¼À‘•:’†g‚Í‹ó)
-// TODO: •`‰æ‚Ì•û®‚ªŒˆ‚Ü‚Á‚½‚çAƒtƒHƒ“ƒg‚Ì•¶š•`‰æ‚ğÀ‘•‚·‚é
+// ãƒ•ã‚©ãƒ³ãƒˆ(æ–‡å­—æç”»ã¨è§£æ”¾ã®ã¿ã€‚RECTã¯win32.hã®tagRECTã‚’å‰æ–¹å®£è¨€ã§å—ã‘ã‚‹)(ä»®å®Ÿè£…:ä¸­èº«ã¯ç©º)
+// TODO: æç”»ã®æ–¹å¼ãŒæ±ºã¾ã£ãŸã‚‰ã€ãƒ•ã‚©ãƒ³ãƒˆã®æ–‡å­—æç”»ã‚’å®Ÿè£…ã™ã‚‹
 //=======================================
 struct tagRECT;
 struct ID3DXFont
@@ -498,7 +498,7 @@ struct ID3DXFont
 typedef ID3DXFont* LPD3DXFONT;
 
 //=======================================
-// ƒtƒHƒ“ƒg‚ğ¶¬(‰¼À‘•)
+// ãƒ•ã‚©ãƒ³ãƒˆã‚’ç”Ÿæˆ(ä»®å®Ÿè£…)
 //=======================================
 template <class CHAR_T>
 inline HRESULT D3DXCreateFont(LPDIRECT3DDEVICE9, int, unsigned int, unsigned int, unsigned int, int, DWORD, DWORD, DWORD, DWORD,

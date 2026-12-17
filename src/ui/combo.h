@@ -1,75 +1,75 @@
 //===================================================
 //
-// ƒRƒ“ƒ{ƒwƒbƒ_[
+// ã‚³ãƒ³ãƒœãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _COMBO_H_
-#define _COMBO_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _COMBO_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object.h"
 
 //-------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //-------------------------------
-class CNumber;	//”’l
+class CNumber;	//æ•°å€¤
 
 //================================
-// ƒRƒ“ƒ{ƒNƒ‰ƒX
+// ã‚³ãƒ³ãƒœã‚¯ãƒ©ã‚¹
 //================================
 class CCombo : CObject
 {
 public:
-	CCombo();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CCombo();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CCombo();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CCombo();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos);
 	void Uninit();
 	void Update();
 	void Draw();
 
-	int AddNumber(int nNum);	//”’l‚Ì‰ÁZ
-	void ResetCombo();			//ƒRƒ“ƒ{”ƒŠƒZƒbƒg
+	int AddNumber(int nNum);	//æ•°å€¤ã®åŠ ç®—
+	void ResetCombo();			//ã‚³ãƒ³ãƒœæ•°ãƒªã‚»ãƒƒãƒˆ
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; }				//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; }				//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return m_pos; }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; }				//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; }				//é«˜ã•ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CCombo* Create(D3DXVECTOR3 pos, int nNum);
 
 private:
-	void SetNumber();			//”’l‚Ìİ’è
+	void SetNumber();			//æ•°å€¤ã®è¨­å®š
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxDigits = 2;	//Å‘åŒ…”
+	static const int nMaxDigits = 2;	//æœ€å¤§æ¡æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_pos;				//ˆÊ’u
-	D3DXVECTOR3 m_initPos;			//Å‰‚ÌˆÊ’u
-	D3DXVECTOR3 m_numberPos;		//”š‚ÌˆÊ’u
-	int m_nNumCombo;				//ƒRƒ“ƒ{”
-	int m_aPosTexU[nMaxDigits];		//¡‚ÌŒ…‚Ì”’l
-	float m_newWidth;				//V‚µ‚¢•
-	float m_newHeight;				//V‚µ‚¢‚‚³
-	float fInterval;				//”’l‚ÌŠÔŠu
-	CNumber* m_pNumber[nMaxDigits];	//”’l
+	D3DXVECTOR3 m_pos;				//ä½ç½®
+	D3DXVECTOR3 m_initPos;			//æœ€åˆã®ä½ç½®
+	D3DXVECTOR3 m_numberPos;		//æ•°å­—ã®ä½ç½®
+	int m_nNumCombo;				//ã‚³ãƒ³ãƒœæ•°
+	int m_aPosTexU[nMaxDigits];		//ä»Šã®æ¡ã®æ•°å€¤
+	float m_newWidth;				//æ–°ã—ã„å¹…
+	float m_newHeight;				//æ–°ã—ã„é«˜ã•
+	float fInterval;				//æ•°å€¤ã®é–“éš”
+	CNumber* m_pNumber[nMaxDigits];	//æ•°å€¤
 };
 
 #endif

@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒƒbƒZ[ƒW‚Ìˆ—
+// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "message.h"
 #include "renderer.h"
@@ -14,20 +14,20 @@
 #include "enemy.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CMessage::CMessage() : CObject2D(2)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_col = D3DXCOLOR(0.0f, 0.0f, 0.0f, 0.0f);	//F
-	m_nCntTime = 0;		//ŽžŠÔƒJƒEƒ“ƒg
-	m_fWidth = 0.0f;	//•
-	m_fHeight = 0.0f;	//‚‚³
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_col = D3DXCOLOR(0.0f, 0.0f, 0.0f, 0.0f);	//è‰²
+	m_nCntTime = 0;		//æ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
+	m_fWidth = 0.0f;	//å¹…
+	m_fHeight = 0.0f;	//é«˜ã•
 	m_message = MESSAGE_NONE;
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CMessage::~CMessage()
 {
@@ -35,11 +35,11 @@ CMessage::~CMessage()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CMessage::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚ÌÝ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	m_pos = pos;
 	m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 	m_nCntTime = 0;
@@ -50,37 +50,37 @@ HRESULT CMessage::Init(D3DXVECTOR3 pos)
 
 	switch (m_message)
 	{
-	//ƒNƒŠƒA
+	//ã‚¯ãƒªã‚¢
 	case MESSAGE_CLEAR:
 		CObject2D::SetTexture(CTexture::TEXTURE_CLEAR);
 		break;
 
-	//ƒQ[ƒ€ƒI[ƒo[
+	//ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼
 	case MESSAGE_GAMEOVER:
 		CObject2D::SetTexture(CTexture::TEXTURE_GAMEOVER);
 		break;
 
-	//ƒuƒŒƒCƒN
+	//ãƒ–ãƒ¬ã‚¤ã‚¯
 	case MESSAGE_BREAK:
 		CObject2D::SetTexture(CTexture::TEXTURE_BREAK);
 		break;
 
-	//ƒXƒ^[ƒg
+	//ã‚¹ã‚¿ãƒ¼ãƒˆ
 	case MESSAGE_START:
 		CObject2D::SetTexture(CTexture::TEXTURE_START);
 		break;
 
-	//ƒJƒEƒ“ƒg1
+	//ã‚«ã‚¦ãƒ³ãƒˆ1
 	case MESSAGE_1:
 		CObject2D::SetTexture(CTexture::TEXTURE_1);
 		break;
 
-	//ƒJƒEƒ“ƒg2
+	//ã‚«ã‚¦ãƒ³ãƒˆ2
 	case MESSAGE_2:
 		CObject2D::SetTexture(CTexture::TEXTURE_2);
 		break;
 
-	//ƒJƒEƒ“ƒg3
+	//ã‚«ã‚¦ãƒ³ãƒˆ3
 	case MESSAGE_3:
 		CObject2D::SetTexture(CTexture::TEXTURE_3);
 		break;
@@ -93,7 +93,7 @@ HRESULT CMessage::Init(D3DXVECTOR3 pos)
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CMessage::Uninit()
 {
@@ -101,7 +101,7 @@ void CMessage::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CMessage::Update()
 {
@@ -109,29 +109,29 @@ void CMessage::Update()
 
 	if (m_message != MESSAGE_GAMEOVER)
 	{
-		//ŽžŠÔƒJƒEƒ“ƒg
+		//æ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
 		m_nCntTime++;
 	}
 
 	//-------------------------
-	// “§–¾‚É‚·‚é
+	// é€æ˜Žã«ã™ã‚‹
 	//-------------------------
 	if (m_nCntTime >= 60)
-	{//ƒJƒEƒ“ƒg‚ª60ˆÈã‚È‚ç
-		m_col.a -= 0.02f;	//“§–¾“x‚ÌŒ¸­
+	{//ã‚«ã‚¦ãƒ³ãƒˆãŒ60ä»¥ä¸Šãªã‚‰
+		m_col.a -= 0.02f;	//é€æ˜Žåº¦ã®æ¸›å°‘
 	}
 
 	if (m_col.a < 0.0f)
-	{//Š®‘S‚É“§–¾‚È‚ç
+	{//å®Œå…¨ã«é€æ˜Žãªã‚‰
 		m_nCntTime = 0;
 	}
 
-	//F‚ÌÝ’è
+	//è‰²ã®è¨­å®š
 	CObject2D::SetColor(m_col);
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CMessage::Draw()
 {
@@ -140,13 +140,13 @@ void CMessage::Draw()
 	case MESSAGE_BREAK:
 		if (CGame::GetEnemy() != nullptr 
 			&& CGame::GetEnemy()->GetState() == CEnemy::ENEMYSTATE_BREAK)
-		{//“G‚ªƒuƒŒƒCƒNó‘Ô‚È‚ç
+		{//æ•µãŒãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ãªã‚‰
 			CObject2D::Draw();
 		}
 		else
-		{//“G‚ªƒuƒŒƒCƒNó‘Ô‚¶‚á‚È‚­‚È‚Á‚½‚ç
-			m_col.a = 1.0f;	//“§–¾“x‚ðÅ‘å‚É‚·‚é
-			CObject2D::SetColor(m_col);	//F‚ÌÝ’è
+		{//æ•µãŒãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ã˜ã‚ƒãªããªã£ãŸã‚‰
+			m_col.a = 1.0f;	//é€æ˜Žåº¦ã‚’æœ€å¤§ã«ã™ã‚‹
+			CObject2D::SetColor(m_col);	//è‰²ã®è¨­å®š
 		}
 		break;
 
@@ -157,26 +157,26 @@ void CMessage::Draw()
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uAŽí—Þ
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€ç¨®é¡ž
 //=======================
 CMessage *CMessage::Create(D3DXVECTOR3 pos, float fWidth, float fHeight, MESSAGE message)
 {
 	CMessage *pMessage = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pMessage = new CMessage;	//¶¬
+	pMessage = new CMessage;	//ç”Ÿæˆ
 
 	if (pMessage != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//ˆø”‚Ì‘ã“ü
-		pMessage->m_fWidth = fWidth;	//•
-		pMessage->m_fHeight = fHeight;	//‚‚³
-		pMessage->m_message = message;	//—ñ‹“Œ^
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//å¼•æ•°ã®ä»£å…¥
+		pMessage->m_fWidth = fWidth;	//å¹…
+		pMessage->m_fHeight = fHeight;	//é«˜ã•
+		pMessage->m_message = message;	//åˆ—æŒ™åž‹
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pMessage->Init(D3DXVECTOR3(pos));
 		pMessage->SetObjType(OBJTYPE_MESSAGE);
 	}

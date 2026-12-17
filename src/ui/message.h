@@ -1,19 +1,19 @@
 //===================================================
 //
-// ƒƒbƒZ[ƒWƒwƒbƒ_[
+// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _MESSAGE_H_
-#define _MESSAGE_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _MESSAGE_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object2d.h"
 
 //================================
-// ƒƒbƒZ[ƒWƒNƒ‰ƒX
+// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 //================================
 class CMessage : public CObject2D
 {
@@ -21,21 +21,21 @@ public:
 	enum MESSAGE
 	{
 		MESSAGE_NONE = 0,
-		MESSAGE_CLEAR,		//ƒNƒŠƒA
-		MESSAGE_GAMEOVER,	//ƒQ[ƒ€ƒI[ƒo[
-		MESSAGE_BREAK,		//ƒuƒŒƒCƒN
-		MESSAGE_START,		//ƒXƒ^[ƒg
+		MESSAGE_CLEAR,		//ã‚¯ãƒªã‚¢
+		MESSAGE_GAMEOVER,	//ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼
+		MESSAGE_BREAK,		//ãƒ–ãƒ¬ã‚¤ã‚¯
+		MESSAGE_START,		//ã‚¹ã‚¿ãƒ¼ãƒˆ
 		MESSAGE_1,			//1
 		MESSAGE_2,			//2
 		MESSAGE_3,			//3
 		MESSAGE_MAX
 	};
 
-	CMessage();		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CMessage();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CMessage();		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CMessage();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -43,17 +43,17 @@ public:
 	void Draw() override;
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CMessage* Create(D3DXVECTOR3 pos, float fWidth, float fHeight, MESSAGE message);
 
 private:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXCOLOR m_col;	//F
-	int m_nCntTime;		//ŠÔƒJƒEƒ“ƒg
-	MESSAGE m_message;	//ƒƒbƒZ[ƒW
+	D3DXCOLOR m_col;	//è‰²
+	int m_nCntTime;		//æ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
+	MESSAGE m_message;	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
 };
 
 #endif

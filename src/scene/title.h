@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒ^ƒCƒgƒ‹ƒwƒbƒ_[
+// ã‚¿ã‚¤ãƒˆãƒ«ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,53 +9,53 @@
 #define _TITLE_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CBg;			//”wŒi
-class CTitleCamera;	//ƒJƒƒ‰
-class CStage;		//ƒXƒe[ƒW
-class CMeshField;	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh
-class CSky;			//‹ó
+class CBg;			//èƒŒæ™¯
+class CTitleCamera;	//ã‚«ãƒ¡ãƒ©
+class CStage;		//ã‚¹ãƒ†ãƒ¼ã‚¸
+class CMeshField;	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
+class CSky;			//ç©º
 
 //================================
-// ƒ^ƒCƒgƒ‹ƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¿ã‚¤ãƒˆãƒ«ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CTitle
 {
 public:
-	CTitle();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CTitle();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CTitle();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CTitle();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init();
 	void Uninit();
 	void Update();
 
 	//------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//------------------
-	static CTitleCamera* GetCamera() { return m_pCamera; }		//ƒJƒƒ‰‚Ìæ“¾
+	static CTitleCamera* GetCamera() { return m_pCamera; }		//ã‚«ãƒ¡ãƒ©ã®å–å¾—
 
 private:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	CBg*	m_pBg;		//”wŒi
-	CStage* m_pStage;	//ƒXƒe[ƒW
-	CSky*	m_pSky;		//‹ó
+	CBg*	m_pBg;		//èƒŒæ™¯
+	CStage* m_pStage;	//ã‚¹ãƒ†ãƒ¼ã‚¸
+	CSky*	m_pSky;		//ç©º
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CTitleCamera* m_pCamera;
-	static CMeshField*	m_pMeshField;	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh
+	static CMeshField*	m_pMeshField;	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
 };
 
 #endif

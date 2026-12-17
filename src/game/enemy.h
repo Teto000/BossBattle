@@ -1,71 +1,71 @@
 //===================================================
 //
-// ƒGƒlƒ~[ƒwƒbƒ_[
+// ã‚¨ãƒãƒŸãƒ¼ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _ENEMY_H_
-#define _ENEMY_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _ENEMY_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CModel;	//ƒ‚ƒfƒ‹
-class CLine;	//ƒ‰ƒCƒ“
+class CModel;	//ãƒ¢ãƒ‡ãƒ«
+class CLine;	//ãƒ©ã‚¤ãƒ³
 class CHP;		//HP
-class CMessage;	//ƒƒbƒZ[ƒW
+class CMessage;	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
 
 //--------------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒã‚¯ãƒ­å®šç¾©
 //--------------------------------
-#define MAX_ENEMY_PARTS	(3)		//ƒ‚ƒfƒ‹ƒp[ƒc‚ÌÅ‘å”
-#define MAX_ENEMY_KEY	(24)	//ƒL[‚ÌÅ‘å”
+#define MAX_ENEMY_PARTS	(3)		//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„ã®æœ€å¤§æ•°
+#define MAX_ENEMY_KEY	(24)	//ã‚­ãƒ¼ã®æœ€å¤§æ•°
 
 //================================
-// ƒGƒlƒ~[ƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¨ãƒãƒŸãƒ¼ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CEnemy : public CObject
 {
 public:
-	//ƒL[—v‘f
+	//ã‚­ãƒ¼è¦ç´ 
 	struct KEY
 	{
-		D3DXVECTOR3 pos;	//ˆÊ’u
-		D3DXVECTOR3 rot;	//Œü‚«
+		D3DXVECTOR3 pos;	//ä½ç½®
+		D3DXVECTOR3 rot;	//å‘ã
 	};
 
-	//ƒL[î•ñ
+	//ã‚­ãƒ¼æƒ…å ±
 	struct KEY_SET
 	{
-		int nFrame;	//ƒtƒŒ[ƒ€”
+		int nFrame;	//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 		KEY aKey[MAX_ENEMY_PARTS];
 	};
 
-	//ƒ‚[ƒVƒ‡ƒ“î•ñ
+	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±
 	struct MOTION_SET
 	{
-		bool bLoop;						//ƒ‹[ƒv‚·‚é‚©‚Ç‚¤‚©
-		int nNumKey;					//ƒL[‚ÌÅ‘å”
-		KEY_SET aKeySet[MAX_ENEMY_KEY];	//ƒL[ƒZƒbƒgî•ñ
+		bool bLoop;						//ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ã©ã†ã‹
+		int nNumKey;					//ã‚­ãƒ¼ã®æœ€å¤§æ•°
+		KEY_SET aKeySet[MAX_ENEMY_KEY];	//ã‚­ãƒ¼ã‚»ãƒƒãƒˆæƒ…å ±
 
-		int nStartCollision;			//“–‚½‚è”»’è‚ÌŠJnŠÔ
-		int nDamage;					//ƒ_ƒ[ƒW—Ê
-		int nNumHit;					//ƒqƒbƒg”
-		int nHitInterval;				//ƒqƒbƒgŠÔŠu
+		int nStartCollision;			//å½“ãŸã‚Šåˆ¤å®šã®é–‹å§‹æ™‚é–“
+		int nDamage;					//ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
+		int nNumHit;					//ãƒ’ãƒƒãƒˆæ•°
+		int nHitInterval;				//ãƒ’ãƒƒãƒˆé–“éš”
 	};
 
-	//ƒ‚[ƒVƒ‡ƒ“‚Ìí—Ş
+	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®ç¨®é¡
 	enum MOTION_TYPE
 	{
-		MOTION_IDOL = 0,	//‘Ò‹@
-		MOTION_MOVE,		//ˆÚ“®
-		MOTION_ATTACK,		//’@‚«‚Â‚¯UŒ‚
-		MOTION_SPIN,		//‰ñ“]UŒ‚
+		MOTION_IDOL = 0,	//å¾…æ©Ÿ
+		MOTION_MOVE,		//ç§»å‹•
+		MOTION_ATTACK,		//å©ãã¤ã‘æ”»æ’ƒ
+		MOTION_SPIN,		//å›è»¢æ”»æ’ƒ
 		MOTION_MAX
 	};
 
@@ -83,11 +83,11 @@ public:
 		GAUGE_MAX
 	};
 
-	CEnemy();			//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CEnemy() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CEnemy();			//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CEnemy() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//----------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -95,88 +95,88 @@ public:
 	void Draw() override;
 
 	//----------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//----------------
-	void SetPosition(D3DXVECTOR3 pos) { m_pos = pos; }			//ˆÊ’u‚Ìİ’è
-	void SubGauge(float fDamage, GAUGE type);	//ƒQ[ƒWŒ¸­‚Ìˆ—
+	void SetPosition(D3DXVECTOR3 pos) { m_pos = pos; }			//ä½ç½®ã®è¨­å®š
+	void SubGauge(float fDamage, GAUGE type);	//ã‚²ãƒ¼ã‚¸æ¸›å°‘æ™‚ã®å‡¦ç†
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override	{ return m_pos; }		//ˆÊ’u‚Ìæ“¾
-	D3DXVECTOR3 GetRot()				{ return m_rot; }		//Œü‚«‚Ìæ“¾
-	float GetWidth() override			{ return 0.0f; }		//•‚Ìæ“¾
-	float GetHeight() override			{ return 0.0f; }		//‚‚³‚Ìæ“¾
-	D3DXVECTOR3 GetSize()				{ return m_size; }		//‘å‚«‚³‚Ìæ“¾
-	D3DXMATRIX GetmtxWorld()			{ return m_mtxWorld; }	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ìæ“¾
-	ENEMYSTATE GetState()				{ return m_state; }		//“G‚Ìó‘Ô‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override	{ return m_pos; }		//ä½ç½®ã®å–å¾—
+	D3DXVECTOR3 GetRot()				{ return m_rot; }		//å‘ãã®å–å¾—
+	float GetWidth() override			{ return 0.0f; }		//å¹…ã®å–å¾—
+	float GetHeight() override			{ return 0.0f; }		//é«˜ã•ã®å–å¾—
+	D3DXVECTOR3 GetSize()				{ return m_size; }		//å¤§ãã•ã®å–å¾—
+	D3DXMATRIX GetmtxWorld()			{ return m_mtxWorld; }	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®å–å¾—
+	ENEMYSTATE GetState()				{ return m_state; }		//æ•µã®çŠ¶æ…‹ã®å–å¾—
 
 	//----------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//----------------
 	static CEnemy* Create(D3DXVECTOR3 pos, D3DXVECTOR3 rot);
 
 private:
-	void SetModel();			//ƒ‚ƒfƒ‹‚Ìİ’è
-	void UpdateLine();			//ü‚ÌXV
-	void EnemyAI();				//“G‚Ì“®‚«‚ğŠÇ—
-	void Attack();				//UŒ‚ˆ—
-	void HitHummer();			//ƒnƒ“ƒ}[‚Ì“–‚½‚è”»’è
-	void NockBack(float fUp);	//ƒmƒbƒNƒoƒbƒN‚·‚éˆ—
-	void Move(D3DXVECTOR3 targetPos);		//ˆÚ“®
-	void Rotation(D3DXVECTOR3 targetPos);	//‰ñ“]
+	void SetModel();			//ãƒ¢ãƒ‡ãƒ«ã®è¨­å®š
+	void UpdateLine();			//ç·šã®æ›´æ–°
+	void EnemyAI();				//æ•µã®å‹•ãã‚’ç®¡ç†
+	void Attack();				//æ”»æ’ƒå‡¦ç†
+	void HitHummer();			//ãƒãƒ³ãƒãƒ¼ã®å½“ãŸã‚Šåˆ¤å®š
+	void NockBack(float fUp);	//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã™ã‚‹å‡¦ç†
+	void Move(D3DXVECTOR3 targetPos);		//ç§»å‹•
+	void Rotation(D3DXVECTOR3 targetPos);	//å›è»¢
 
-	//ƒ‚[ƒVƒ‡ƒ“
-	void GetFileMotion();										//ƒtƒ@ƒCƒ‹‚ğg‚Á‚½ƒ‚[ƒVƒ‡ƒ“‚Ìæ“¾
-	void SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey);	//ƒ‚[ƒVƒ‡ƒ“‚Ìİ’è
-	void ChangeMotion(MOTION_TYPE type);						//ƒ‚[ƒVƒ‡ƒ“‚Ì•ÏX
+	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
+	void GetFileMotion();										//ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½¿ã£ãŸãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å–å¾—
+	void SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey);	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®è¨­å®š
+	void ChangeMotion(MOTION_TYPE type);						//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å¤‰æ›´
 
 private:
 	//----------------
-	// ’è”
+	// å®šæ•°
 	//----------------
-	static const int nMaxLine = 24;	//ü‚ÌÅ‘å”
-	static const float fDefGravity;	//Šî–{‚Ìd—Í
+	static const int nMaxLine = 24;	//ç·šã®æœ€å¤§æ•°
+	static const float fDefGravity;	//åŸºæœ¬ã®é‡åŠ›
 
 	//----------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//----------------
-	D3DXMATRIX m_mtxWorld;		//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
-	D3DXVECTOR3 m_pos;			//ˆÊ’u
-	D3DXVECTOR3 m_posOld;		//‘O‚ÌˆÊ’u
-	D3DXVECTOR3 m_move;			//ˆÚ“®—Ê
-	D3DXVECTOR3 m_rot;			//Œü‚«
-	D3DXVECTOR3 m_rotDest;		//–Ú“I‚ÌŒü‚«
-	D3DXVECTOR3 m_vtxMax;		//‘å‚«‚³‚ÌÅ‘å’l
-	D3DXVECTOR3 m_vtxMin;		//‘å‚«‚³‚ÌÅ¬’l
-	D3DXVECTOR3 m_worldMin;		//ƒ[ƒ‹ƒhã‚ÌÅ‘å’l
-	D3DXVECTOR3	m_worldMax;		//ƒ[ƒ‹ƒhã‚ÌÅ¬’l
-	D3DXVECTOR3 m_size;			//‘å‚«‚³
-	int m_nAttackTime;			//UŒ‚‚Ü‚Å‚ÌŠÔ
-	int m_nBreakTime;			//ƒuƒŒƒCƒNó‘Ô‚ÌŠÔ
-	int m_nCntFream;			//ƒtƒŒ[ƒ€”‚ÌƒJƒEƒ“ƒg
-	int m_nHitTime;				//ƒqƒbƒg‚·‚é‚Ü‚Å‚ÌŠÔ
-	int m_nCntHit;				//ƒqƒbƒg”‚ğ”‚¦‚é
-	float m_fLife;				//‘Ì—Í
-	float m_fRemLife;			//c‚è‘Ì—Í(%)
-	float m_fMaxLife;			//Å‘å‘Ì—Í
-	float m_fGravity;			//d—Í‚Ì’l
+	D3DXMATRIX m_mtxWorld;		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
+	D3DXVECTOR3 m_pos;			//ä½ç½®
+	D3DXVECTOR3 m_posOld;		//å‰ã®ä½ç½®
+	D3DXVECTOR3 m_move;			//ç§»å‹•é‡
+	D3DXVECTOR3 m_rot;			//å‘ã
+	D3DXVECTOR3 m_rotDest;		//ç›®çš„ã®å‘ã
+	D3DXVECTOR3 m_vtxMax;		//å¤§ãã•ã®æœ€å¤§å€¤
+	D3DXVECTOR3 m_vtxMin;		//å¤§ãã•ã®æœ€å°å€¤
+	D3DXVECTOR3 m_worldMin;		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šã®æœ€å¤§å€¤
+	D3DXVECTOR3	m_worldMax;		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šã®æœ€å°å€¤
+	D3DXVECTOR3 m_size;			//å¤§ãã•
+	int m_nAttackTime;			//æ”»æ’ƒã¾ã§ã®æ™‚é–“
+	int m_nBreakTime;			//ãƒ–ãƒ¬ã‚¤ã‚¯çŠ¶æ…‹ã®æ™‚é–“
+	int m_nCntFream;			//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã®ã‚«ã‚¦ãƒ³ãƒˆ
+	int m_nHitTime;				//ãƒ’ãƒƒãƒˆã™ã‚‹ã¾ã§ã®æ™‚é–“
+	int m_nCntHit;				//ãƒ’ãƒƒãƒˆæ•°ã‚’æ•°ãˆã‚‹
+	float m_fLife;				//ä½“åŠ›
+	float m_fRemLife;			//æ®‹ã‚Šä½“åŠ›(%)
+	float m_fMaxLife;			//æœ€å¤§ä½“åŠ›
+	float m_fGravity;			//é‡åŠ›ã®å€¤
 	float m_fBreak;
 	float m_fRemBreak;
 	float m_fMaxBreak;
-	bool m_bNockBack;			//ƒmƒbƒNƒoƒbƒN‚µ‚½‚©
-	bool m_bHitAtk;				//UŒ‚‚ª“–‚½‚Á‚½‚©
-	CModel*		m_pModel[MAX_ENEMY_PARTS];	//ƒ‚ƒfƒ‹
-	CLine*		m_pLine[nMaxLine];			//ƒ‰ƒCƒ“
+	bool m_bNockBack;			//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã—ãŸã‹
+	bool m_bHitAtk;				//æ”»æ’ƒãŒå½“ãŸã£ãŸã‹
+	CModel*		m_pModel[MAX_ENEMY_PARTS];	//ãƒ¢ãƒ‡ãƒ«
+	CLine*		m_pLine[nMaxLine];			//ãƒ©ã‚¤ãƒ³
 	CHP*		m_pHP[GAUGE_MAX];			//HP
-	CMessage*	m_pMessage;					//ƒƒbƒZ[ƒW
-	ENEMYSTATE m_state;					//“G‚Ìó‘Ô
+	CMessage*	m_pMessage;					//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+	ENEMYSTATE m_state;					//æ•µã®çŠ¶æ…‹
 
-	/* « ƒ‚[ƒVƒ‡ƒ“î•ñ « */
-	int m_nCurrentKey;						//Œ»İ‚ÌƒL[”Ô†
-	int m_nCntMotion;						//ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[
-	MOTION_SET m_aMotionSet[MOTION_MAX];	//ƒ‚[ƒVƒ‡ƒ“î•ñ
-	MOTION_TYPE m_type;						//Œ»İ‚Ìƒ‚[ƒVƒ‡ƒ“
+	/* â†“ ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ± â†“ */
+	int m_nCurrentKey;						//ç¾åœ¨ã®ã‚­ãƒ¼ç•ªå·
+	int m_nCntMotion;						//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼
+	MOTION_SET m_aMotionSet[MOTION_MAX];	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±
+	MOTION_TYPE m_type;						//ç¾åœ¨ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
 };
 
 #endif

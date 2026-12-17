@@ -1,30 +1,30 @@
 //===================================================
 //
-// ƒ^ƒCƒgƒ‹ƒJƒƒ‰ƒwƒbƒ_[
+// ã‚¿ã‚¤ãƒˆãƒ«ã‚«ãƒ¡ãƒ©ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
-#ifndef _TITLE_CAMERA_H_	//‚±‚Ìƒ}ƒNƒ‚ª’è‹`‚³‚ê‚Ä‚È‚©‚Á‚½‚ç
-#define _TITLE_CAMERA_H_	//2dƒCƒ“ƒNƒ‹[ƒh–hŽ~‚Ìƒ}ƒNƒ’è‹`
+#ifndef _TITLE_CAMERA_H_	//ã“ã®ãƒžã‚¯ãƒ­ãŒå®šç¾©ã•ã‚Œã¦ãªã‹ã£ãŸã‚‰
+#define _TITLE_CAMERA_H_	//2é‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢ã®ãƒžã‚¯ãƒ­å®šç¾©
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "main.h"
 
 //================================
-// ƒ^ƒCƒgƒ‹ƒJƒƒ‰ƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¿ã‚¤ãƒˆãƒ«ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CTitleCamera
 {
 public:
-	CTitleCamera();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CTitleCamera();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CTitleCamera();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CTitleCamera();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	void Init();
 	void Uninit();
@@ -33,27 +33,27 @@ public:
 
 private:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_posV;			//Œ»Ý‚ÌŽ‹“_
-	D3DXVECTOR3 m_posR;			//Œ»Ý‚Ì’Ž‹“_
-	D3DXVECTOR3 m_rot;			//Œü‚«
-	D3DXVECTOR3 m_worldPosV;	//ƒ[ƒ‹ƒhÀ•W(Ž‹“_)
-	D3DXVECTOR3 m_worldPosR;	//ƒ[ƒ‹ƒhÀ•W(’Ž‹“_)
-	D3DXVECTOR3 m_posVDest;		//–Ú“I‚ÌŽ‹“_
-	D3DXVECTOR3 m_posRDest;		//–Ú“I‚Ì’Ž‹“_
-	D3DXVECTOR3 m_rotDest;		//–Ú“I‚ÌŠp“x
-	D3DXVECTOR3 m_vecU;			//ã•ûŒüƒxƒNƒgƒ‹
-	D3DXVECTOR3 m_maxShake;		//—h‚ê‚ÌÅ‘å’l
-	D3DXMATRIX  m_mtxWorld;		//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	D3DXVECTOR3 m_posV;			//ç¾åœ¨ã®è¦–ç‚¹
+	D3DXVECTOR3 m_posR;			//ç¾åœ¨ã®æ³¨è¦–ç‚¹
+	D3DXVECTOR3 m_rot;			//å‘ã
+	D3DXVECTOR3 m_worldPosV;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™(è¦–ç‚¹)
+	D3DXVECTOR3 m_worldPosR;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™(æ³¨è¦–ç‚¹)
+	D3DXVECTOR3 m_posVDest;		//ç›®çš„ã®è¦–ç‚¹
+	D3DXVECTOR3 m_posRDest;		//ç›®çš„ã®æ³¨è¦–ç‚¹
+	D3DXVECTOR3 m_rotDest;		//ç›®çš„ã®è§’åº¦
+	D3DXVECTOR3 m_vecU;			//ä¸Šæ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«
+	D3DXVECTOR3 m_maxShake;		//æºã‚Œã®æœ€å¤§å€¤
+	D3DXMATRIX  m_mtxWorld;		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 	float m_TSPEED;
 	bool m_bLockOn;
-	D3DXMATRIX m_mtxProjection;	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX
-	D3DXMATRIX m_mtxView;		//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX m_mtxProjection;	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
+	D3DXMATRIX m_mtxView;		//ãƒ“ãƒ¥ãƒ¼ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒJƒƒ‰‚ÌU“®
-	int m_nQuakeFreamCount;		//—h‚ç‚·ƒtƒŒ[ƒ€”
-	float m_fQuakeMagnitude;	//—h‚ê‚Ì—Ê
+	//ã‚«ãƒ¡ãƒ©ã®æŒ¯å‹•
+	int m_nQuakeFreamCount;		//æºã‚‰ã™ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	float m_fQuakeMagnitude;	//æºã‚Œã®é‡
 };
 
 #endif

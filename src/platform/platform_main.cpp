@@ -1,12 +1,12 @@
 //===================================================
 //
-// macEWeb—pƒGƒ“ƒgƒŠ[ƒ|ƒCƒ“ƒg(WinMain‚Ì‹N“®‚ÆASDL‚Ì‘‹E“ü—ÍE‰¹ºEGL‚ğƒtƒbƒN‚Ö“n‚·)
+// macãƒ»Webç”¨ã‚¨ãƒ³ãƒˆãƒªãƒ¼ãƒã‚¤ãƒ³ãƒˆ(WinMainã®èµ·å‹•ã¨ã€SDLã®çª“ãƒ»å…¥åŠ›ãƒ»éŸ³å£°ãƒ»GLã‚’ãƒ•ãƒƒã‚¯ã¸æ¸¡ã™)
 // Author : Claude Code
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
@@ -28,7 +28,7 @@
 #include "application.h"
 
 //----------------------
-// ŠÖ”éŒ¾(main.cpp‚Ì–{”ÔƒGƒ“ƒgƒŠ[‚Æplatform_gl.cpp‚Ì•`‰æ)
+// é–¢æ•°å®£è¨€(main.cppã®æœ¬ç•ªã‚¨ãƒ³ãƒˆãƒªãƒ¼ã¨platform_gl.cppã®æç”»)
 //----------------------
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int);
 bool PlatformGLInit();
@@ -37,25 +37,25 @@ void PlatformGLDraw(const D3D9DrawCall& call);
 bool PlatformDecodeImage(const char* path, int& w, int& h, std::vector<unsigned char>& rgba);
 
 //----------------------
-// ƒtƒbƒN—p‚Ìó‘Ô
+// ãƒ•ãƒƒã‚¯ç”¨ã®çŠ¶æ…‹
 //----------------------
 namespace
 {
 	SDL_Window* g_pWindow = nullptr;
-	int g_nMaxFrames = 0;	// 0ˆÈ‰º‚Í–³§ŒÀ
+	int g_nMaxFrames = 0;	// 0ä»¥ä¸‹ã¯ç„¡åˆ¶é™
 	int g_nFrame = 0;
-	bool g_bHidden = false;	// ‘‹‚ğ•\¦‚µ‚È‚¢(©“®Šm”F—p)
-	const char* g_pDumpPath = nullptr;	// ÅIƒtƒŒ[ƒ€‚ğPPM‚Å‘‚«o‚·æ(nullptr‚È‚ç‘‚«o‚³‚È‚¢)
+	bool g_bHidden = false;	// çª“ã‚’è¡¨ç¤ºã—ãªã„(è‡ªå‹•ç¢ºèªç”¨)
+	const char* g_pDumpPath = nullptr;	// æœ€çµ‚ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’PPMã§æ›¸ãå‡ºã™å…ˆ(nullptrãªã‚‰æ›¸ãå‡ºã•ãªã„)
 	bool g_bQuit = false;
-	const char* g_pDumpAudioPath = nullptr;	// --dump-audio: ƒfƒoƒCƒX‚ğŠJ‚©‚¸A–ˆƒtƒŒ[ƒ€•ª‚Ìƒ~ƒbƒNƒXŒ‹‰Ê‚ğWAV‚Ö‘‚«o‚·æ
+	const char* g_pDumpAudioPath = nullptr;	// --dump-audio: ãƒ‡ãƒã‚¤ã‚¹ã‚’é–‹ã‹ãšã€æ¯ãƒ•ãƒ¬ãƒ¼ãƒ åˆ†ã®ãƒŸãƒƒã‚¯ã‚¹çµæœã‚’WAVã¸æ›¸ãå‡ºã™å…ˆ
 	std::vector<int16_t> g_DumpAudio;
 	const int DUMP_AUDIO_RATE = 48000;
-	const int DUMP_AUDIO_FRAMES = DUMP_AUDIO_RATE / 60;	// 1ƒtƒŒ[ƒ€(60Hz)‚ ‚½‚è‚ÌƒTƒ“ƒvƒ‹”
+	const int DUMP_AUDIO_FRAMES = DUMP_AUDIO_RATE / 60;	// 1ãƒ•ãƒ¬ãƒ¼ãƒ (60Hz)ã‚ãŸã‚Šã®ã‚µãƒ³ãƒ—ãƒ«æ•°
 	int g_nAudioRate = DUMP_AUDIO_RATE;
-	bool g_bStartGame = false;	// --start-mode game: ƒtƒF[ƒhƒCƒ“Œã‚ÉƒQ[ƒ€‰æ–Ê‚Ö‘JˆÚ‚·‚é(Šm”F—p)
-	const int START_MODE_FRAME = 60;	// ƒ^ƒCƒgƒ‹‚ÌƒtƒF[ƒhƒCƒ“(–ñ50ƒtƒŒ[ƒ€)‚ªI‚í‚é‚Ü‚Å‘Ò‚Â
+	bool g_bStartGame = false;	// --start-mode game: ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³å¾Œã«ã‚²ãƒ¼ãƒ ç”»é¢ã¸é·ç§»ã™ã‚‹(ç¢ºèªç”¨)
+	const int START_MODE_FRAME = 60;	// ã‚¿ã‚¤ãƒˆãƒ«ã®ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³(ç´„50ãƒ•ãƒ¬ãƒ¼ãƒ )ãŒçµ‚ã‚ã‚‹ã¾ã§å¾…ã¤
 
-	// SDLƒXƒLƒƒƒ“ƒR[ƒh‚ÆDIK‚Ì‘Î‰BpName‚Í--press-key‚Åw’è‚Å‚«‚éƒL[(g—p’†‚Ì19í)‚¾‚¯•t‚¯‚é
+	// SDLã‚¹ã‚­ãƒ£ãƒ³ã‚³ãƒ¼ãƒ‰ã¨DIKã®å¯¾å¿œã€‚pNameã¯--press-keyã§æŒ‡å®šã§ãã‚‹ã‚­ãƒ¼(ä½¿ç”¨ä¸­ã®19ç¨®)ã ã‘ä»˜ã‘ã‚‹
 	struct KeyMap
 	{
 		SDL_Scancode scancode;
@@ -69,7 +69,7 @@ namespace
 		{ SDL_SCANCODE_U, 0x16, "U" }, { SDL_SCANCODE_I, 0x17, "I" }, { SDL_SCANCODE_O, 0x18, "O" }, { SDL_SCANCODE_P, 0x19, "P" },
 		{ SDL_SCANCODE_SPACE, 0x39, "SPACE" }, { SDL_SCANCODE_RETURN, 0x1C, "RETURN" }, { SDL_SCANCODE_LSHIFT, 0x2A, "LSHIFT" },
 		{ SDL_SCANCODE_1, 0x02, "1" }, { SDL_SCANCODE_2, 0x03, "2" }, { SDL_SCANCODE_3, 0x04, "3" }, { SDL_SCANCODE_F4, 0x3E, "F4" },
-		// ˆÈ‰º‚Íu”CˆÓƒL[v(ƒ`ƒ…[ƒgƒŠƒAƒ‹EƒŠƒUƒ‹ƒg)—p
+		// ä»¥ä¸‹ã¯ã€Œä»»æ„ã‚­ãƒ¼ã€(ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ãƒ»ãƒªã‚¶ãƒ«ãƒˆ)ç”¨
 		{ SDL_SCANCODE_C, 0x2E, nullptr }, { SDL_SCANCODE_F, 0x21, nullptr }, { SDL_SCANCODE_G, 0x22, nullptr }, { SDL_SCANCODE_H, 0x23, nullptr },
 		{ SDL_SCANCODE_J, 0x24, nullptr }, { SDL_SCANCODE_K, 0x25, nullptr }, { SDL_SCANCODE_L, 0x26, nullptr }, { SDL_SCANCODE_M, 0x32, nullptr },
 		{ SDL_SCANCODE_N, 0x31, nullptr }, { SDL_SCANCODE_R, 0x13, nullptr }, { SDL_SCANCODE_T, 0x14, nullptr }, { SDL_SCANCODE_V, 0x2F, nullptr },
@@ -85,7 +85,7 @@ namespace
 		{ SDL_SCANCODE_F9, 0x43, nullptr }, { SDL_SCANCODE_F10, 0x44, nullptr }, { SDL_SCANCODE_F11, 0x57, nullptr }, { SDL_SCANCODE_F12, 0x58, nullptr },
 	};
 
-	// --press-key: ŠJn`I—¹ƒtƒŒ[ƒ€(—¼’[ŠÜ‚Ş)‚ÌŠÔAdik‚ğ‰Ÿ‰º’†‚Æ‚µ‚Äˆµ‚¤(Šm”F—p)
+	// --press-key: é–‹å§‹ï½çµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ (ä¸¡ç«¯å«ã‚€)ã®é–“ã€dikã‚’æŠ¼ä¸‹ä¸­ã¨ã—ã¦æ‰±ã†(ç¢ºèªç”¨)
 	struct PressKey
 	{
 		unsigned char dik;
@@ -96,7 +96,7 @@ namespace
 }
 
 //================================
-// ƒƒbƒZ[ƒWæ“¾ƒtƒbƒN(SDL‚ÌƒCƒxƒ“ƒg‚©‚çI—¹‚ğ”»’è‚·‚é)
+// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸å–å¾—ãƒ•ãƒƒã‚¯(SDLã®ã‚¤ãƒ™ãƒ³ãƒˆã‹ã‚‰çµ‚äº†ã‚’åˆ¤å®šã™ã‚‹)
 //================================
 static BOOL HookPeekMessage(MSG* pMsg)
 {
@@ -119,7 +119,7 @@ static BOOL HookPeekMessage(MSG* pMsg)
 		return TRUE;
 	}
 
-	// ‘JˆÚ‚ÍUpdate‚Ì‘O‚Å‚µ‚©ˆÀ‘S‚ÉŒÄ‚×‚È‚¢B1‰ñ‚¾‚¯—v‹‚·‚é
+	// é·ç§»ã¯Updateã®å‰ã§ã—ã‹å®‰å…¨ã«å‘¼ã¹ãªã„ã€‚1å›ã ã‘è¦æ±‚ã™ã‚‹
 	if (g_bStartGame && g_nFrame >= START_MODE_FRAME && CMode::GetFade() != nullptr)
 	{
 		CMode::GetFade()->SetFade(CMode::MODE_GAME);
@@ -128,13 +128,13 @@ static BOOL HookPeekMessage(MSG* pMsg)
 
 	if (!bPolled)
 	{
-		SDL_Delay(1);	// ‘Ò‹@’†‚ÉCPU‚ğg‚¢Ø‚ç‚È‚¢
+		SDL_Delay(1);	// å¾…æ©Ÿä¸­ã«CPUã‚’ä½¿ã„åˆ‡ã‚‰ãªã„
 	}
 	return FALSE;
 }
 
 //================================
-// ƒL[ó‘ÔƒtƒbƒN(SDL‚ÌÀƒL[‚Æ--press-key‚Ì’“ü‚ğDIK‚Ì256—v‘f‚Ö•ÏŠ·‚·‚é)
+// ã‚­ãƒ¼çŠ¶æ…‹ãƒ•ãƒƒã‚¯(SDLã®å®Ÿã‚­ãƒ¼ã¨--press-keyã®æ³¨å…¥ã‚’DIKã®256è¦ç´ ã¸å¤‰æ›ã™ã‚‹)
 //================================
 static void HookGetKeyboardState(unsigned char* keys256)
 {
@@ -156,7 +156,7 @@ static void HookGetKeyboardState(unsigned char* keys256)
 }
 
 //================================
-// --press-key ‚Ì’l(–¼‘O@ŠJn[-I—¹])‚ğ‰ğÍ‚µ‚Ä“o˜^‚·‚é
+// --press-key ã®å€¤(åå‰@é–‹å§‹[-çµ‚äº†])ã‚’è§£æã—ã¦ç™»éŒ²ã™ã‚‹
 //================================
 static void AddPressKey(const char* pArg)
 {
@@ -187,7 +187,7 @@ static void AddPressKey(const char* pArg)
 }
 
 //================================
-// ‰æ–ÊƒNƒŠƒAƒtƒbƒN
+// ç”»é¢ã‚¯ãƒªã‚¢ãƒ•ãƒƒã‚¯
 //================================
 static void HookClear(DWORD flags, D3DCOLOR color, float z)
 {
@@ -203,12 +203,12 @@ static void HookClear(DWORD flags, D3DCOLOR color, float z)
 		glClearDepthf(z);
 		mask |= GL_DEPTH_BUFFER_BIT;
 	}
-	glDepthMask(GL_TRUE);	// [“x‘‚«‚İ‚ğ~‚ß‚½•`‰æ‚ÌŒã‚Å‚àƒNƒŠƒA‚Å‚«‚é‚æ‚¤‚É‚·‚é
+	glDepthMask(GL_TRUE);	// æ·±åº¦æ›¸ãè¾¼ã¿ã‚’æ­¢ã‚ãŸæç”»ã®å¾Œã§ã‚‚ã‚¯ãƒªã‚¢ã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
 	glClear(mask);
 }
 
 //================================
-// •`‰æ’†‚ÌƒoƒbƒNƒoƒbƒtƒ@‚ğPPM(P6)‚Å‘‚«o‚·(GL‚Í‰º’[‚ªæ“ª‚È‚Ì‚Åã‰º‚ğ”½“]‚·‚é)
+// æç”»ä¸­ã®ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’PPM(P6)ã§æ›¸ãå‡ºã™(GLã¯ä¸‹ç«¯ãŒå…ˆé ­ãªã®ã§ä¸Šä¸‹ã‚’åè»¢ã™ã‚‹)
 //================================
 static void DumpFrame(const char* pPath)
 {
@@ -233,7 +233,7 @@ static void DumpFrame(const char* pPath)
 }
 
 //================================
-// ƒeƒNƒXƒ`ƒƒíœƒtƒbƒN
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£å‰Šé™¤ãƒ•ãƒƒã‚¯
 //================================
 static void HookDeleteTexture(unsigned int handle)
 {
@@ -242,7 +242,7 @@ static void HookDeleteTexture(unsigned int handle)
 }
 
 //================================
-// ƒI[ƒfƒBƒIƒfƒoƒCƒX‚ÌƒR[ƒ‹ƒoƒbƒN(ƒ~ƒLƒT[‚ÖŠÛ“Š‚°‚·‚é)
+// ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒ‡ãƒã‚¤ã‚¹ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯(ãƒŸã‚­ã‚µãƒ¼ã¸ä¸¸æŠ•ã’ã™ã‚‹)
 //================================
 static void SDLCALL AudioCallback(void*, Uint8* pStream, int nLen)
 {
@@ -250,7 +250,7 @@ static void SDLCALL AudioCallback(void*, Uint8* pStream, int nLen)
 }
 
 //================================
-// ƒ~ƒbƒNƒXŒ‹‰Ê‚ğ44ƒoƒCƒgƒwƒbƒ_[•t‚«WAV‚Å‘‚«o‚µA“Œv‚ğstderr‚Öo‚·
+// ãƒŸãƒƒã‚¯ã‚¹çµæœã‚’44ãƒã‚¤ãƒˆãƒ˜ãƒƒãƒ€ãƒ¼ä»˜ãWAVã§æ›¸ãå‡ºã—ã€çµ±è¨ˆã‚’stderrã¸å‡ºã™
 //================================
 static void WriteDumpAudio(const char* pPath)
 {
@@ -273,13 +273,13 @@ static void WriteDumpAudio(const char* pPath)
 	const uint32_t nBytes = static_cast<uint32_t>(g_DumpAudio.size() * 2);
 	const uint32_t aHeader[] = { 0x46464952u, 36 + nBytes, 0x45564157u, 0x20746d66u, 16, 0x00020001u,
 								 static_cast<uint32_t>(DUMP_AUDIO_RATE), static_cast<uint32_t>(DUMP_AUDIO_RATE) * 4, 0x00100004u, 0x61746164u, nBytes };
-	std::fwrite(aHeader, sizeof(aHeader), 1, pFile);	// ÀsŠÂ‹«(ƒŠƒgƒ‹ƒGƒ“ƒfƒBƒAƒ“)‚Ì‚Ü‚ÜRIFFƒwƒbƒ_[‚É‚È‚é
+	std::fwrite(aHeader, sizeof(aHeader), 1, pFile);	// å®Ÿè¡Œç’°å¢ƒ(ãƒªãƒˆãƒ«ã‚¨ãƒ³ãƒ‡ã‚£ã‚¢ãƒ³)ã®ã¾ã¾RIFFãƒ˜ãƒƒãƒ€ãƒ¼ã«ãªã‚‹
 	std::fwrite(g_DumpAudio.data(), 1, nBytes, pFile);
 	std::fclose(pFile);
 }
 
 //================================
-// ‰æ–Ê•\¦ƒtƒbƒN
+// ç”»é¢è¡¨ç¤ºãƒ•ãƒƒã‚¯
 //================================
 static void HookPresent()
 {
@@ -299,8 +299,8 @@ static void HookPresent()
 
 #ifdef __EMSCRIPTEN__
 //================================
-// Web—pƒ‹[ƒv(rAF‚ÉÚ‚¹‚ÄAŠÔ‚ğ’~Ï‚µ‚Ä1/60•b‚²‚Æ‚ÉUpdate‚·‚é)
-// main.cpp‚ÌWinMain‚Æ“¯‚¶uInit¨Update¨Drawv‚ğ‚Â‚½‚ßAmain.cpp‚Ì—¬‚ê‚ğ•Ï‚¦‚½‚ç‚±‚±‚à‡‚í‚¹‚é
+// Webç”¨ãƒ«ãƒ¼ãƒ—(rAFã«è¼‰ã›ã¦ã€æ™‚é–“ã‚’è“„ç©ã—ã¦1/60ç§’ã”ã¨ã«Updateã™ã‚‹)
+// main.cppã®WinMainã¨åŒã˜ã€ŒInitâ†’Updateâ†’Drawã€ã‚’æŒã¤ãŸã‚ã€main.cppã®æµã‚Œã‚’å¤‰ãˆãŸã‚‰ã“ã“ã‚‚åˆã‚ã›ã‚‹
 //================================
 namespace
 {
@@ -308,7 +308,7 @@ namespace
 	double g_dWebLast = 0.0;
 	double g_dWebAccum = 0.0;
 	const double WEB_STEP_MS = 1000.0 / 60.0;
-	const int WEB_MAX_UPDATES = 3;	// ”wŒiƒ^ƒu‚©‚ç‚Ì•œ‹A‚È‚Ç‚ÅŠÔ‚ª—­‚Ü‚Á‚Ä‚àA1‰ñ‚ÌrAF‚Å‰ñ‚·XV”‚ğ—}‚¦‚é
+	const int WEB_MAX_UPDATES = 3;	// èƒŒæ™¯ã‚¿ãƒ–ã‹ã‚‰ã®å¾©å¸°ãªã©ã§æ™‚é–“ãŒæºœã¾ã£ã¦ã‚‚ã€1å›ã®rAFã§å›ã™æ›´æ–°æ•°ã‚’æŠ‘ãˆã‚‹
 }
 
 static void WebOneFrame()
@@ -316,7 +316,7 @@ static void WebOneFrame()
 	SDL_Event event;
 	while (SDL_PollEvent(&event))
 	{
-		// ESCESDL_QUIT‚Å‚ÍI—¹‚µ‚È‚¢(‘‹‚ª–³‚¢‚½‚ß)BƒL[ó‘Ô‚ÍSDL_GetKeyboardState‚Å“Ç‚Ş
+		// ESCãƒ»SDL_QUITã§ã¯çµ‚äº†ã—ãªã„(çª“ãŒç„¡ã„ãŸã‚)ã€‚ã‚­ãƒ¼çŠ¶æ…‹ã¯SDL_GetKeyboardStateã§èª­ã‚€
 	}
 
 	const double dNow = emscripten_get_now();
@@ -336,7 +336,7 @@ static void WebOneFrame()
 	}
 	if (nUpdate > 0)
 	{
-		g_pWebApp->Draw();	// Present‚ÍƒŒƒ“ƒ_ƒ‰[Œo—R‚ÅHookPresent‚ªŒÄ‚Î‚ê‚é
+		g_pWebApp->Draw();	// Presentã¯ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼çµŒç”±ã§HookPresentãŒå‘¼ã°ã‚Œã‚‹
 	}
 }
 
@@ -345,17 +345,17 @@ static void RunWebLoop()
 	g_pWebApp = new CApplication;
 	g_pWebApp->Init(nullptr, nullptr);
 	g_dWebLast = emscripten_get_now();
-	emscripten_set_main_loop(WebOneFrame, 0, 1);	// –ß‚ç‚È‚¢
+	emscripten_set_main_loop(WebOneFrame, 0, 1);	// æˆ»ã‚‰ãªã„
 }
 #endif
 
 //================================
-// ƒƒCƒ“ŠÖ”
+// ãƒ¡ã‚¤ãƒ³é–¢æ•°
 //================================
 int main(int argc, char** argv)
 {
-	//©“®Šm”F—p: --frames N ‚Å N ƒtƒŒ[ƒ€•`‰æ‚µ‚ÄI—¹‚·‚é(0ˆÈ‰º‚Í–³§ŒÀ)B--dump-frame <path> ‚ÅÅIƒtƒŒ[ƒ€‚ğPPM‚É‘‚«o‚·
-	//--frames / --dump-frame / --hidden ‚Ì‚¢‚¸‚ê‚©‚ª‚ ‚ê‚Î‘‹‚ğ‰B‚·(Å‘O–Ê‚Éo‚³‚È‚¢)
+	//è‡ªå‹•ç¢ºèªç”¨: --frames N ã§ N ãƒ•ãƒ¬ãƒ¼ãƒ æç”»ã—ã¦çµ‚äº†ã™ã‚‹(0ä»¥ä¸‹ã¯ç„¡åˆ¶é™)ã€‚--dump-frame <path> ã§æœ€çµ‚ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’PPMã«æ›¸ãå‡ºã™
+	//--frames / --dump-frame / --hidden ã®ã„ãšã‚Œã‹ãŒã‚ã‚Œã°çª“ã‚’éš ã™(æœ€å‰é¢ã«å‡ºã•ãªã„)
 	for (int i = 1; i + 1 < argc; i++)
 	{
 		if (std::strcmp(argv[i], "--frames") == 0)
@@ -404,9 +404,9 @@ int main(int argc, char** argv)
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
-	SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 0);	// ƒAƒ‹ƒtƒ@•t‚«‚ÌƒLƒƒƒ“ƒoƒX‚¾‚ÆAƒNƒŠƒA‚ÌƒAƒ‹ƒtƒ@0‚Å”w–Ê‚ª“§‚¯‚é
+	SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 0);	// ã‚¢ãƒ«ãƒ•ã‚¡ä»˜ãã®ã‚­ãƒ£ãƒ³ãƒã‚¹ã ã¨ã€ã‚¯ãƒªã‚¢ã®ã‚¢ãƒ«ãƒ•ã‚¡0ã§èƒŒé¢ãŒé€ã‘ã‚‹
 #else
-	//WebGL2 ‚ÉÚ‚é”ÍˆÍ‚É‘µ‚¦‚é‚½‚ß core 3.3 ‚ğ—v‹
+	//WebGL2 ã«è¼‰ã‚‹ç¯„å›²ã«æƒãˆã‚‹ãŸã‚ core 3.3 ã‚’è¦æ±‚
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
@@ -449,7 +449,7 @@ int main(int argc, char** argv)
 	D3D9Hooks::Get().DecodeImage = PlatformDecodeImage;
 	D3D9Hooks::Get().DeleteTexture = HookDeleteTexture;
 
-	//‘‹‚ğ•\¦‚·‚é‚Æ‚«‚¾‚¯ƒfƒoƒCƒX‚ğŠJ‚­(¸”s‚µ‚Ä‚à–³‰¹‚Å‘±s‚·‚é)
+	//çª“ã‚’è¡¨ç¤ºã™ã‚‹ã¨ãã ã‘ãƒ‡ãƒã‚¤ã‚¹ã‚’é–‹ã(å¤±æ•—ã—ã¦ã‚‚ç„¡éŸ³ã§ç¶šè¡Œã™ã‚‹)
 	SDL_AudioDeviceID audioDevice = 0;
 	if (!g_bHidden && SDL_InitSubSystem(SDL_INIT_AUDIO) == 0)
 	{
@@ -459,7 +459,7 @@ int main(int argc, char** argv)
 		want.format = AUDIO_S16SYS;
 		want.channels = 2;
 #ifdef __EMSCRIPTEN__
-		want.samples = 2048;	//Web‚ÍƒƒCƒ“ƒXƒŒƒbƒh‚Å–Â‚é‚½‚ß‰¹Ø‚ê‘Îô
+		want.samples = 2048;	//Webã¯ãƒ¡ã‚¤ãƒ³ã‚¹ãƒ¬ãƒƒãƒ‰ã§é³´ã‚‹ãŸã‚éŸ³åˆ‡ã‚Œå¯¾ç­–
 #else
 		want.samples = 1024;
 #endif
