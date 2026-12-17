@@ -22,7 +22,6 @@
 #include "player.h"
 #include "enemy.h"
 #include "model.h"
-#include "meshfield.h"
 #include "fade.h"
 #include "polygon.h"
 #include "message.h"
@@ -47,7 +46,6 @@ bool CGame::m_bHitStop = false;				//ヒットストップ中か
 CCamera*	CGame::m_pCamera = nullptr;		//カメラ
 CPlayer*	CGame::m_pPlayer = nullptr;		//プレイヤー
 CEnemy*		CGame::m_pEnemy = nullptr;		//エネミー
-CMeshField*	CGame::m_pMeshField = nullptr;	//メッシュフィールド
 CPolygon*	CGame::m_pPolygon = nullptr;	//2Dポリゴン
 CSky*		CGame::m_pSky = nullptr;		//スカイ
 CStage*		CGame::m_pStage = nullptr;		//ステージ
@@ -105,9 +103,6 @@ HRESULT CGame::Init()
 		D3DXVECTOR3 rot(0.0f, 0.0f, 0.0f);
 		m_pEnemy = CEnemy::Create(pos, rot);
 	}
-
-	//メッシュフィールドの生成
-	m_pMeshField = CMeshField::Create();
 
 	//ステージの生成
 	m_pStage = CStage::Create("data\\MODEL\\Stage.x", D3DXVECTOR3(0.0f, -100.0f, 0.0f));

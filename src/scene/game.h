@@ -20,7 +20,6 @@
 class CCamera;		//カメラ
 class CPlayer;		//プレイヤー
 class CEnemy;		//エネミー
-class CMeshField;	//メッシュフィールド
 class CPolygon;		//2Dポリゴン
 class CSky;			//スカイ
 class CStage;		//ステージ
@@ -99,7 +98,6 @@ private:
 	static CCamera*		m_pCamera;		//カメラ
 	static CPlayer*		m_pPlayer;		//プレイヤー
 	static CEnemy*		m_pEnemy;		//エネミー
-	static CMeshField*	m_pMeshField;	//メッシュフィールド
 	static CPolygon*	m_pPolygon;		//2Dポリゴン
 	static CSky*		m_pSky;			//スカイ
 	static CStage*		m_pStage;		//ステージ

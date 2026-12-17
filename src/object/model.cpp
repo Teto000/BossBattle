@@ -2,6 +2,7 @@
 //
 // モデルの処理
 // Author:Teruto Sato
+// Modified : Claude Code(影の描画後に発光色を戻す)
 //
 //===================================================
 
@@ -257,10 +258,12 @@ void CModel::DrawShadow()
 	// マテリアルの色を保存
 	//----------------------------
 	D3DXCOLOR col[32];
+	D3DXCOLOR colEmissive[32];
 	for (int nCntMat = 0; nCntMat < (int)m_nNumMat; nCntMat++)
 	{
 		//マテリアルの色を保存
 		col[nCntMat] = pMat[nCntMat].MatD3D.Diffuse;
+		colEmissive[nCntMat] = pMat[nCntMat].MatD3D.Emissive;
 	}
 
 	//----------------------------
@@ -286,6 +289,7 @@ void CModel::DrawShadow()
 	{
 		//マテリアルの色の設定
 		pMat[nCntMat].MatD3D.Diffuse = col[nCntMat];
+		pMat[nCntMat].MatD3D.Emissive = colEmissive[nCntMat];
 	}
 
 	//保持しているマテリアルを戻す

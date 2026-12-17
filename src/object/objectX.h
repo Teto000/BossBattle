@@ -45,9 +45,6 @@ public:
 	float GetHeight() override;			//高さの取得
 
 private:
-	void DrawShadow();
-
-private:
 	//----------------
 	// メンバ変数
 	//----------------

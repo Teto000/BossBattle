@@ -28,9 +28,11 @@ mac: OpenGL 3.3 core / Web: WebGL2(OpenGL ES 3.0)
 |---|---|
 | DirectX SDK なしでビルドするための互換ヘッダー | `dx9_compat/` |
 | mac / Web 対応(SDL2 + OpenGL / WebGL2) | `src/platform/`、`web/`、`CMakeLists.txt`、`Makefile` |
-| 不具合の修正(空の球、境界外書き込み、初期化漏れ) | `sky`、`mesh`、`object` |
+| 不具合の修正(空の球、境界外書き込み、初期化漏れ) | `sky`、`object` |
 | プレイヤーの攻撃モーションの改良 | `data/MOTION/player.txt`、`player` |
 | 攻撃の踏み込みと走りの勢い、回避での打ち切り、命中時のヒットストップと画面揺れ | `player`、`game`、`enemy`、`orbit`、`camera` |
+| プレイヤー・敵・ステージのモデルの作り直し(Muse の設定画をもとに生成) | `tools/gen_models.py`、`data/MODEL/` |
+| 目とコアの発光、ステージの影と地面メッシュの削除 | `model`、`objectX`、`game`、`title` |
 | 整理(ディレクトリ構成、未使用コードの削除、UTF-8 化) | 全体 |
 
 ### 自分が判断したこと
@@ -114,12 +116,12 @@ cd build/web && python3 -m http.server 8080
 
 | ファイル | サイズ(バイト) | 内容 |
 |---|---|---|
-| BossBattle.html | 2,130 | ページ(`web/shell.html` から生成) |
-| BossBattle.js | 176,256 | ローダー |
-| BossBattle.wasm | 658,237 | 本体 |
-| BossBattle.data | 57,889,695 | `data/` の 47 ファイル(`.DS_Store`・`data/README.md` は除く) |
+| BossBattle.html | 2,170 | ページ(`web/shell.html` から生成) |
+| BossBattle.js | 176,190 | ローダー |
+| BossBattle.wasm | 657,119 | 本体 |
+| BossBattle.data | 60,711,008 | `data/` の 46 ファイル(`.DS_Store`・`data/README.md`・`data/MODEL/` の `backup_*` と `*texture_test` は除く) |
 
-- 初回のダウンロードは約 58MB です(うち BGM が約 52MB)。サウンドは起動時にすべて読み込むため、起動前に全データが必要です。
+- 初回のダウンロードは約 61MB です(うち BGM が約 52MB)。サウンドは起動時にすべて読み込むため、起動前に全データが必要です。
 - 読み込み後に表示される「クリックして開始」を押すとゲームが始まります。ブラウザはユーザー操作の前に音を鳴らせない(自動再生制限)ため、クリックの中でゲームを起動しています。
 - `?autostart` を URL に付けるとボタンなしで開始します(自動確認用)。
 - 操作は mac 版と同じです。ESC では終了しません。
@@ -139,7 +141,7 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 | `src/input/` | キーボード・パッドの入力 |
 | `src/scene/` | モード管理・タイトル・チュートリアル・ゲーム・リザルト・ランキング・フェード |
 | `src/camera/` | カメラ |
-| `src/object/` | 描画オブジェクトの基底・メッシュ・モデル・モーションなど |
+| `src/object/` | 描画オブジェクトの基底・空・モデル・モーションなど |
 | `src/game/` | プレイヤー・敵・弾・アイテム・ステージ・背景 |
 | `src/ui/` | HP・ゲージ・数字・コンボ・ダメージ・メッセージ・タイマー |
 | `dx9_compat/` | DirectX 9・DirectInput・XAudio2・XInput・Win32 の互換ヘッダー(SDL・GL・stb は含まない) |
@@ -150,6 +152,8 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 | `third_party/` | 外部ライブラリ(`stb_image.h`)。出典は `third_party/README.md` |
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング。音源の元ファイル名は `data/README.md` |
 | `CMakeLists.txt` | mac / Web 用のビルド定義 |
+| `tools/gen_models.py` | `data/MODEL/` の `.x` を生成する(`python3 tools/gen_models.py`) |
+| `docs/design/` | モデルの設定画(Muse で生成) |
 
 ## 既知の制約
 
@@ -167,5 +171,6 @@ Windows での実ビルドは未確認です(mac と Web のみ確認してい�
 |---|---|
 | `third_party/stb_image.h` | v2.34。MIT / Public Domain の選択制で、本プロジェクトでは MIT を選択(全文はファイル末尾) |
 | 音源(`data/BGM/`・`data/SE/`) | 帰属表示が不要なフリー素材を使用。元のファイル名は `data/README.md` に記録 |
-| モデル・テクスチャ・モーション | 帰属表示が不要なフリー素材を使用 |
+| モデル(`data/MODEL/`) | Muse で生成した設定画(`docs/design/`)をもとに Claude Code が生成 |
+| テクスチャ・モーション | 帰属表示が不要なフリー素材を使用 |
 | このプロジェクト自体 | ライセンスは未設定 |

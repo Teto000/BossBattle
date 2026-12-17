@@ -178,8 +178,6 @@
     <ClCompile Include="src\core\light.cpp" />
     <ClCompile Include="src\object\line.cpp" />
     <ClCompile Include="src\core\main.cpp" />
-    <ClCompile Include="src\object\mesh.cpp" />
-    <ClCompile Include="src\object\meshfield.cpp" />
     <ClCompile Include="src\ui\message.cpp" />
     <ClCompile Include="src\object\model.cpp" />
     <ClCompile Include="src\object\motion.cpp" />
@@ -234,8 +232,6 @@
     <ClInclude Include="src\core\light.h" />
     <ClInclude Include="src\object\line.h" />
     <ClInclude Include="src\core\main.h" />
-    <ClInclude Include="src\object\mesh.h" />
-    <ClInclude Include="src\object\meshfield.h" />
     <ClInclude Include="src\ui\message.h" />
     <ClInclude Include="src\object\model.h" />
     <ClInclude Include="src\object\motion.h" />
