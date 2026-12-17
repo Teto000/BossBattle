@@ -14,3 +14,4 @@
 | 2026-12-17 | リニューアル計画の追加 | #9 | 改修の前提・順番・方式を `docs/renewal-plan.md` にまとめ、`CLAUDE.md` から参照 | [20261217-renewal-plan.md](20261217-renewal-plan.md) |
 | 2026-12-17 | ソースの UTF-8 化 | #10 | CP932 の106ファイルを UTF-8 へ変換し、`.vcxproj` に `/utf-8` を追加 | [20261217-utf8-source.md](20261217-utf8-source.md) |
 | 2026-12-17 | Author 表記と担当範囲の整理 | #11 | AI の表記を処理を変更したファイルに限定し、README に担当範囲を追加 | [20261217-author-readme.md](20261217-author-readme.md) |
+| 2026-12-17 | 軌跡の境界外参照と攻撃判定の修正 | #12 | `COrbit::Update` の範囲外読み込みを直し、攻撃判定を `IsAttacking()` に整理 | [20261217-fix-orbit-attack-check.md](20261217-fix-orbit-attack-check.md) |
