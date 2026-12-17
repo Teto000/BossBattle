@@ -2,6 +2,12 @@
 
 DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscripten)でも動かす。ビルドと起動は `README.md`、ファイルの場所は `.claude/FILE_INDEX.md` を参照する。
 
+## リニューアルの方針
+
+改修の作業の前に `docs/renewal-plan.md` を読む。決定や変更があれば、同じファイルに反映する。
+
+- `feature/player-combo-attacks` はマージせず、派生もしない(参考用)
+
 ## ブランチのルール
 
 - `renewal-develop` には直接コミット・push しない。必ず `feature/内容` 形式の作業ブランチを切り、`renewal-develop` へは PR でマージする

@@ -10,6 +10,7 @@
 | `src/` | ゲーム本体とプラットフォーム層(下表) |
 | `dx9_compat/` | DirectX 9・DirectInput・XAudio2・XInput・Win32 の互換ヘッダー |
 | `third_party/` | 外部ライブラリ(`stb_image.h`) |
+| `docs/renewal-plan.md` | リニューアルの前提・順番・方式 |
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング(実行時にリポジトリ直下から相対で読む) |
 | `web/shell.html` | Web 版のページ(進捗表示・開始ボタン) |
 | `CMakeLists.txt` | mac / Web のビルド定義(`src/` を再帰で収集) |
