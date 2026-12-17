@@ -2,7 +2,7 @@
 //
 // プレイヤーの処理
 // Author:Teruto Sato
-// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理)
+// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理、攻撃の踏み込みと回避での打ち切り、ヒットストップ)
 //
 //=============================================================
 
@@ -42,6 +42,31 @@
 const float CPlayer::fDefaultAttack = 10.0f;	//基本の攻撃力
 const float CPlayer::fDefaultSpeed = 9.0f;		//基本の速度
 
+//-------------------------------
+// 攻撃の調整値
+//-------------------------------
+namespace
+{
+	struct ATTACK_TUNE
+	{
+		float fStep;		//踏み込みの速度
+		int nStepTime;		//踏み込むフレーム数
+		int nCancelTime;	//回避で打ち切れるようになるフレーム
+		int nHitStop;		//1ヒットごとの停止フレーム数
+	};
+
+	//MOTION_ATTACK_1から順
+	const ATTACK_TUNE c_aAttackTune[] =
+	{
+		{ 4.0f, 8, 21, 4 },		//通常攻撃(1段目)
+		{ 4.0f, 8, 26, 5 },		//通常攻撃(2段目)
+		{ 10.0f, 14, 32, 2 },	//回転切り
+	};
+
+	const float c_fInertiaMax = 12.0f;		//走りの勢いの上限
+	const float c_fInertiaDecay = 0.85f;	//走りの勢いの減衰率
+}
+
 //=============================
 // コンストラクタ
 //=============================
@@ -51,6 +76,10 @@ CPlayer::CPlayer() : CObject(0)
 	m_posOld = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//前の位置
 	m_Offset = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//剣先へのオフセット座標
 	m_move = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//移動量
+	m_inertia = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//走りの勢い
+	m_bInputAttack = false;		//通常攻撃の入力
+	m_bInputSpin = false;		//回転切りの入力
+	m_bInputAvoid = false;		//回避の入力
 	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//向き
 	m_vtxMax = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//大きさの最大値
 	m_vtxMin = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//大きさの最小値
@@ -241,6 +270,34 @@ void CPlayer::Uninit()
 //=============================
 void CPlayer::Update()
 {
+	// ジョイパッドでの操作
+	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
+
+	//--------------------------------
+	// 入力の保持
+	//--------------------------------
+	//トリガーは1フレームで消えるため、ヒットストップ中の分を再開まで持ち越す
+	m_bInputAttack |= CInputKeyboard::Trigger(DIK_U) || joypad->Trigger(CInputJoypad::JOYKEY_B);
+	m_bInputSpin |= CInputKeyboard::Trigger(DIK_I) || joypad->Trigger(CInputJoypad::JOYKEY_Y);
+	m_bInputAvoid |= CInputKeyboard::Trigger(DIK_P) || joypad->Trigger(CInputJoypad::JOYKEY_A);
+
+	//--------------------------------
+	// 攻撃強化状態の解除
+	//--------------------------------
+	//離した瞬間を取りこぼさないように、ヒットストップ中も確認する
+	if (CInputKeyboard::Release(DIK_LSHIFT)						//キーが離された
+		|| joypad->Release(CInputJoypad::JOYKEY_RIGHT_SHOULDER)	//ボタンが押された
+		|| m_nNumCombo < nNeedEnhanceCombo)						//コンボ数が足りていない
+	{
+		//非強化状態
+		m_bEnhance = false;
+	}
+
+	if (CGame::GetHitStop())
+	{//ヒットストップ中なら
+		return;
+	}
+
 	//1つ前の位置を保存
 	m_posOld = m_pos;
 
@@ -267,11 +324,21 @@ void CPlayer::Update()
 	if (!CGame::GetFinish() && CGame::GetStart() && !m_bNockBack)
 	{//終了フラグが立っていない or 開始フラグが立っている or ノックバック状態じゃないなら
 		//--------------------------------
+		// 回避での打ち切り
+		//--------------------------------
+		bool bCancel = false;	//このフレームで攻撃を打ち切ったか
+
+		if (IsAttacking() && m_bInputAvoid && !m_status.bAvoidance && m_nAvoidStan <= 0
+			&& m_status.nAttackTime >= c_aAttackTune[m_type - MOTION_ATTACK_1].nCancelTime)
+		{//攻撃の後半で回避が入力されたなら
+			bCancel = true;
+			m_nCntAttack = 0;			//連撃数をリセット
+			ChangeMotion(MOTION_MOVE);	//回避は続く移動処理で始める
+		}
+
+		//--------------------------------
 		// 移動
 		//--------------------------------
-		// ジョイパッドでの操作
-		CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
-
 		if (!IsAttacking())
 		{//攻撃中じゃないなら
 			if (!joypad->IsJoyPadUse(0))
@@ -282,6 +349,11 @@ void CPlayer::Update()
 			{
 				MoveJoypad();	//ジョイパッド
 			}
+		}
+		else
+		{//攻撃中なら
+			TurnAttack();
+			MoveAttack();
 		}
 
 		//移動限界の確認
@@ -296,7 +368,10 @@ void CPlayer::Update()
 		//--------------------------------
 		// 攻撃処理
 		//--------------------------------
-		AttackManager();
+		if (!bCancel)
+		{//打ち切ったフレームは、次の攻撃と当たり判定を行わない
+			AttackManager();
+		}
 
 		//--------------------------------
 		// 弾の発射
@@ -387,6 +462,11 @@ void CPlayer::Update()
 		m_pHP->SetLife(m_status.fLife, m_status.fRemLife);
 	}
 #endif // _DEBUG
+
+	//保持した入力は、更新した1フレームで使い切る
+	m_bInputAttack = false;
+	m_bInputSpin = false;
+	m_bInputAvoid = false;
 }
 
 //=============================
@@ -460,7 +540,7 @@ void CPlayer::MoveKeyboard(int nUpKey, int nDownKey, int nLeftKey, int nRightKey
 	//--------------------------------------
 	// 回避する処理
 	//--------------------------------------
-	if (CInputKeyboard::Trigger(DIK_P)
+	if (m_bInputAvoid
 		&& !m_status.bAvoidance && m_nAvoidStan <= 0)
 	{//キーが押された & 回避状態じゃない & 回避硬直が0以下なら
 		m_status.fSpeed *= 4.0f;		//加速
@@ -573,7 +653,7 @@ void CPlayer::MoveJoypad()
 	//--------------------------------------
 	// 回避する処理
 	//--------------------------------------
-	if (joypad->Trigger(CInputJoypad::JOYKEY_A)
+	if (m_bInputAvoid
 		&& !m_status.bAvoidance && m_nAvoidStan <= 0)
 	{//キーが押された & 回避状態じゃない & 回避硬直が0以下なら
 		m_status.fSpeed *= 4.0f;		//加速
@@ -671,6 +751,51 @@ void CPlayer::MoveJoypad()
 }
 
 //================================
+// 攻撃中の向きの操作(位置は動かさない)
+//================================
+void CPlayer::TurnAttack()
+{
+	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
+
+	int nX = 0;	//右が正
+	int nY = 0;	//奥が正
+
+	if (!joypad->IsJoyPadUse(0))
+	{//キーボード
+		nX = CInputKeyboard::Press(DIK_D) - CInputKeyboard::Press(DIK_A);
+		nY = CInputKeyboard::Press(DIK_W) - CInputKeyboard::Press(DIK_S);
+	}
+	else
+	{//ジョイパッド
+		D3DXVECTOR3 stick = joypad->Stick(CInputJoypad::JOYKEY_LEFT_STICK, 0);
+		nX = (stick.x >= 0.5f) - (stick.x <= -0.5f);
+		nY = (stick.y <= -0.5f) - (stick.y >= 0.5f);
+	}
+
+	if (nX != 0 || nY != 0)
+	{//入力があるなら
+		m_rotDest.y = CGame::GetCamera()->GetRot().y + atan2f((float)-nX, (float)-nY);
+	}
+}
+
+//================================
+// 攻撃中の移動(踏み込みと走りの勢い)
+//================================
+void CPlayer::MoveAttack()
+{
+	const ATTACK_TUNE& tune = c_aAttackTune[m_type - MOTION_ATTACK_1];
+
+	if (m_status.nAttackTime <= tune.nStepTime)
+	{//踏み込み中なら前方向へ進む
+		m_pos.x -= sinf(m_rot.y) * tune.fStep;
+		m_pos.z -= cosf(m_rot.y) * tune.fStep;
+	}
+
+	m_pos += m_inertia;
+	m_inertia *= c_fInertiaDecay;
+}
+
+//================================
 // 角度の設定
 //================================
 void CPlayer::SetRot()
@@ -722,35 +847,17 @@ void CPlayer::SetRot()
 //================================
 void CPlayer::AttackManager()
 {
-	// ジョイパッドでの操作
-	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
-
-	//攻撃キー用変数宣言
-	int nNorAtkKey = DIK_U;
-	int nSpinAtkKey = DIK_I;
-
-	//--------------------------------
-	// 攻撃強化状態の解除
-	//--------------------------------
-	if (CInputKeyboard::Release(DIK_LSHIFT)						//キーが離された
-		|| joypad->Release(CInputJoypad::JOYKEY_RIGHT_SHOULDER)	//ボタンが押された
-		|| m_nNumCombo < nNeedEnhanceCombo)						//コンボ数が足りていない
-	{
-		//非強化状態
-		m_bEnhance = false;
-	}
-
 	switch (m_type)
 	{
 	//------------------------------------------
 	// 待機中なら
 	//------------------------------------------
 	case MOTION_IDOL:
-		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
+		if (m_bInputAttack)
 		{
 			ChangeMotion(MOTION_ATTACK_1);
 		}
-		else if (CInputKeyboard::Trigger(nSpinAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_Y))
+		else if (m_bInputSpin)
 		{
 			ChangeMotion(MOTION_ATTACK_SPIN);
 		}
@@ -765,11 +872,11 @@ void CPlayer::AttackManager()
 	// 移動中なら
 	//------------------------------------------
 	case MOTION_MOVE:
-		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
+		if (m_bInputAttack)
 		{
 			ChangeMotion(MOTION_ATTACK_1);
 		}
-		else if (CInputKeyboard::Trigger(nSpinAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_Y))
+		else if (m_bInputSpin)
 		{
 			ChangeMotion(MOTION_ATTACK_SPIN);
 		}
@@ -784,11 +891,11 @@ void CPlayer::AttackManager()
 	// 通常攻撃(1)なら
 	//------------------------------------------
 	case MOTION_ATTACK_1:
-		if (CInputKeyboard::Trigger(nNorAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_B))
+		if (m_bInputAttack)
 		{
 			ChangeMotion(MOTION_ATTACK_2);
 		}
-		else if (CInputKeyboard::Trigger(nSpinAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_Y))
+		else if (m_bInputSpin)
 		{
 			ChangeMotion(MOTION_ATTACK_SPIN);
 		}
@@ -798,7 +905,7 @@ void CPlayer::AttackManager()
 	// 通常攻撃(2)なら
 	//------------------------------------------
 	case MOTION_ATTACK_2:
-		if (CInputKeyboard::Trigger(nSpinAtkKey) || joypad->Trigger(CInputJoypad::JOYKEY_Y))
+		if (m_bInputSpin)
 		{
 			ChangeMotion(MOTION_ATTACK_SPIN);
 		}
@@ -920,6 +1027,7 @@ void CPlayer::Attack()
 
 		//待機モーションにする
 		ChangeMotion(MOTION_IDOL);
+		return;
 	}
 	else
 	{
@@ -1055,6 +1163,9 @@ void CPlayer::HitSword()
 			// コンボ数の加算
 			//-----------------------------
 			CGame::GetPlayer()->AddCombo(m_status.nComboValue);
+
+			//ヒットストップ
+			CGame::SetHitStop(c_aAttackTune[m_type - MOTION_ATTACK_1].nHitStop);
 
 			//------------------------------
 			// 攻撃の終了処理
@@ -1609,6 +1720,24 @@ void CPlayer::ChangeMotion(MOTION_TYPE type)
 		m_status.nAttackTime = 0;	//攻撃時間のリセット
 		m_bFinishAttack = false;	//ダメージを与えていない状態にする
 		m_bCntAttack = false;		//連撃数を数えられる状態にする
+
+		//打ち切った多段技のヒット状況を持ち越さない
+		m_bHit = false;
+		m_nCntHit = 0;
+		m_nHitTime = 0;
+
+		//走りから出した時だけ、直前の移動量を勢いとして残す
+		m_inertia = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+		if (m_typeOld == MOTION_MOVE)
+		{
+			m_inertia = D3DXVECTOR3(m_pos.x - m_posOld.x, 0.0f, m_pos.z - m_posOld.z);
+
+			float fLength = sqrtf(D3DXVec3Dot(&m_inertia, &m_inertia));
+			if (fLength > c_fInertiaMax)
+			{
+				m_inertia *= c_fInertiaMax / fLength;
+			}
+		}
 
 		if (m_nNumCombo < nNeedEnhanceCombo)
 		{//コンボ数が足りないなら

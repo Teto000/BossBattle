@@ -30,6 +30,7 @@ mac: OpenGL 3.3 core / Web: WebGL2(OpenGL ES 3.0)
 | mac / Web 対応(SDL2 + OpenGL / WebGL2) | `src/platform/`、`web/`、`CMakeLists.txt`、`Makefile` |
 | 不具合の修正(空の球、境界外書き込み、初期化漏れ) | `sky`、`mesh`、`object` |
 | プレイヤーの攻撃モーションの改良 | `data/MOTION/player.txt`、`player` |
+| 攻撃の踏み込みと走りの勢い、回避での打ち切り、命中時のヒットストップ | `player`、`game`、`enemy`、`orbit` |
 | 整理(ディレクトリ構成、未使用コードの削除、UTF-8 化) | 全体 |
 
 ### 自分が判断したこと
@@ -76,7 +77,7 @@ Web 版では、これらのオプションは使えません。
 | U | 通常攻撃 |
 | I | 回転攻撃 |
 | O | 弾の発射 |
-| P | 回避 |
+| P | 回避(攻撃の後半は、攻撃を打ち切って回避できる) |
 | LSHIFT | 攻撃の強化(コンボ数が必要) |
 | SPACE | ロックオンの切替 |
 | Q / E | カメラの左・右回転 |

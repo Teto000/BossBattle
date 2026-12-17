@@ -2,6 +2,7 @@
 //
 // エネミーの処理
 // Author:Teruto Sato
+// Modified : Claude Code(ヒットストップ)
 //
 //===================================================
 
@@ -197,6 +198,11 @@ void CEnemy::Uninit()
 //========================
 void CEnemy::Update()
 {
+	if (CGame::GetHitStop())
+	{//ヒットストップ中なら
+		return;
+	}
+
 	//前の位置の保存
 	m_posOld = m_pos;
 

@@ -2,7 +2,7 @@
 //
 // プレイヤーヘッダー
 // Author:Teruto Sato
-// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理)
+// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理、攻撃の踏み込みと回避での打ち切り、ヒットストップ)
 //
 //===================================================
 #ifndef _PLAYER_H_
@@ -147,6 +147,8 @@ private:
 	void MoveKeyboard(int nUpKey, int nDownKey, int nLeftKey, int nRightKey);	//移動
 	void MoveJoypad();			//ジョイパッドを使った移動
 	void SetRot();				//角度の設定
+	void TurnAttack();			//攻撃中の向きの操作
+	void MoveAttack();			//攻撃中の移動
 
 	void AttackManager();		//攻撃の管理
 	void EnhanceAttack();		//攻撃を強化する処理
@@ -178,6 +180,7 @@ private:
 	D3DXVECTOR3 m_posOld;		//前の位置
 	D3DXVECTOR3 m_Offset;		//剣先へのオフセット座標
 	D3DXVECTOR3 m_move;			//移動量
+	D3DXVECTOR3 m_inertia;		//走りの勢い
 	D3DXVECTOR3 m_rot;			//向き
 	D3DXVECTOR3 m_rotDest;		//目的の向き
 	D3DXVECTOR3 m_vtxMax;		//大きさの最大値
@@ -202,6 +205,9 @@ private:
 	bool m_bNockBack;			//ノックバックしている状態
 	bool m_bEnhance;			//技が強化される状態
 	bool m_bCntAttack;			//連撃数を数える状態
+	bool m_bInputAttack;		//通常攻撃の入力
+	bool m_bInputSpin;			//回転切りの入力
+	bool m_bInputAvoid;			//回避の入力
 	CHP*		m_pHP;			//HP
 	CCombo*		m_pCombo;		//コンボ
 	CDamage*	m_pDamage;		//ダメージ
