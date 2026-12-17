@@ -2,6 +2,7 @@
 //
 // ゲームの処理
 // Author : Sato Teruto
+// Modified : Claude Code(ヒットストップ)
 //
 //===================================================
 
@@ -40,6 +41,8 @@ bool CGame::m_bDeathEnemny = false;			//敵が死んでいるか
 bool CGame::m_bDeathPlayer = false;			//プレイヤーが死んでいるか
 bool CGame::m_bFinish = false;				//終了フラグ
 bool CGame::m_bStart = false;				//開始フラグ
+int CGame::m_nHitStop = 0;					//ヒットストップの残りフレーム
+bool CGame::m_bHitStop = false;				//ヒットストップ中か
 
 CCamera*	CGame::m_pCamera = nullptr;		//カメラ
 CPlayer*	CGame::m_pPlayer = nullptr;		//プレイヤー
@@ -82,6 +85,8 @@ HRESULT CGame::Init()
 	m_bDeathPlayer = false;
 	m_bFinish = false;
 	m_bStart = false;
+	m_nHitStop = 0;
+	m_bHitStop = false;
 	m_nNumMessage = 3;
 	m_nCntMessage = 60;
 
@@ -150,6 +155,13 @@ void CGame::Uninit()
 //===========================
 void CGame::Update()
 {
+	//命中したフレームは全員が更新を終え、停止は次のフレームから効かせる
+	m_bHitStop = m_nHitStop > 0;
+	if (m_bHitStop)
+	{
+		m_nHitStop--;
+	}
+
 	if (m_bDeathEnemny)
 	{//敵が死んでいるなら
 		m_pEnemy = nullptr;

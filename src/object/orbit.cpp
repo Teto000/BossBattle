@@ -2,7 +2,7 @@
 //
 // 軌跡の処理
 // Author:Teruto Sato
-// Modified : Claude Code(軌跡の境界外参照を修正)
+// Modified : Claude Code(軌跡の境界外参照を修正、ヒットストップ)
 //
 //===================================================
 
@@ -114,6 +114,11 @@ void COrbit::Uninit()
 //==========================
 void COrbit::Update()
 {
+	if (CGame::GetHitStop())
+	{//止めないと同じ座標が積まれ、軌跡が潰れる
+		return;
+	}
+
 	VERTEX_3D*pVtx;		//頂点情報へのポインタ
 
 	//頂点バッファをロックし、頂点情報へのポインタを取得
