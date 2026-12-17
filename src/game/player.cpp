@@ -2,7 +2,7 @@
 //
 // プレイヤーの処理
 // Author:Teruto Sato
-// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理、攻撃の踏み込みと回避での打ち切り、ヒットストップ)
+// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理、攻撃の踏み込みと回避での打ち切り、ヒットストップ、命中時の画面揺れ)
 //
 //=============================================================
 
@@ -58,13 +58,18 @@ namespace
 	//MOTION_ATTACK_1から順
 	const ATTACK_TUNE c_aAttackTune[] =
 	{
-		{ 4.0f, 8, 21, 4 },		//通常攻撃(1段目)
-		{ 4.0f, 8, 26, 5 },		//通常攻撃(2段目)
-		{ 10.0f, 14, 32, 2 },	//回転切り
+		{ 4.0f, 8, 21, 8 },		//通常攻撃(1段目)
+		{ 4.0f, 8, 26, 10 },	//通常攻撃(2段目)
+		{ 10.0f, 14, 32, 4 },	//回転切り
 	};
 
 	const float c_fInertiaMax = 12.0f;		//走りの勢いの上限
 	const float c_fInertiaDecay = 0.85f;	//走りの勢いの減衰率
+
+	//剣の命中時の画面揺れ(敵のハンマー攻撃より弱くする)
+	const int c_nHitShakeTime = 6;			//揺らすフレーム数
+	const float c_fHitShakePower = 0.1f;	//揺れの量
+	const float c_fHitShakeMax = 60.0f;		//揺れの大きさの最大値
 }
 
 //=============================
@@ -1166,6 +1171,13 @@ void CPlayer::HitSword()
 
 			//ヒットストップ
 			CGame::SetHitStop(c_aAttackTune[m_type - MOTION_ATTACK_1].nHitStop);
+
+			//画面揺れ(被弾などの揺れが続いている間は上書きしない)
+			if (!CGame::GetCamera()->IsShaking())
+			{//揺れていないなら
+				CGame::GetCamera()->ShakeCamera(c_nHitShakeTime, c_fHitShakePower
+					, D3DXVECTOR3(c_fHitShakeMax, c_fHitShakeMax, c_fHitShakeMax));
+			}
 
 			//------------------------------
 			// 攻撃の終了処理

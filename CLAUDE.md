@@ -6,6 +6,7 @@ DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscrip
 
 改修の作業の前に `docs/renewal-plan.md` を読む。決定や変更があれば、同じファイルに反映する。
 
+- 大掛かりな改修や動きが変わる変更は `/hunt` で行う
 - `feature/player-combo-attacks` はマージせず、派生もしない(参考用)
 
 ## ブランチのルール

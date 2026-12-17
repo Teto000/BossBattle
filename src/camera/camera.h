@@ -2,6 +2,7 @@
 //
 // カメラヘッダー
 // Author : Sato Teruto
+// Modified : Claude Code(振動中かの取得を追加)
 //
 //===================================================
 #ifndef _CAMERA_H_	//このマクロが定義されてなかったら
@@ -40,6 +41,7 @@ public:
 	//------------------
 	D3DXVECTOR3 GetRot();
 	bool GetLockOn() { return m_bLockOn; };	//ロックオン状態の取得
+	bool IsShaking() { return m_nQuakeFreamCount > 0; }	//振動中かの取得
 
 private:
 	void Turn();		//旋回
