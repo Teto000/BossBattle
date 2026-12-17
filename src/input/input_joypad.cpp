@@ -1,9 +1,8 @@
 //===================================================
 //
 // ジョイパッドの処理
-// Author : Koduna Hirohito
-// Author : Sato Teruto
-// Author : Claude Code
+// Author   : Koduna Hirohito(ベース)
+// Modified : Sato Teruto
 //
 //===================================================
 

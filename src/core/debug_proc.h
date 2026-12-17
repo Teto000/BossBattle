@@ -2,7 +2,6 @@
 //
 // デバッグヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _DEBUG_PROC_H_

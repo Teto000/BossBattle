@@ -2,7 +2,6 @@
 //
 // バレットヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //=============================================
 #ifndef _BULLET_H_

@@ -2,7 +2,7 @@
 //
 // オブジェクトの処理
 // Author : Sato Teruto
-// Author : Claude Code
+// Modified : Claude Code(ポインタの初期化漏れを修正)
 //
 //===================================================
 

@@ -2,7 +2,6 @@
 //
 // リザルトヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _RESULT_H_

@@ -13,3 +13,4 @@
 | 2026-12-16 | 未使用コードの削除 | #8 | 未使用の関数・インライン・メンバー変数・enum・コメントアウトコード・`data/mqo/*.mqo` を削除。数値がずれる enum や表と対応する値は残した | [20261216-remove-unused-code.md](20261216-remove-unused-code.md) |
 | 2026-12-17 | リニューアル計画の追加 | #9 | 改修の前提・順番・方式を `docs/renewal-plan.md` にまとめ、`CLAUDE.md` から参照 | [20261217-renewal-plan.md](20261217-renewal-plan.md) |
 | 2026-12-17 | ソースの UTF-8 化 | #10 | CP932 の106ファイルを UTF-8 へ変換し、`.vcxproj` に `/utf-8` を追加 | [20261217-utf8-source.md](20261217-utf8-source.md) |
+| 2026-12-17 | Author 表記と担当範囲の整理 | #11 | AI の表記を処理を変更したファイルに限定し、README に担当範囲を追加 | [20261217-author-readme.md](20261217-author-readme.md) |

@@ -2,7 +2,6 @@
 //
 // インプットヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _INPUT_H_

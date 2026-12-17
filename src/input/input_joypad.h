@@ -1,9 +1,8 @@
 //===================================================
 //
 // ジョイパッドヘッダー
-// Author: Koduna Hirohito
-// Author : Sato Teruto
-// Author : Claude Code
+// Author   : Koduna Hirohito(ベース)
+// Modified : Sato Teruto
 //
 //===================================================
 #ifndef _INPUT_JOYPAD_H_

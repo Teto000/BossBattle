@@ -2,7 +2,7 @@
 //
 // プレイヤーの処理
 // Author:Teruto Sato
-// Author : Claude Code
+// Modified : Claude Code(攻撃終了時のモーション補間)
 //
 //=============================================================
 

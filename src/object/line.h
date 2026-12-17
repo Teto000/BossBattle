@@ -2,7 +2,6 @@
 //
 // ラインヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _LINE_H_

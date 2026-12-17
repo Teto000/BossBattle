@@ -1,7 +1,8 @@
 //**************************************************
 // 
 // texture.cpp
-// Author  : katsuki mizuki
+// Author   : katsuki mizuki(ベース)
+// Modified : Sato Teruto
 // 
 //**************************************************
 

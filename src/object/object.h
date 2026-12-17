@@ -2,7 +2,7 @@
 //
 // オブジェクトヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
+// Modified : Claude Code(空の種類 OBJTYPE_SKY を追加)
 //
 //===================================================
 #ifndef _OBJECT_H_

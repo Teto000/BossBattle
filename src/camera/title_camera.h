@@ -2,7 +2,6 @@
 //
 // タイトルカメラヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _TITLE_CAMERA_H_	//このマクロが定義されてなかったら

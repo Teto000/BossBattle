@@ -2,7 +2,6 @@
 //
 // ビルボードヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _BILLBOARD_H_

@@ -2,7 +2,6 @@
 //
 // サウンドヘッダー
 // Author : Sato Teruto
-// Author : Claude Code
 //
 //===================================================
 #ifndef _SOUND_H_
