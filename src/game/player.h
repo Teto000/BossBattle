@@ -2,7 +2,7 @@
 //
 // プレイヤーヘッダー
 // Author:Teruto Sato
-// Modified : Claude Code(攻撃終了時のモーション補間)
+// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理)
 //
 //===================================================
 #ifndef _PLAYER_H_
@@ -152,7 +152,7 @@ private:
 	void EnhanceAttack();		//攻撃を強化する処理
 	void Attack();				//攻撃処理
 	void HitSword();			//剣が当たった処理
-	bool GetOutAttack(bool equal, bool bAnd);	//攻撃状態かどうかを返す
+	bool IsAttacking() const;				//攻撃中かどうかを返す
 
 	void SetModel();											//モデルの設定
 	void GetFileMotion();										//ファイルを使ったモーションの取得

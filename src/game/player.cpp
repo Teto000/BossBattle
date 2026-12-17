@@ -2,7 +2,7 @@
 //
 // プレイヤーの処理
 // Author:Teruto Sato
-// Modified : Claude Code(攻撃終了時のモーション補間)
+// Modified : Claude Code(攻撃終了時のモーション補間、攻撃判定の整理)
 //
 //=============================================================
 
@@ -247,7 +247,7 @@ void CPlayer::Update()
 	//--------------------------------
 	// モーションのリセット
 	//--------------------------------
-	if (GetOutAttack(false, true))
+	if (!IsAttacking())
 	{//攻撃モーションじゃないなら
 		//待機モーションにする
 		ChangeMotion(MOTION_IDOL);
@@ -272,7 +272,7 @@ void CPlayer::Update()
 		// ジョイパッドでの操作
 		CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-		if (GetOutAttack(false, true))
+		if (!IsAttacking())
 		{//攻撃中じゃないなら
 			if (!joypad->IsJoyPadUse(0))
 			{//ジョイパッドが使われていないなら
@@ -888,7 +888,7 @@ void CPlayer::Attack()
 		m_pOrbit->SetOffset(D3DXVECTOR3(0.0f, -20.0f, -300.0f));
 	}
 
-	if (GetOutAttack(false, true))
+	if (!IsAttacking())
 	{//攻撃モーション中じゃないなら
 		return;
 	}
@@ -1090,68 +1090,13 @@ void CPlayer::HitSword()
 }
 
 //================================
-// 攻撃状態かどうかを返す
-// 第一引数：true:== , false:!=
-// 第二引数：true:&& , false:||
+// 攻撃中かどうかを返す
 //================================
-bool CPlayer::GetOutAttack(bool equal, bool bAnd)
+bool CPlayer::IsAttacking() const
 {
-	if (equal)
-	{//攻撃状態なら
-		if (bAnd)
-		{
-			//----------------------------
-			// 攻撃状態全部なら
-			//----------------------------
-			if (m_type == MOTION_ATTACK_1
-				&& m_type == MOTION_ATTACK_2
-				&& m_type == MOTION_ATTACK_SPIN)
-			{
-				return true;
-			}
-		}
-		else
-		{
-			//----------------------------
-			// 攻撃状態どれかなら
-			//----------------------------
-			if (m_type == MOTION_ATTACK_1
-				|| m_type == MOTION_ATTACK_2
-				|| m_type == MOTION_ATTACK_SPIN)
-			{
-				return true;
-			}
-		}
-	}
-	else
-	{//攻撃状態じゃないなら
-		if (bAnd)
-		{
-			//----------------------------
-			// 攻撃状態全部じゃないなら
-			//----------------------------
-			if (m_type != MOTION_ATTACK_1
-				&& m_type != MOTION_ATTACK_2
-				&& m_type != MOTION_ATTACK_SPIN)
-			{
-				return true;
-			}
-		}
-		else
-		{
-			//----------------------------
-			// 攻撃状態どれかじゃないなら
-			//----------------------------
-			if (m_type != MOTION_ATTACK_1
-				|| m_type != MOTION_ATTACK_2
-				|| m_type != MOTION_ATTACK_SPIN)
-			{
-				return true;
-			}
-		}
-	}
-
-	return false;
+	return m_type == MOTION_ATTACK_1
+		|| m_type == MOTION_ATTACK_2
+		|| m_type == MOTION_ATTACK_SPIN;
 }
 
 //================================
@@ -1654,7 +1599,7 @@ void CPlayer::ChangeMotion(MOTION_TYPE type)
 	m_pOrbit->SetOffset(m_Offset);
 
 	//モーション情報の初期化
-	if (GetOutAttack(true, false))
+	if (IsAttacking())
 	{//どれか攻撃モーションなら
 		//SEの再生
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_SLASH);
