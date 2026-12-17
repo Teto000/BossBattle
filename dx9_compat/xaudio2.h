@@ -1,6 +1,6 @@
 //===================================================
 //
-// XAudio2�݊��w�b�_�[(SDK��ˑ��E�{�C�X�̏�Ԃ������AXAudio2Mix�ŉ����f�[�^�փ~�b�N�X����)
+// XAudio2互換ヘッダー(SDK非依存・ボイスの状態を持ち、XAudio2Mixで音声データへミックスする)
 // Author : Claude Code
 //
 //===================================================
@@ -13,7 +13,7 @@
 #include "win32.h"
 
 //=======================================
-// �g�`�t�H�[�}�b�g(fmt�`�����N�̃o�C�g������̂܂ܓǂݍ��ނ���1�o�C�g�l��)
+// 波形フォーマット(fmtチャンクのバイト列をそのまま読み込むため1バイト詰め)
 //=======================================
 #pragma pack(push, 1)
 struct WAVEFORMATEX
@@ -43,7 +43,7 @@ static_assert(sizeof(WAVEFORMATEX) == 18, "WAVEFORMATEX size");
 static_assert(sizeof(WAVEFORMATEXTENSIBLE) == 40, "WAVEFORMATEXTENSIBLE size");
 
 //=======================================
-// �o�b�t�@�ƍĐ����
+// バッファと再生状態
 //=======================================
 #define XAUDIO2_END_OF_STREAM 0x0040
 
@@ -68,7 +68,7 @@ struct XAUDIO2_VOICE_STATE
 };
 
 //=======================================
-// �{�C�X�̓o�^��(�~�L�T�[�ƃQ�[���X���b�h��������Ԃ�G�邽�߁A�{�C�X�̑���͂��ׂĂ���mutex�Ŏ��)
+// ボイスの登録簿(ミキサーとゲームスレッドが同じ状態を触るため、ボイスの操作はすべてこのmutexで守る)
 //=======================================
 struct IXAudio2SourceVoice;
 struct XAudio2Registry
@@ -84,7 +84,7 @@ struct XAudio2Registry
 };
 
 //=======================================
-// �{�C�X(Stop=�ꎞ��~�ňʒu�ێ��AFlush=�L���[�ƈʒu��j���B���ۂ̃~�b�N�X��XAudio2Mix���s��)
+// ボイス(Stop=一時停止で位置保持、Flush=キューと位置を破棄。実際のミックスはXAudio2Mixが行う)
 //=======================================
 #define XAUDIO2_LOOP_INFINITE 255
 
@@ -98,12 +98,12 @@ struct IXAudio2SourceVoice
 	struct Queued
 	{
 		XAUDIO2_BUFFER buffer;
-		UINT nLoopsLeft;	// �c��̃��[�v�񐔁BXAUDIO2_LOOP_INFINITE�͌��炳�Ȃ�
+		UINT nLoopsLeft;	// 残りのループ回数。XAUDIO2_LOOP_INFINITEは減らさない
 	};
 
 	WAVEFORMATEX format;
 	std::vector<Queued> queue;
-	double fPos;	// �擪�o�b�t�@���̍Đ��ʒu(�t���[���P��)
+	double fPos;	// 先頭バッファ内の再生位置(フレーム単位)
 	bool bRunning;
 
 	void DestroyVoice()
@@ -150,7 +150,7 @@ struct IXAudio2SourceVoice
 };
 
 //=======================================
-// XAudio2�G���W��(�{�C�X��new�Ő������ADestroyVoice�Ŕj�������)
+// XAudio2エンジン(ボイスはnewで生成し、DestroyVoiceで破棄される)
 //=======================================
 struct IXAudio2
 {
@@ -186,8 +186,8 @@ inline HRESULT XAudio2Create(IXAudio2** ppXAudio2, UINT = 0)
 }
 
 //=======================================
-// �~�L�T�[(16bit PCM��1ch/2ch�̂ݑΉ��B�Đ����̑S�{�C�X����`��Ԃ�outRate�֕ϊ����ĉ��Z���AS16�X�e���I�ŕԂ�)
-// �f�o�C�X�̃R�[���o�b�N����ĂԁB�{�C�X�̏�Ԃ�XAudio2Registry��mutex�Ŏ���Ă���
+// ミキサー(16bit PCMの1ch/2chのみ対応。再生中の全ボイスを線形補間でoutRateへ変換して加算し、S16ステレオで返す)
+// デバイスのコールバックから呼ぶ。ボイスの状態はXAudio2Registryのmutexで守られている
 //=======================================
 inline void XAudio2Mix(int16_t* pOut, int nFrames, int nOutRate)
 {
@@ -213,7 +213,7 @@ inline void XAudio2Mix(int16_t* pOut, int nFrames, int nOutRate)
 				continue;
 			}
 
-			// ���̃t���[���́A���[�v���c���Ă���ΐ擪�֖߂�B�Ȃ���Γ����t���[�����g��(��Ԃ��Ȃ�)
+			// 次のフレームは、ループが残っていれば先頭へ戻る。なければ同じフレームを使う(補間しない)
 			const int16_t* pData = (const int16_t*)head.buffer.pAudioData;
 			const size_t nIdx = (size_t)pVoice->fPos;
 			const float fFrac = (float)(pVoice->fPos - (double)nIdx);

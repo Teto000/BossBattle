@@ -1,13 +1,13 @@
 //===================================================
 //
-// ƒfƒoƒbƒO‚Ìˆ—
+// ãƒ‡ãƒãƒƒã‚°ã®å‡¦ç†
 // Author : Sato Teruto
 //			Arita Meigen
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include <stdarg.h>
 #include <string>
@@ -17,14 +17,14 @@
 #include "application.h"
 
 //------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //------------------------
 LPD3DXFONT CDebugProc::m_pFont = nullptr;
 std::string CDebugProc::m_Str = {};
 int CDebugProc::m_nCntData = 0;
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CDebugProc::CDebugProc()
 {
@@ -32,7 +32,7 @@ CDebugProc::CDebugProc()
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CDebugProc::~CDebugProc()
 {
@@ -40,13 +40,13 @@ CDebugProc::~CDebugProc()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CDebugProc::Init()
 {
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	// ƒfƒoƒbƒOî•ñ•\¦—pƒtƒHƒ“ƒg‚Ì¶¬
+	// ãƒ‡ãƒãƒƒã‚°æƒ…å ±è¡¨ç¤ºç”¨ãƒ•ã‚©ãƒ³ãƒˆã®ç”Ÿæˆ
 	D3DXCreateFont(pDevice, 18, 0, 0, 0, FALSE, SHIFTJIS_CHARSET,
 		OUT_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, _T("Terminal"), &m_pFont);
 
@@ -54,60 +54,60 @@ HRESULT CDebugProc::Init()
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CDebugProc::Uninit()
 {
-	//•¶š—ñ‚Ì‰ğ•ú
+	//æ–‡å­—åˆ—ã®è§£æ”¾
 	m_pFont = nullptr;
 	m_Str[0] = NULL;
 }
 
 //===========================
-// •¶š—ñ‚Ì“o˜^
+// æ–‡å­—åˆ—ã®ç™»éŒ²
 //===========================
 void CDebugProc::Print(const char* pFormat, ...)
 {
-	va_list ap;	//‰Â•Ïˆø”\‘¢‘Ì‚Ì’è‹`
+	va_list ap;	//å¯å¤‰å¼•æ•°æ§‹é€ ä½“ã®å®šç¾©
 
-	va_start(ap, pFormat);	//‰Â•Ïˆø”\‘¢‘Ì‚Ì‰Šú‰»
+	va_start(ap, pFormat);	//å¯å¤‰å¼•æ•°æ§‹é€ ä½“ã®åˆæœŸåŒ–
 
 	m_Str += "\n";
 
 	for (int i = 0; i < (signed)strlen(pFormat); i++)
-	{//•¶š—ñ‚Ì”‚¾‚¯‰ñ‚·
+	{//æ–‡å­—åˆ—ã®æ•°ã ã‘å›ã™
 		if (pFormat[i] == '%')
-		{//•¶š‚ª%‚È‚ç
+		{//æ–‡å­—ãŒ%ãªã‚‰
 			if (pFormat[i + 1] == 'd')
-			{//Ÿ‚Ì’l‚ªd‚È‚ç
+			{//æ¬¡ã®å€¤ãŒdãªã‚‰
 				//-------------------
-				// intŒ^‚Ì’l‚ğŒ‹‡
+				// intå‹ã®å€¤ã‚’çµåˆ
 				//-------------------
-				int type = va_arg(ap, int);	//ˆø”‚©‚ç’l‚ğæ‚èo‚·
+				int type = va_arg(ap, int);	//å¼•æ•°ã‹ã‚‰å€¤ã‚’å–ã‚Šå‡ºã™
 				m_Str += std::to_string(type);
 			}
 			else if (pFormat[i + 1] == 'f')
-			{//Ÿ‚Ì’l‚ªf‚È‚ç
+			{//æ¬¡ã®å€¤ãŒfãªã‚‰
 				//-------------------
-				// floatŒ^‚Ì’l‚ğŒ‹‡
+				// floatå‹ã®å€¤ã‚’çµåˆ
 				//-------------------
 				double type = va_arg(ap, double);
 				m_Str += std::to_string(type);
 			}
 
-			i++;	//•¶š”Ô†‚Ì‰ÁZ
+			i++;	//æ–‡å­—ç•ªå·ã®åŠ ç®—
 		}
 		else
 		{
-			m_Str += pFormat[i];	//•¶š‚ğŒ‹‡
+			m_Str += pFormat[i];	//æ–‡å­—ã‚’çµåˆ
 		}
 	}
 
-	va_end(ap);	//‰Â•Ïˆø”\‘¢‘Ì‚Ìˆ•ª
+	va_end(ap);	//å¯å¤‰å¼•æ•°æ§‹é€ ä½“ã®å‡¦åˆ†
 }
 
 //===========================
-// •`‰æ
+// æç”»
 //===========================
 void CDebugProc::Draw()
 {
@@ -116,12 +116,12 @@ void CDebugProc::Draw()
 
 	wsprintf(str, &m_Str[0]);
 
-	// ƒeƒLƒXƒg•`‰æ
+	// ãƒ†ã‚­ã‚¹ãƒˆæç”»
 	if (m_pFont != nullptr)
 	{
 		m_pFont->DrawText(NULL, str, -1, &rect, DT_LEFT, D3DCOLOR_ARGB(0xff, 0xff, 0xff, 0xff));
 	}
 
-	//ƒeƒLƒXƒgƒŠƒZƒbƒg
+	//ãƒ†ã‚­ã‚¹ãƒˆãƒªã‚»ãƒƒãƒˆ
 	m_Str = {};
 }

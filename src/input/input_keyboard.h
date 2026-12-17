@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒL[ƒ{[ƒhƒwƒbƒ_[
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,58 +9,58 @@
 #define _INPUT_KEYBOARD_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
-#define DIRECTINPUT_VERSION (0x0800)		//ƒrƒ‹ƒh‚ÌŒx‘Îˆ—pƒ}ƒNƒ
+#define DIRECTINPUT_VERSION (0x0800)		//ãƒ“ãƒ«ãƒ‰æ™‚ã®è­¦å‘Šå¯¾å‡¦ç”¨ãƒã‚¯ãƒ­
 #include "dx9_compat/dinput.h"
 
 //--------------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒã‚¯ãƒ­å®šç¾©
 //--------------------------------
-#define NUM_KEY_MAX		(256)	// ƒL[‚ÌÅ‘å”iƒL[ƒ{[ƒhj
+#define NUM_KEY_MAX		(256)	// ã‚­ãƒ¼ã®æœ€å¤§æ•°ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼‰
 
 //================================
-// ƒL[ƒ{[ƒhƒNƒ‰ƒX‚Ì’è‹`
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CInputKeyboard
 {
 public:
 	//--------------------------------------------------
-	// ƒL[ƒ{[ƒh‚Ì\‘¢‘Ì
+	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®æ§‹é€ ä½“
 	//--------------------------------------------------
 	typedef struct
 	{
-		LPDIRECTINPUT8			pInput;							// DirectInputƒIƒuƒWƒFƒNƒg‚Ö‚Ìƒ|ƒCƒ“ƒ^
-		LPDIRECTINPUTDEVICE8	pDevKeyboard;					// “ü—ÍƒfƒoƒCƒX(ƒL[ƒ{[ƒh)‚Ö‚Ìƒ|ƒCƒ“ƒ^
-		BYTE					aKeyState[NUM_KEY_MAX];			// ƒL[ƒ{[ƒh‚ÌƒvƒŒƒXî•ñ
-		BYTE					aKeyStateTrigger[NUM_KEY_MAX];	// ƒL[ƒ{[ƒh‚ÌƒgƒŠƒK[î•ñ
-		BYTE					aKeyStateRelease[NUM_KEY_MAX];	// ƒL[ƒ{[ƒh‚ÌƒŠƒŠ[ƒXî•ñ
+		LPDIRECTINPUT8			pInput;							// DirectInputã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ã®ãƒã‚¤ãƒ³ã‚¿
+		LPDIRECTINPUTDEVICE8	pDevKeyboard;					// å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹(ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰)ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+		BYTE					aKeyState[NUM_KEY_MAX];			// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒ—ãƒ¬ã‚¹æƒ…å ±
+		BYTE					aKeyStateTrigger[NUM_KEY_MAX];	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±
+		BYTE					aKeyStateRelease[NUM_KEY_MAX];	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ãƒªãƒªãƒ¼ã‚¹æƒ…å ±
 	}Keyboard;
 
-	CInputKeyboard();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CInputKeyboard();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CInputKeyboard();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CInputKeyboard();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
-	HRESULT Init(HINSTANCE hInstance, HWND hWnd);	//‰Šú‰»
-	void Uninit(void);	//I—¹
-	void Update(void);	//XV
+	HRESULT Init(HINSTANCE hInstance, HWND hWnd);	//åˆæœŸåŒ–
+	void Uninit(void);	//çµ‚äº†
+	void Update(void);	//æ›´æ–°
 
 	//------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
-	static bool AllPress(void);		// ‘SƒL[ƒvƒŒƒXˆ—
-	static bool Press(int nKey);	// ƒvƒŒƒXˆ—
-	static bool AllTrigger(void);	// ‘SƒL[ƒgƒŠƒK[ˆ—
-	static bool Trigger(int nKey);	// ƒgƒŠƒK[ˆ—
-	static bool Release(int nKey);	// ƒŠƒŠ[ƒXˆ—
+	static bool AllPress(void);		// å…¨ã‚­ãƒ¼ãƒ—ãƒ¬ã‚¹å‡¦ç†
+	static bool Press(int nKey);	// ãƒ—ãƒ¬ã‚¹å‡¦ç†
+	static bool AllTrigger(void);	// å…¨ã‚­ãƒ¼ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†
+	static bool Trigger(int nKey);	// ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†
+	static bool Release(int nKey);	// ãƒªãƒªãƒ¼ã‚¹å‡¦ç†
 
 private:
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static Keyboard m_Keyboard;	//\‘¢‘Ì
+	static Keyboard m_Keyboard;	//æ§‹é€ ä½“
 };
 
 #endif // !_INPUT_KEYBORD_H_

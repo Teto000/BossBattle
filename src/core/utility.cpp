@@ -1,12 +1,12 @@
 //===================================================
 //
-// •Ö—˜‚È‚â‚Â‚Ìˆ—
+// ä¾¿åˆ©ãªã‚„ã¤ã®å‡¦ç†
 // Author:Teruto Sato
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "utility.h"
 #include "player.h"
@@ -15,15 +15,15 @@
 #include "debug_proc.h"
 
 //------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //------------------------
-D3DXVECTOR3 CUtility::m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-D3DXVECTOR3 CUtility::m_posOld = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//‘O‚ÌˆÊ’u
-D3DXVECTOR3 CUtility::m_size = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//‘å‚«‚³
-D3DXMATRIX  CUtility::m_mtxWorld;	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+D3DXVECTOR3 CUtility::m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+D3DXVECTOR3 CUtility::m_posOld = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å‰ã®ä½ç½®
+D3DXVECTOR3 CUtility::m_size = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å¤§ãã•
+D3DXMATRIX  CUtility::m_mtxWorld;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
 //=======================================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================================
 CUtility::CUtility()
 {
@@ -31,7 +31,7 @@ CUtility::CUtility()
 }
 
 //=======================================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================================
 CUtility::~CUtility()
 {
@@ -39,63 +39,63 @@ CUtility::~CUtility()
 }
 
 //=============================================================================
-// “–‚½‚è”»’è‚Ìˆ—
-// ˆø”F©•ª(ˆÊ’uA‘O‚ÌˆÊ’uA‘å‚«‚³Aƒ}ƒgƒŠƒbƒNƒX)
+// å½“ãŸã‚Šåˆ¤å®šã®å‡¦ç†
+// å¼•æ•°ï¼šè‡ªåˆ†(ä½ç½®ã€å‰ã®ä½ç½®ã€å¤§ãã•ã€ãƒãƒˆãƒªãƒƒã‚¯ã‚¹)
 //=============================================================================
 CUtility::COLLISION CUtility::Collision(D3DXVECTOR3 targetPos, D3DXVECTOR3 targetSize, D3DXMATRIX targetMtx)
 {
 	//------------------------------------
-	// s—ñ‚ğŒ³‚É–ß‚·
+	// è¡Œåˆ—ã‚’å…ƒã«æˆ»ã™
 	//------------------------------------
-	//ƒ[ƒ‹ƒhÀ•W‚ğ‹‚ß‚é
-	D3DXVECTOR3 worldPos(0.0f, 0.0f, 0.0f);		//ƒ[ƒ‹ƒhã‚ÌÀ•W
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã‚’æ±‚ã‚ã‚‹
+	D3DXVECTOR3 worldPos(0.0f, 0.0f, 0.0f);		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šã®åº§æ¨™
 	D3DXVec3TransformCoord(&worldPos, &m_pos, &m_mtxWorld);
 
-	//‹ts—ñ‚ğ‹‚ß‚é
-	D3DXMATRIX invMtxWorld;						//‹ts—ñ‚Ì’l‚ğ“ü‚ê‚é
+	//é€†è¡Œåˆ—ã‚’æ±‚ã‚ã‚‹
+	D3DXMATRIX invMtxWorld;						//é€†è¡Œåˆ—ã®å€¤ã‚’å…¥ã‚Œã‚‹
 	D3DXMatrixInverse(&invMtxWorld, NULL, &m_mtxWorld);
 
-	//‹ts—ñ‚ğg‚Á‚Äƒ[ƒJƒ‹À•W‚ğ‹‚ß‚é
-	D3DXVECTOR3 localPos(0.0f, 0.0f, 0.0f);		//ƒ[ƒJƒ‹ã‚ÌÀ•W
+	//é€†è¡Œåˆ—ã‚’ä½¿ã£ã¦ãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ã‚’æ±‚ã‚ã‚‹
+	D3DXVECTOR3 localPos(0.0f, 0.0f, 0.0f);		//ãƒ­ãƒ¼ã‚«ãƒ«ä¸Šã®åº§æ¨™
 	D3DXVec3TransformCoord(&localPos, &worldPos, &invMtxWorld);
 
 	//------------------------------------
-	// ©•ª‚Ì’[‚Ìİ’è
+	// è‡ªåˆ†ã®ç«¯ã®è¨­å®š
 	//------------------------------------
-	float fLeft = localPos.x - (m_size.x / 2);		//©•ª‚Ì¶’[
-	float fRight = localPos.x + (m_size.x / 2);		//©•ª‚Ì‰E’[
-	float fTop = localPos.y + (m_size.y / 2);		//©•ª‚Ìã’[
-	float fBottom = localPos.y - (m_size.y / 2);	//©•ª‚Ì‰º’[
-	float fFront = localPos.z - (m_size.z / 2);		//©•ª‚Ì‘O’[
-	float fBack = localPos.z + (m_size.z / 2);		//©•ª‚ÌŒã’[
+	float fLeft = localPos.x - (m_size.x / 2);		//è‡ªåˆ†ã®å·¦ç«¯
+	float fRight = localPos.x + (m_size.x / 2);		//è‡ªåˆ†ã®å³ç«¯
+	float fTop = localPos.y + (m_size.y / 2);		//è‡ªåˆ†ã®ä¸Šç«¯
+	float fBottom = localPos.y - (m_size.y / 2);	//è‡ªåˆ†ã®ä¸‹ç«¯
+	float fFront = localPos.z - (m_size.z / 2);		//è‡ªåˆ†ã®å‰ç«¯
+	float fBack = localPos.z + (m_size.z / 2);		//è‡ªåˆ†ã®å¾Œç«¯
 
 	//------------------------------------
-	// ‘Šè‚Ìs—ñ‚ğŒ³‚É–ß‚·
+	// ç›¸æ‰‹ã®è¡Œåˆ—ã‚’å…ƒã«æˆ»ã™
 	//------------------------------------
 	D3DXVec3TransformCoord(&worldPos, &targetPos, &targetMtx);
 	D3DXMatrixInverse(&invMtxWorld, NULL, &targetMtx);
 	D3DXVec3TransformCoord(&localPos, &worldPos, &invMtxWorld);
 
 	//------------------------------------
-	// ‘Šè‚Ì’[‚Ìİ’è
+	// ç›¸æ‰‹ã®ç«¯ã®è¨­å®š
 	//------------------------------------
-	float fTargetLeft = localPos.x + targetSize.x;		//‘Šè‚Ì¶’[
-	float fTargetRight = localPos.x - targetSize.x;		//‘Šè‚Ì‰E’[
-	float fTargetTop = localPos.y + targetSize.y;		//‘Šè‚Ìã’[
-	float fTargetBottom = localPos.y - targetSize.y;	//‘Šè‚Ì‰º’[
-	float fTargetFront = localPos.z + targetSize.z;		//‘Šè‚Ì‘O’[
-	float fTargetBack = localPos.z - targetSize.z;		//‘Šè‚ÌŒã’[
+	float fTargetLeft = localPos.x + targetSize.x;		//ç›¸æ‰‹ã®å·¦ç«¯
+	float fTargetRight = localPos.x - targetSize.x;		//ç›¸æ‰‹ã®å³ç«¯
+	float fTargetTop = localPos.y + targetSize.y;		//ç›¸æ‰‹ã®ä¸Šç«¯
+	float fTargetBottom = localPos.y - targetSize.y;	//ç›¸æ‰‹ã®ä¸‹ç«¯
+	float fTargetFront = localPos.z + targetSize.z;		//ç›¸æ‰‹ã®å‰ç«¯
+	float fTargetBack = localPos.z - targetSize.z;		//ç›¸æ‰‹ã®å¾Œç«¯
 
 	//------------------------------------
-	// “–‚½‚è”»’è
+	// å½“ãŸã‚Šåˆ¤å®š
 	//------------------------------------
 	if (fTargetTop >= fTop && fTargetBottom <= fBottom)
-	{//ã‰º‚Ì”ÍˆÍ“à‚È‚ç
+	{//ä¸Šä¸‹ã®ç¯„å›²å†…ãªã‚‰
 		//---------------------------------
-		// ‘OŒã‚Ì“–‚½‚è”»’è
+		// å‰å¾Œã®å½“ãŸã‚Šåˆ¤å®š
 		//---------------------------------
 		if (fTargetLeft >= fLeft && fTargetRight <= fRight)
-		{//¶‰E‚Ì”ÍˆÍ“à‚È‚ç
+		{//å·¦å³ã®ç¯„å›²å†…ãªã‚‰
 			if (fTargetFront >= fFront && fTargetFront < m_posOld.z - (m_size.z / 2))
 			{
 				return COLLISION_FRONT;
@@ -106,10 +106,10 @@ CUtility::COLLISION CUtility::Collision(D3DXVECTOR3 targetPos, D3DXVECTOR3 targe
 			}
 		}
 		//---------------------------------
-		// ¶‰E‚Ì“–‚½‚è”»’è
+		// å·¦å³ã®å½“ãŸã‚Šåˆ¤å®š
 		//---------------------------------
 		if (fTargetFront >= fFront && fTargetBack <= fBack)
-		{//‘OŒã‚Ì”ÍˆÍ“à‚È‚ç
+		{//å‰å¾Œã®ç¯„å›²å†…ãªã‚‰
 			if (fTargetLeft >= fLeft && fTargetLeft < m_posOld.x + (m_size.x / 2))
 			{
 				return COLLISION_LEFT;
@@ -125,76 +125,76 @@ CUtility::COLLISION CUtility::Collision(D3DXVECTOR3 targetPos, D3DXVECTOR3 targe
 }
 
 //=============================================================================
-// ‰Ÿ‚µ–ß‚³‚ê‚½ˆÊ’u‚ğ•Ô‚·ˆ—
-// ˆø”FˆÊ’uA‘O‚ÌˆÊ’uA‘å‚«‚³Aƒ}ƒgƒŠƒbƒNƒXA‘Šè‚Ìí—Ş
+// æŠ¼ã—æˆ»ã•ã‚ŒãŸä½ç½®ã‚’è¿”ã™å‡¦ç†
+// å¼•æ•°ï¼šä½ç½®ã€å‰ã®ä½ç½®ã€å¤§ãã•ã€ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã€ç›¸æ‰‹ã®ç¨®é¡
 //=============================================================================
 D3DXVECTOR3 CUtility::GetCollisionPos(D3DXVECTOR3 pos, D3DXVECTOR3 posOld
 	, D3DXVECTOR3 size, D3DXMATRIX mtx, CObject::EObjType targetType)
 {
-	//ˆø”‚É‘ã“ü
-	m_pos = pos;		//ˆÊ’u
-	m_posOld = posOld;	//‘O‚ÌˆÊ’u
-	m_size = size;		//‘å‚«‚³
-	m_mtxWorld = mtx;	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	//å¼•æ•°ã«ä»£å…¥
+	m_pos = pos;		//ä½ç½®
+	m_posOld = posOld;	//å‰ã®ä½ç½®
+	m_size = size;		//å¤§ãã•
+	m_mtxWorld = mtx;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//•Ï”éŒ¾
-	D3DXVECTOR3 targetPos;		//‘Šè‚ÌˆÊ’u
-	D3DXVECTOR3 targetSize;		//‘Šè‚Ì‘å‚«‚³
-	D3DXMATRIX targetMtx;		//‘Šè‚Ìƒ}ƒgƒŠƒbƒNƒX
+	//å¤‰æ•°å®£è¨€
+	D3DXVECTOR3 targetPos;		//ç›¸æ‰‹ã®ä½ç½®
+	D3DXVECTOR3 targetSize;		//ç›¸æ‰‹ã®å¤§ãã•
+	D3DXMATRIX targetMtx;		//ç›¸æ‰‹ã®ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
 	//--------------------------
-	// ‘Šè‚Ìî•ñ‚ğæ“¾
+	// ç›¸æ‰‹ã®æƒ…å ±ã‚’å–å¾—
 	//--------------------------
 	for (int i = 0; i < CObject::GetMaxPriolity(); i++)
-	{//ƒvƒ‰ƒCƒIƒŠƒeƒB•ª‰ñ‚·
+	{//ãƒ—ãƒ©ã‚¤ã‚ªãƒªãƒ†ã‚£åˆ†å›ã™
 		CObject* pObj;
 		pObj = CObject::GETObject(targetType, i);
 
 		if (pObj == nullptr)
-		{//null‚È‚ç–ß‚·
+		{//nullãªã‚‰æˆ»ã™
 			continue;
 		}
 
 		//---------------------------
-		// ƒIƒuƒWƒFƒNƒg‚Ìí—Ş‚Ìæ“¾
+		// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡ã®å–å¾—
 		//---------------------------
 		CObject::EObjType type = pObj->GetObjType();
 		if (type != targetType)
-		{//ƒIƒuƒWƒFƒNƒg‚Ìí—Ş‚ª–Ú“I‚Ì‘Šè‚¶‚á‚È‚¢‚È‚ç
+		{//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡ãŒç›®çš„ã®ç›¸æ‰‹ã˜ã‚ƒãªã„ãªã‚‰
 			continue;
 		}
 
 		//-----------------------------
-		// ‘Šè‚Ìí—Ş‚²‚Æ‚Ìˆ—
+		// ç›¸æ‰‹ã®ç¨®é¡ã”ã¨ã®å‡¦ç†
 		//-----------------------------
 		if (targetType == CObject::OBJTYPE_PLAYER)
-		{//‘Šè‚ªƒvƒŒƒCƒ„[‚È‚ç
-			//ƒ_ƒEƒ“ƒLƒƒƒXƒg
+		{//ç›¸æ‰‹ãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãªã‚‰
+			//ãƒ€ã‚¦ãƒ³ã‚­ãƒ£ã‚¹ãƒˆ
 			CPlayer* pPlayer = (CPlayer*)pObj;
 
-			//î•ñ‚Ìæ“¾
+			//æƒ…å ±ã®å–å¾—
 			targetPos = pPlayer->GetPosition();
 			targetSize = pPlayer->GetSize();
 			targetMtx = pPlayer->GetmtxWorld();
 		}
 		else if (targetType == CObject::OBJTYPE_ENEMY)
-		{//‘Šè‚ª“G‚È‚ç
-			//ƒ_ƒEƒ“ƒLƒƒƒXƒg
+		{//ç›¸æ‰‹ãŒæ•µãªã‚‰
+			//ãƒ€ã‚¦ãƒ³ã‚­ãƒ£ã‚¹ãƒˆ
 			CEnemy* pEnemy = (CEnemy*)pObj;
 
-			//î•ñ‚Ìæ“¾
+			//æƒ…å ±ã®å–å¾—
 			targetPos = pEnemy->GetPosition();
 			targetSize = pEnemy->GetSize();
 			targetMtx = pEnemy->GetmtxWorld();
 		}
 
 		//--------------------------
-		// “–‚½‚è”»’è‚Ìˆ—
+		// å½“ãŸã‚Šåˆ¤å®šã®å‡¦ç†
 		//--------------------------
 		CUtility::COLLISION direction = CUtility::Collision(targetPos, targetSize, targetMtx);
 
 		//--------------------------
-		// “–‚½‚Á‚½•ûŒü‚É‰‚¶‚½ˆ—
+		// å½“ãŸã£ãŸæ–¹å‘ã«å¿œã˜ãŸå‡¦ç†
 		//--------------------------
 		switch (direction)
 		{
@@ -223,59 +223,59 @@ D3DXVECTOR3 CUtility::GetCollisionPos(D3DXVECTOR3 pos, D3DXVECTOR3 posOld
 }
 
 //=============================================================================
-// ƒ‚ƒfƒ‹‚Ìæ‚Ì“–‚½‚è”»’è(‹…)
-// ˆø”FƒIƒtƒZƒbƒgÀ•WA‹…‚Ì’¼ŒaAƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒXA‘Šè‚Ìí—Ş
+// ãƒ¢ãƒ‡ãƒ«ã®å…ˆã®å½“ãŸã‚Šåˆ¤å®š(çƒ)
+// å¼•æ•°ï¼šã‚ªãƒ•ã‚»ãƒƒãƒˆåº§æ¨™ã€çƒã®ç›´å¾„ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã€ç›¸æ‰‹ã®ç¨®é¡
 //==============================================================================
 bool CUtility::ColliaionWeapon(D3DXVECTOR3 offset,float fDiameter,
 								D3DXMATRIX mtxWorld, CObject::EObjType targetType)
 {
-	//•Ï”éŒ¾
+	//å¤‰æ•°å®£è¨€
 	D3DXVECTOR3 worldPos(0.0f, 0.0f, 0.0f);
 	D3DXVECTOR3 targetPos(0.0f, 0.0f, 0.0f);
 
-	//Œ•æ‚Ü‚Å‚ÌƒIƒtƒZƒbƒg‚ğ‰ÁZ‚µ‚½ˆÊ’u‚ğæ“¾
+	//å‰£å…ˆã¾ã§ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’åŠ ç®—ã—ãŸä½ç½®ã‚’å–å¾—
 	D3DXVec3TransformCoord(&worldPos, &offset, &mtxWorld);
 
 	//--------------------------------------
-	// ƒ‚ƒfƒ‹æ‚ğ’†S‚Æ‚µ‚½‹…‚Ì“–‚½‚è”»’è
+	// ãƒ¢ãƒ‡ãƒ«å…ˆã‚’ä¸­å¿ƒã¨ã—ãŸçƒã®å½“ãŸã‚Šåˆ¤å®š
 	//--------------------------------------
-	//‘Šè‚Ìî•ñ‚ğæ“¾
+	//ç›¸æ‰‹ã®æƒ…å ±ã‚’å–å¾—
 	for (int i = 0; i < CObject::GetMaxPriolity(); i++)
-	{//ƒvƒ‰ƒCƒIƒŠƒeƒB•ª‰ñ‚·
+	{//ãƒ—ãƒ©ã‚¤ã‚ªãƒªãƒ†ã‚£åˆ†å›ã™
 		CObject* pObj;
 		pObj = CObject::GETObject(targetType, i);
 
 		if (pObj == nullptr)
-		{//null‚È‚ç–ß‚·
+		{//nullãªã‚‰æˆ»ã™
 			continue;
 		}
 
 		//---------------------------
-		// ƒIƒuƒWƒFƒNƒg‚Ìí—Ş‚Ìæ“¾
+		// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡ã®å–å¾—
 		//---------------------------
 		CObject::EObjType type = pObj->GetObjType();
 		if (type != targetType)
-		{//ƒIƒuƒWƒFƒNƒg‚Ìí—Ş‚ª–Ú“I‚Ì‘Šè‚¶‚á‚È‚¢‚È‚ç
+		{//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¨®é¡ãŒç›®çš„ã®ç›¸æ‰‹ã˜ã‚ƒãªã„ãªã‚‰
 			continue;
 		}
 
 		//-----------------------------
-		// ‘Šè‚Ìí—Ş‚²‚Æ‚Ìˆ—
+		// ç›¸æ‰‹ã®ç¨®é¡ã”ã¨ã®å‡¦ç†
 		//-----------------------------
 		if (targetType == CObject::OBJTYPE_PLAYER)
-		{//‘Šè‚ªƒvƒŒƒCƒ„[‚È‚ç
-			//î•ñ‚Ìæ“¾
+		{//ç›¸æ‰‹ãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãªã‚‰
+			//æƒ…å ±ã®å–å¾—
 			targetPos = CGame::GetPlayer()->GetPosition();
 		}
 		else if (targetType == CObject::OBJTYPE_ENEMY)
-		{//‘Šè‚ª“G‚È‚ç
+		{//ç›¸æ‰‹ãŒæ•µãªã‚‰
 			targetPos = CGame::GetEnemy()->GetPosition();
 		}
 
-		//2“_ŠÔ‚Ì‹——£‚ğ‹‚ß‚é
+		//2ç‚¹é–“ã®è·é›¢ã‚’æ±‚ã‚ã‚‹
 		D3DXVECTOR3 distance = worldPos - targetPos;
 
-		//“–‚½‚è”»’è								//‹…‚Ì”ÍˆÍ(”¼Œa+”¼Œa)
+		//å½“ãŸã‚Šåˆ¤å®š								//çƒã®ç¯„å›²(åŠå¾„+åŠå¾„)
 		if (sqrtf(D3DXVec3Dot(&distance, &distance)) < fDiameter)
 		{
 			return true;
@@ -286,19 +286,19 @@ bool CUtility::ColliaionWeapon(D3DXVECTOR3 offset,float fDiameter,
 }
 
 //=============================================================================
-// Šp“x‚Ì³‹K‰»
-// ˆø”FŠp“x
+// è§’åº¦ã®æ­£è¦åŒ–
+// å¼•æ•°ï¼šè§’åº¦
 //==============================================================================
 float CUtility::GetNorRot(float rot)
 {
 	float rotData = rot;
 
 	if (rotData > D3DX_PI)
-	{//Šp“x‚ª180ˆÈã‚È‚ç
+	{//è§’åº¦ãŒ180ä»¥ä¸Šãªã‚‰
 		rotData -= D3DX_PI * 2;
 	}
 	else if (rotData < -D3DX_PI)
-	{//Šp“x‚ª-180ˆÈ‰º‚È‚ç
+	{//è§’åº¦ãŒ-180ä»¥ä¸‹ãªã‚‰
 		rotData += D3DX_PI * 2;
 	}
 
@@ -306,13 +306,13 @@ float CUtility::GetNorRot(float rot)
 }
 
 //=============================================================================
-// ˆÚ“®ŒÀŠE‚Ìİ’è
-// ˆø”FˆÊ’u
+// ç§»å‹•é™ç•Œã®è¨­å®š
+// å¼•æ•°ï¼šä½ç½®
 //==============================================================================
 D3DXVECTOR3 CUtility::LimitMove(D3DXVECTOR3 pos)
 {
 	//---------------------
-	// ˆÚ“®‚ÌŒÀŠE’l
+	// ç§»å‹•ã®é™ç•Œå€¤
 	//---------------------
 	float fValue = 1800.0f;
 	float fLeft = -fValue;
@@ -321,7 +321,7 @@ D3DXVECTOR3 CUtility::LimitMove(D3DXVECTOR3 pos)
 	float fBack = fValue;
 
 	//---------------------
-	// X²‚ÌŒÀŠE
+	// Xè»¸ã®é™ç•Œ
 	//---------------------
 	if (pos.x <= fLeft)
 	{
@@ -333,7 +333,7 @@ D3DXVECTOR3 CUtility::LimitMove(D3DXVECTOR3 pos)
 	}
 
 	//---------------------
-	// Z²‚ÌŒÀŠE
+	// Zè»¸ã®é™ç•Œ
 	//---------------------
 	if (pos.z <= fFlont)
 	{

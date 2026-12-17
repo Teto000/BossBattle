@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒwƒbƒ_[
+// ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,31 +9,31 @@
 #define _APPLICATION_H_	
 
 //------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------------
 #include "dx9_compat/d3dx9.h"
 
 //------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //------------------------------
-class CRenderer;	//ƒŒƒ“ƒ_ƒ‰[
-class CInput;		//ƒCƒ“ƒvƒbƒg
-class CTexture;		//ƒeƒNƒXƒ`ƒƒ
-class CSound;		//ƒTƒEƒ“ƒh
-class CLight;		//ƒ‰ƒCƒg
-class CDebugProc;	//ƒfƒoƒbƒO—p•¶š
+class CRenderer;	//ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼
+class CInput;		//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆ
+class CTexture;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£
+class CSound;		//ã‚µã‚¦ãƒ³ãƒ‰
+class CLight;		//ãƒ©ã‚¤ãƒˆ
+class CDebugProc;	//ãƒ‡ãƒãƒƒã‚°ç”¨æ–‡å­—
 
 //================================
-// ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CApplication
 {
 public:
-	CApplication();		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CApplication();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CApplication();		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CApplication();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(HINSTANCE hInstance, HWND hWnd);
 	void Uninit();
@@ -41,23 +41,23 @@ public:
 	void Draw();
 
 	//------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
-	static CRenderer*		GetRenderer()	{ return m_pRenderer; }		//ƒŒƒ“ƒ_ƒ‰[‚Ìæ“¾
-	static CInput*			GetInput()		{ return m_pInput; }		//ƒCƒ“ƒvƒbƒg‚Ìæ“¾
-	static CTexture*		GetTexture()	{ return m_pTexture; }		//ƒeƒNƒXƒ`ƒƒ‚Ìæ“¾
-	static CLight*			GetLight()		{ return m_pLight; }		//ƒ‰ƒCƒg‚Ìæ“¾
+	static CRenderer*		GetRenderer()	{ return m_pRenderer; }		//ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã®å–å¾—
+	static CInput*			GetInput()		{ return m_pInput; }		//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã®å–å¾—
+	static CTexture*		GetTexture()	{ return m_pTexture; }		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å–å¾—
+	static CLight*			GetLight()		{ return m_pLight; }		//ãƒ©ã‚¤ãƒˆã®å–å¾—
 
 private:
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static CRenderer*	m_pRenderer;	//ƒŒƒ“ƒ_ƒ‰[ƒNƒ‰ƒX
-	static CInput*		m_pInput;		//ƒCƒ“ƒvƒbƒgƒNƒ‰ƒX
-	static CTexture*	m_pTexture;		//ƒeƒNƒXƒ`ƒƒƒNƒ‰ƒX
-	static CSound*		m_pSound;		//ƒTƒEƒ“ƒhƒNƒ‰ƒX
-	static CLight*		m_pLight;		//ƒ‰ƒCƒgƒNƒ‰ƒX
-	static CDebugProc*	m_pDebugproc;	//ƒfƒoƒbƒO—p•¶š
+	static CRenderer*	m_pRenderer;	//ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã‚¯ãƒ©ã‚¹
+	static CInput*		m_pInput;		//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¯ãƒ©ã‚¹
+	static CTexture*	m_pTexture;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¯ãƒ©ã‚¹
+	static CSound*		m_pSound;		//ã‚µã‚¦ãƒ³ãƒ‰ã‚¯ãƒ©ã‚¹
+	static CLight*		m_pLight;		//ãƒ©ã‚¤ãƒˆã‚¯ãƒ©ã‚¹
+	static CDebugProc*	m_pDebugproc;	//ãƒ‡ãƒãƒƒã‚°ç”¨æ–‡å­—
 };
 
 #endif // !_APPLICATION_H_

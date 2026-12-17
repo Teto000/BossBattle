@@ -1,28 +1,28 @@
 //===================================================
 //
-// ”’l‚ğ•\¦‚·‚éˆ—
+// æ•°å€¤ã‚’è¡¨ç¤ºã™ã‚‹å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "number.h"
 #include "application.h"
 #include "renderer.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CNumber::CNumber() : CObject2D(1)
 {
-	m_nValue = 0;		//”’l
-	m_bDraw = false;	//•`‰æƒtƒ‰ƒO
+	m_nValue = 0;		//æ•°å€¤
+	m_bDraw = false;	//æç”»ãƒ•ãƒ©ã‚°
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CNumber::~CNumber()
 {
@@ -30,88 +30,88 @@ CNumber::~CNumber()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CNumber::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	m_fWidth = 60.0f;
 	m_fHeight = 80.0f;
 
-	//ƒIƒuƒWƒFƒNƒg‚Ì‰Šú‰»
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
 	CObject2D::Init(pos);
 
-	//‘å‚«‚³‚Ìİ’è
+	//å¤§ãã•ã®è¨­å®š
 	CObject2D::SetSize(m_fWidth, m_fHeight);
 
-	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 	CObject2D::SetTexture(CTexture::TEXTURE_NUMBER);
 
 	return S_OK;
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CNumber::Uninit()
 {
-	//ƒIƒuƒWƒFƒNƒg‚ÌI—¹
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®çµ‚äº†
 	CObject2D::Uninit();
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CNumber::Update()
 {
-	//ƒIƒuƒWƒFƒNƒg‚ÌXV
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ›´æ–°
 	CObject2D::Update();
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CNumber::Draw()
 {
 	if (!m_bDraw)
-	{//•`‰æ‚µ‚È‚¢ó‘Ô‚È‚ç
+	{//æç”»ã—ãªã„çŠ¶æ…‹ãªã‚‰
 		return;
 	}
 
-	//ƒfƒoƒCƒX‚Ìæ“¾
+	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	//ƒAƒ‹ƒtƒ@ƒeƒXƒg‚Ì—LŒø‰»
+	//ã‚¢ãƒ«ãƒ•ã‚¡ãƒ†ã‚¹ãƒˆã®æœ‰åŠ¹åŒ–
 	pDevice->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
 	pDevice->SetRenderState(D3DRS_ALPHAREF, 0);
 	pDevice->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATER);
 
-	//ƒIƒuƒWƒFƒNƒg‚Ì•`‰æ
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æç”»
 	CObject2D::Draw();
 
-	//ƒAƒ‹ƒtƒ@ƒeƒXƒg‚Ì–³Œø‰»
+	//ã‚¢ãƒ«ãƒ•ã‚¡ãƒ†ã‚¹ãƒˆã®ç„¡åŠ¹åŒ–
 	pDevice->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uA’lAŒ…”
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€å€¤ã€æ¡æ•°
 //=======================
 CNumber *CNumber::Create(D3DXVECTOR3 pos, int nValue)
 {
 	CNumber *pNumber = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pNumber = new CNumber;	//¶¬
+	pNumber = new CNumber;	//ç”Ÿæˆ
 
 	if (pNumber != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//ƒƒ“ƒo•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ä»£å…¥
 		pNumber->m_nValue = nValue;
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pNumber->Init(D3DXVECTOR3(pos));
 		pNumber->SetObjType(OBJTYPE_NUMBER);
 	}
@@ -120,8 +120,8 @@ CNumber *CNumber::Create(D3DXVECTOR3 pos, int nValue)
 }
 
 //=======================
-// ”’l‚Ìİ’è
-// ˆø”FŒ…”
+// æ•°å€¤ã®è¨­å®š
+// å¼•æ•°ï¼šæ¡æ•°
 //=======================
 void CNumber::Set(int nDigit)
 {
@@ -129,11 +129,11 @@ void CNumber::Set(int nDigit)
 }
 
 //=======================
-// Šgk
+// æ‹¡ç¸®
 //=======================
 void CNumber::SetScaling(float fWidth, float fHeight)
 {
-	//•‚Æ‚‚³‚Ìİ’è
+	//å¹…ã¨é«˜ã•ã®è¨­å®š
 	m_fWidth = fWidth;
 	m_fHeight = fHeight;
 

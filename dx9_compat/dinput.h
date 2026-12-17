@@ -1,6 +1,6 @@
 //===================================================
 //
-// DirectInput�݊��w�b�_�[(SDK��ˑ��E�L�[��Ԃ̓t�b�N�o�R)
+// DirectInput互換ヘッダー(SDK非依存・キー状態はフック経由)
 // Author : Claude Code
 //
 //===================================================
@@ -10,7 +10,7 @@
 #include "win32.h"
 
 //=======================================
-// �o�[�W������GUID(�l�͔C�ӂ̌Œ�l)
+// バージョンとGUID(値は任意の固定値)
 //=======================================
 #ifndef DIRECTINPUT_VERSION
 #define DIRECTINPUT_VERSION (0x0800)
@@ -20,7 +20,7 @@ const GUID GUID_SysKeyboard = { 0x6F1D2B61, 0xD5A0, 0x11CF, { 0xBF, 0xC7, 0x44, 
 const GUID IID_IDirectInput8 = { 0xBF798031, 0x483A, 0x4DA2, { 0xAA, 0x99, 0x5D, 0x64, 0xED, 0x36, 0x97, 0x00 } };
 
 //=======================================
-// �f�[�^�t�H�[�}�b�g�Ƌ������x��
+// データフォーマットと協調レベル
 //=======================================
 struct DIDATAFORMAT {};
 const DIDATAFORMAT c_dfDIKeyboard = {};
@@ -29,7 +29,7 @@ const DIDATAFORMAT c_dfDIKeyboard = {};
 #define DISCL_FOREGROUND 0x00000004
 
 //=======================================
-// �g�p���̃L�[�R�[�h
+// 使用中のキーコード
 //=======================================
 #define DIK_1 0x02
 #define DIK_2 0x03
@@ -52,8 +52,8 @@ const DIDATAFORMAT c_dfDIKeyboard = {};
 #define DIK_SPACE 0x39
 
 //=======================================
-// �L�[��Ԃ̃t�b�N(�v���b�g�t�H�[�������������ށB���ݒ�Ȃ�L�[������)
-// �z���DIK_*��Y���ɂ���256�v�f�ŁA��������0x80�𗧂Ă�
+// キー状態のフック(プラットフォーム側が差し込む。未設定ならキー未押下)
+// 配列はDIK_*を添字にした256要素で、押下中は0x80を立てる
 //=======================================
 struct DInputHooks
 {
@@ -67,7 +67,7 @@ struct DInputHooks
 };
 
 //=======================================
-// ���̓f�o�C�X(�S���\�b�h�����B�f�o�C�X�̓L�[�{�[�h�����Ȃ̂�GUID�͌��Ȃ�)
+// 入力デバイス(全メソッド成功。デバイスはキーボードだけなのでGUIDは見ない)
 //=======================================
 struct IDirectInputDevice8
 {
@@ -89,7 +89,7 @@ struct IDirectInputDevice8
 typedef IDirectInputDevice8* LPDIRECTINPUTDEVICE8;
 
 //=======================================
-// DirectInput�I�u�W�F�N�g(�֐���static�̎��̂�Ԃ�)
+// DirectInputオブジェクト(関数内staticの実体を返す)
 //=======================================
 struct IDirectInput8
 {

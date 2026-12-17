@@ -1,30 +1,30 @@
 //===================================================
 //
-// ���f���w�b�_�[
+// モデルヘッダー
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _MODEL_H_
-#define _MODEL_H_	//��d�C���N���[�h�h�~
+#define _MODEL_H_	//二重インクルード防止
 
 //--------------------------------
-// �C���N���[�h
+// インクルード
 //--------------------------------
 #include "object.h"
 
 //--------------------------------
-// �O���錾
+// 前方宣言
 //--------------------------------
-class CLine;	//���C��
+class CLine;	//ライン
 
 //================================
-// ���f���N���X�̒�`
+// モデルクラスの定義
 //================================
 class CModel
 {
 public:
-	CModel();	//�R���X�g���N�^
-	~CModel();	//�f�X�g���N�^
+	CModel();	//コンストラクタ
+	~CModel();	//デストラクタ
 
 	HRESULT Init(D3DXVECTOR3 pos);
 	void Uninit();
@@ -32,57 +32,57 @@ public:
 	void Draw(D3DMATRIX* mtxPlayer);
 
 	//----------------
-	// �Z�b�^�[
+	// セッター
 	//----------------
-	void SetPos(D3DXVECTOR3 pos)	{ m_pos = pos; }		//�ʒu�̐ݒ�
-	void SetRot(D3DXVECTOR3 rot)	{ m_rot = rot; }		//�����̐ݒ�
-	void SetRotX(float rotX)		{ m_rot.x = rotX; };	//X���̉�]�ʂ�ݒ�
+	void SetPos(D3DXVECTOR3 pos)	{ m_pos = pos; }		//位置の設定
+	void SetRot(D3DXVECTOR3 rot)	{ m_rot = rot; }		//向きの設定
+	void SetRotX(float rotX)		{ m_rot.x = rotX; };	//X軸の回転量を設定
 
 	//----------------
-	// �Q�b�^�[
+	// ゲッター
 	//----------------
-	D3DXVECTOR3 GetPos()		{ return m_pos; }		//�ʒu�̎擾
-	D3DXVECTOR3 GetRot()		{ return m_rot; }		//�����̎擾
-	D3DXVECTOR3 GetInitPos()	{ return m_initPos; }	//�ʒu�̏����l�̎擾
-	D3DXVECTOR3 GetInitRot()	{ return m_initRot; }	//�����̏����l�̎擾
-	D3DXMATRIX GetmtxWorld()	{ return m_mtxWorld; }	//���[���h�}�g���b�N�X�̎擾
+	D3DXVECTOR3 GetPos()		{ return m_pos; }		//位置の取得
+	D3DXVECTOR3 GetRot()		{ return m_rot; }		//向きの取得
+	D3DXVECTOR3 GetInitPos()	{ return m_initPos; }	//位置の初期値の取得
+	D3DXVECTOR3 GetInitRot()	{ return m_initRot; }	//向きの初期値の取得
+	D3DXMATRIX GetmtxWorld()	{ return m_mtxWorld; }	//ワールドマトリックスの取得
 
 	//----------------
-	// �ÓI�����o�֐�
+	// 静的メンバ関数
 	//----------------
 	static CModel* Create(
 		LPCTSTR text, CModel* model, D3DXVECTOR3 pos, D3DXVECTOR3 rot);
 
 private:
-	void DrawShadow();	//�e�̕`��
+	void DrawShadow();	//影の描画
 
 private:
 	//----------------
-	// �萔
+	// 定数
 	//----------------
-	static const int nMaxLine = 12;			//���̍ő吔
+	static const int nMaxLine = 12;			//線の最大数
 
 	//----------------
-	// �����o�ϐ�
+	// メンバ変数
 	//----------------
-	D3DXMATRIX m_mtxWorld;		//���[���h�}�g���b�N�X
-	D3DXMATRIX m_mtxParent;		//�e�̃}�g���b�N�X
-	D3DXVECTOR3 m_pos;			//�ʒu
-	D3DXVECTOR3 m_rot;			//����
-	D3DXVECTOR3 m_initPos;		//�ʒu�̏����l
-	D3DXVECTOR3 m_initRot;		//�����̏����l
-	CModel* m_pModel;			//�e���f���ւ̃|�C���^
-	LPCTSTR m_modelName;		//���f���̃p�X
-	CLine* m_pLine[nMaxLine];	//���C��
-	D3DXVECTOR3 m_vtxMax;		//�傫���̍ő�l
-	D3DXVECTOR3 m_vtxMin;		//�傫���̍ŏ��l
-	D3DXVECTOR3 m_worldMin;		//���[���h��̍ő�l
-	D3DXVECTOR3	m_worldMax;		//���[���h��̍ŏ��l
+	D3DXMATRIX m_mtxWorld;		//ワールドマトリックス
+	D3DXMATRIX m_mtxParent;		//親のマトリックス
+	D3DXVECTOR3 m_pos;			//位置
+	D3DXVECTOR3 m_rot;			//向き
+	D3DXVECTOR3 m_initPos;		//位置の初期値
+	D3DXVECTOR3 m_initRot;		//向きの初期値
+	CModel* m_pModel;			//親モデルへのポインタ
+	LPCTSTR m_modelName;		//モデルのパス
+	CLine* m_pLine[nMaxLine];	//ライン
+	D3DXVECTOR3 m_vtxMax;		//大きさの最大値
+	D3DXVECTOR3 m_vtxMin;		//大きさの最小値
+	D3DXVECTOR3 m_worldMin;		//ワールド上の最大値
+	D3DXVECTOR3	m_worldMax;		//ワールド上の最小値
 
-	/* �� ���f����� �� */
-	LPD3DXMESH m_pMesh;			//���b�V�����ւ̃|�C���^
-	LPD3DXBUFFER m_pBuffMat;	//�}�e���A�����ւ̃|�C���^
-	DWORD m_nNumMat;			//�}�e���A�����̐�
+	/* ↓ モデル情報 ↓ */
+	LPD3DXMESH m_pMesh;			//メッシュ情報へのポインタ
+	LPD3DXBUFFER m_pBuffMat;	//マテリアル情報へのポインタ
+	DWORD m_nNumMat;			//マテリアル情報の数
 };
 
 #endif

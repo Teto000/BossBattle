@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒQ[ƒ€ƒwƒbƒ_[
+// ã‚²ãƒ¼ãƒ ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,97 +9,97 @@
 #define _GAME_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "application.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CCamera;		//ƒJƒƒ‰
-class CPlayer;		//ƒvƒŒƒCƒ„[
-class CEnemy;		//ƒGƒlƒ~[
-class CMeshField;	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh
-class CPolygon;		//2Dƒ|ƒŠƒSƒ“
-class CSky;			//ƒXƒJƒC
-class CStage;		//ƒXƒe[ƒW
-class CItem;		//ƒAƒCƒeƒ€
-class CTime;		//ƒ^ƒCƒ€
-class CMessage;		//ƒƒbƒZ[ƒW
-class CBg;			//”wŒi
+class CCamera;		//ã‚«ãƒ¡ãƒ©
+class CPlayer;		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+class CEnemy;		//ã‚¨ãƒãƒŸãƒ¼
+class CMeshField;	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
+class CPolygon;		//2Dãƒãƒªã‚´ãƒ³
+class CSky;			//ã‚¹ã‚«ã‚¤
+class CStage;		//ã‚¹ãƒ†ãƒ¼ã‚¸
+class CItem;		//ã‚¢ã‚¤ãƒ†ãƒ 
+class CTime;		//ã‚¿ã‚¤ãƒ 
+class CMessage;		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+class CBg;			//èƒŒæ™¯
 
 //================================
-// ƒQ[ƒ€ƒNƒ‰ƒX‚Ì’è‹`
+// ã‚²ãƒ¼ãƒ ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CGame
 {
 public:
-	CGame();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CGame();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CGame();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CGame();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init();
 	void Uninit();
 	void Update();
 
 	//------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//------------------
-	static void SetDeathEnemy() { m_bDeathEnemny = true; }	//“G‚ª€‚ñ‚Å‚éó‘Ô‚É‚·‚é
-	static void SetDeathPlayer() { m_bDeathPlayer = true; }	//ƒvƒŒƒCƒ„[‚ª€‚ñ‚Å‚éó‘Ô‚É‚·‚é
+	static void SetDeathEnemy() { m_bDeathEnemny = true; }	//æ•µãŒæ­»ã‚“ã§ã‚‹çŠ¶æ…‹ã«ã™ã‚‹
+	static void SetDeathPlayer() { m_bDeathPlayer = true; }	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã§ã‚‹çŠ¶æ…‹ã«ã™ã‚‹
 	static void SubNum() { nNum--; }
 
 	//------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//------------------
-	static bool GetFinish()			   { return m_bFinish; }		//I—¹ƒtƒ‰ƒO‚ğæ“¾
-	static bool GetStart()			   { return m_bStart; }			//ŠJnƒtƒ‰ƒO‚ğæ“¾
-	static bool GetDeathEnemy()		   { return m_bDeathEnemny;}	//“G‚ª€‚ñ‚¾‚©‚Ç‚¤‚©‚ğæ“¾
-	static bool GetDeathPlayer()	   { return m_bDeathPlayer; }	//ƒvƒŒƒCƒ„[‚ª€‚ñ‚¾‚©‚Ç‚¤‚©‚ğæ“¾
-	static CCamera*	GetCamera()		   { return m_pCamera; }		//ƒJƒƒ‰‚Ìæ“¾
-	static CPlayer*	GetPlayer()		   { return m_pPlayer; }		//ƒvƒŒƒCƒ„[‚Ìæ“¾
-	static CEnemy*	GetEnemy()		   { return m_pEnemy; }			//ƒGƒlƒ~[‚Ìæ“¾
+	static bool GetFinish()			   { return m_bFinish; }		//çµ‚äº†ãƒ•ãƒ©ã‚°ã‚’å–å¾—
+	static bool GetStart()			   { return m_bStart; }			//é–‹å§‹ãƒ•ãƒ©ã‚°ã‚’å–å¾—
+	static bool GetDeathEnemy()		   { return m_bDeathEnemny;}	//æ•µãŒæ­»ã‚“ã ã‹ã©ã†ã‹ã‚’å–å¾—
+	static bool GetDeathPlayer()	   { return m_bDeathPlayer; }	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã ã‹ã©ã†ã‹ã‚’å–å¾—
+	static CCamera*	GetCamera()		   { return m_pCamera; }		//ã‚«ãƒ¡ãƒ©ã®å–å¾—
+	static CPlayer*	GetPlayer()		   { return m_pPlayer; }		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å–å¾—
+	static CEnemy*	GetEnemy()		   { return m_pEnemy; }			//ã‚¨ãƒãƒŸãƒ¼ã®å–å¾—
 
 private:
 	//------------------
-	// ƒvƒ‰ƒCƒx[ƒgŠÖ”
+	// ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆé–¢æ•°
 	//------------------
-	void Finish();		//ƒQ[ƒ€I—¹ˆ—
-	void SetMessage();	//ƒJƒEƒ“ƒgƒ_ƒEƒ“‚Ì•\¦
-	void SetItem();		//ƒAƒCƒeƒ€‚Ì¶¬
+	void Finish();		//ã‚²ãƒ¼ãƒ çµ‚äº†å‡¦ç†
+	void SetMessage();	//ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã®è¡¨ç¤º
+	void SetItem();		//ã‚¢ã‚¤ãƒ†ãƒ ã®ç”Ÿæˆ
 
 private:
 	//-------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-------------------
-	int m_nCntFinish;		//I—¹ŠÔƒJƒEƒ“ƒg
-	int m_nCntItem;			//ƒAƒCƒeƒ€¶¬ŠÔƒJƒEƒ“ƒg
-	int m_nCntMessage;		//ƒƒbƒZ[ƒW‚ğ•\¦‚·‚é‚Ü‚Å‚ÌŠÔ
-	int m_nNumMessage;		//•\¦‚·‚éƒƒbƒZ[ƒW”Ô†
-	CItem*		m_pItem;	//ƒAƒCƒeƒ€
-	CMessage*	m_pMessage;	//ƒƒbƒZ[ƒW
-	CBg*		m_pBg;		//”wŒi
+	int m_nCntFinish;		//çµ‚äº†æ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
+	int m_nCntItem;			//ã‚¢ã‚¤ãƒ†ãƒ ç”Ÿæˆæ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
+	int m_nCntMessage;		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’è¡¨ç¤ºã™ã‚‹ã¾ã§ã®æ™‚é–“
+	int m_nNumMessage;		//è¡¨ç¤ºã™ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç•ªå·
+	CItem*		m_pItem;	//ã‚¢ã‚¤ãƒ†ãƒ 
+	CMessage*	m_pMessage;	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+	CBg*		m_pBg;		//èƒŒæ™¯
 
 	//-------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-------------------
 	static int nNum;
-	static bool m_bDeathEnemny;	//“G‚ª€‚ñ‚Å‚¢‚é‚©
-	static bool m_bDeathPlayer;	//ƒvƒŒƒCƒ„[‚ª€‚ñ‚Å‚¢‚é‚©
-	static bool m_bFinish;		//I—¹ƒtƒ‰ƒO
-	static bool m_bStart;		//ŠJnƒtƒ‰ƒO
+	static bool m_bDeathEnemny;	//æ•µãŒæ­»ã‚“ã§ã„ã‚‹ã‹
+	static bool m_bDeathPlayer;	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã§ã„ã‚‹ã‹
+	static bool m_bFinish;		//çµ‚äº†ãƒ•ãƒ©ã‚°
+	static bool m_bStart;		//é–‹å§‹ãƒ•ãƒ©ã‚°
 
-	static CCamera*		m_pCamera;		//ƒJƒƒ‰
-	static CPlayer*		m_pPlayer;		//ƒvƒŒƒCƒ„[
-	static CEnemy*		m_pEnemy;		//ƒGƒlƒ~[
-	static CMeshField*	m_pMeshField;	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh
-	static CPolygon*	m_pPolygon;		//2Dƒ|ƒŠƒSƒ“
-	static CSky*		m_pSky;			//ƒXƒJƒC
-	static CStage*		m_pStage;		//ƒXƒe[ƒW
-	static CTime*		m_pTime;		//ƒ^ƒCƒ}[
+	static CCamera*		m_pCamera;		//ã‚«ãƒ¡ãƒ©
+	static CPlayer*		m_pPlayer;		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	static CEnemy*		m_pEnemy;		//ã‚¨ãƒãƒŸãƒ¼
+	static CMeshField*	m_pMeshField;	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
+	static CPolygon*	m_pPolygon;		//2Dãƒãƒªã‚´ãƒ³
+	static CSky*		m_pSky;			//ã‚¹ã‚«ã‚¤
+	static CStage*		m_pStage;		//ã‚¹ãƒ†ãƒ¼ã‚¸
+	static CTime*		m_pTime;		//ã‚¿ã‚¤ãƒãƒ¼
 };
 
 #endif

@@ -1,6 +1,6 @@
 //===================================================
 //
-// 2Dƒ|ƒŠƒSƒ“ƒwƒbƒ_[
+// 2Dãƒãƒªã‚´ãƒ³ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
@@ -8,12 +8,12 @@
 #define _POLYGON_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object2D.h"
 
 //--------------------------------
-// ƒoƒŒƒbƒgƒNƒ‰ƒX
+// ãƒãƒ¬ãƒƒãƒˆã‚¯ãƒ©ã‚¹
 //--------------------------------
 class CPolygon : public CObject2D
 {
@@ -21,15 +21,15 @@ public:
 	enum POLYGONTYPE
 	{
 		POLYGONTYPE_NONE = 0,
-		POLYGONTYPE_AIM,		//Æ€
+		POLYGONTYPE_AIM,		//ç…§æº–
 		POLYGONTYPE_MAX
 	};
 
-	CPolygon();				//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CPolygon() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CPolygon();				//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CPolygon() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//-------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -37,16 +37,16 @@ public:
 	void Draw()	  override;
 
 	//-------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-------------------
-	static CPolygon* Create(POLYGONTYPE type);	//¶¬
+	static CPolygon* Create(POLYGONTYPE type);	//ç”Ÿæˆ
 	
 private:
 	//-------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-------------------
-	float		m_fRadius;	//”¼Œa
-	POLYGONTYPE m_type;		//í—Ş
+	float		m_fRadius;	//åŠå¾„
+	POLYGONTYPE m_type;		//ç¨®é¡
 };
 
 #endif // !_BG_H_

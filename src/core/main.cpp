@@ -1,13 +1,13 @@
 //===================================================
 //
-// ƒƒCƒ“
+// ãƒ¡ã‚¤ãƒ³
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 
 //***************************************************
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //***************************************************
 #include "dx9_compat/win32.h"
 #include "dx9_compat/d3dx9.h"
@@ -15,23 +15,23 @@
 #include "renderer.h"
 #include "application.h"
 
-//ƒƒ‚ƒŠƒŠ[ƒN‚Ìƒ`ƒFƒbƒN
+//ãƒ¡ãƒ¢ãƒªãƒªãƒ¼ã‚¯ã®ãƒã‚§ãƒƒã‚¯
 #define _CRTDBG_MAP_ALLOC
 
 //------------------------
-// ƒOƒ[ƒoƒ‹•Ï”
+// ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°
 //------------------------
 #ifdef _DEBUG
-// FPSƒJƒEƒ“ƒ^
+// FPSã‚«ã‚¦ãƒ³ã‚¿
 int g_nCountFPS;
 #endif // _DEBUG
 
 //=============================================================================
-// ƒƒCƒ“ŠÖ”
+// ãƒ¡ã‚¤ãƒ³é–¢æ•°
 //=============================================================================
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpCmdLine*/, int nCmdShow)
 {
-	//ƒƒ‚ƒŠƒŠ[ƒN‚Ìƒ`ƒFƒbƒN
+	//ãƒ¡ãƒ¢ãƒªãƒªãƒ¼ã‚¯ã®ãƒã‚§ãƒƒã‚¯
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
 	WNDCLASSEX wcex =
@@ -50,14 +50,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
 		NULL
 	};
 
-	// ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì“o˜^
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²
 	RegisterClassEx(&wcex);
 
 	RECT rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT };
-	// w’è‚µ‚½ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ğŠm•Û‚·‚é‚½‚ß‚É•K—v‚ÈƒEƒBƒ“ƒhƒEÀ•W‚ğŒvZ
+	// æŒ‡å®šã—ãŸã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã‚’ç¢ºä¿ã™ã‚‹ãŸã‚ã«å¿…è¦ãªã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã‚’è¨ˆç®—
 	AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, FALSE);
 
-	// ƒEƒBƒ“ƒhƒE‚Ìì¬
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä½œæˆ
 	HWND hWnd = CreateWindow(CLASS_NAME,
 							 WINDOW_NAME,
 							 WS_OVERLAPPEDWINDOW,
@@ -71,22 +71,22 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
 							 NULL);
 
 	//----------------------------------
-	// ƒNƒ‰ƒX‚ÌéŒ¾
+	// ã‚¯ãƒ©ã‚¹ã®å®£è¨€
 	//----------------------------------
-	CApplication *pApplication;	//ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒNƒ‰ƒX
+	CApplication *pApplication;	//ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã‚¯ãƒ©ã‚¹
 
 	//----------------------------------
-	// ƒNƒ‰ƒX‚Ì¶¬‚Æ‰Šú‰»
+	// ã‚¯ãƒ©ã‚¹ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pApplication = new CApplication;	//¶¬
+	pApplication = new CApplication;	//ç”Ÿæˆ
 
-	//‰Šú‰»ˆ—
+	//åˆæœŸåŒ–å‡¦ç†
 	pApplication->Init(hInstance, hWnd);
 	
-	// •ª‰ğ”\‚ğİ’è
+	// åˆ†è§£èƒ½ã‚’è¨­å®š
 	timeBeginPeriod(1);
 
-	// ƒtƒŒ[ƒ€ƒJƒEƒ“ƒg‰Šú‰»
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ã‚«ã‚¦ãƒ³ãƒˆåˆæœŸåŒ–
 	DWORD dwCurrentTime = 0;
 	DWORD dwExecLastTime = timeGetTime();
 #ifdef _DEBUG
@@ -94,50 +94,50 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
 	DWORD dwFPSLastTime = dwExecLastTime;
 #endif // _DEBUG
 
-	// ƒEƒCƒ“ƒhƒE‚Ì•\¦
+	// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã®è¡¨ç¤º
 	ShowWindow(hWnd, nCmdShow);
 	UpdateWindow(hWnd);
 
 	MSG msg;
 
-	// ƒƒbƒZ[ƒWƒ‹[ƒv
+	// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ«ãƒ¼ãƒ—
 	while (true)
 	{
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
 			if (msg.message == WM_QUIT)
-			{ // PostQuitMessage()‚ªŒÄ‚Î‚ê‚½‚çƒ‹[ƒvI—¹
+			{ // PostQuitMessage()ãŒå‘¼ã°ã‚ŒãŸã‚‰ãƒ«ãƒ¼ãƒ—çµ‚äº†
 				break;
 			}
 			else
 			{
-				// ƒƒbƒZ[ƒW‚Ì–|–ó‚ÆƒfƒBƒXƒpƒbƒ`
+				// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®ç¿»è¨³ã¨ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒ
 				TranslateMessage(&msg);
 				DispatchMessage(&msg);
 			}
 		}
 		else
 		{
-			dwCurrentTime = timeGetTime();	// Œ»İ‚ÌŠÔ‚ğæ“¾
+			dwCurrentTime = timeGetTime();	// ç¾åœ¨ã®æ™‚é–“ã‚’å–å¾—
 #ifdef _DEBUG
 			if ((dwCurrentTime - dwFPSLastTime) >= 500)
-			{// 0.5•b‚²‚Æ‚ÉÀs
-				// FPS‚ğZo
+			{// 0.5ç§’ã”ã¨ã«å®Ÿè¡Œ
+				// FPSã‚’ç®—å‡º
 				g_nCountFPS = dwFrameCount * 1000 / (dwCurrentTime - dwFPSLastTime);
-				dwFPSLastTime = dwCurrentTime;	// Œ»İ‚ÌŠÔ‚ğ•Û‘¶
+				dwFPSLastTime = dwCurrentTime;	// ç¾åœ¨ã®æ™‚é–“ã‚’ä¿å­˜
 				dwFrameCount = 0;
 			}
 #endif // _DEBUG
 
 			if ((dwCurrentTime - dwExecLastTime) >= (1000 / 60))
-			{ // 1/60•bŒo‰ß
-				// Œ»İ‚ÌŠÔ‚ğ•Û‘¶
+			{ // 1/60ç§’çµŒé
+				// ç¾åœ¨ã®æ™‚é–“ã‚’ä¿å­˜
 				dwExecLastTime = dwCurrentTime;
 
-				// XVˆ—
+				// æ›´æ–°å‡¦ç†
 				pApplication->Update();
 
-				// •`‰æˆ—
+				// æç”»å‡¦ç†
 				pApplication->Draw();
 
 #ifdef _DEBUG
@@ -148,7 +148,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
 	}
 
 	//-----------------------------------------
-	// I—¹ˆ—
+	// çµ‚äº†å‡¦ç†
 	//-----------------------------------------
 	if (pApplication != nullptr)
 	{
@@ -157,17 +157,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
 		pApplication = nullptr;
 	}
 
-	// ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì“o˜^‚ğ‰ğœ
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²ã‚’è§£é™¤
 	UnregisterClass(CLASS_NAME, wcex.hInstance);
 
-	// •ª‰ğ”\‚ğ–ß‚·
+	// åˆ†è§£èƒ½ã‚’æˆ»ã™
 	timeEndPeriod(1);
 
 	return (int)msg.wParam;
 }
 
 //=============================================================================
-// ƒEƒCƒ“ƒhƒEƒvƒƒV[ƒWƒƒ
+// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£
 //=============================================================================
 LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
@@ -183,8 +183,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	case WM_KEYDOWN:
 		switch (wParam)
 		{
-		case VK_ESCAPE: // [ESC]ƒL[‚ª‰Ÿ‚³‚ê‚½
-			// ƒEƒBƒ“ƒhƒE‚ğ”jŠü
+		case VK_ESCAPE: // [ESC]ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç ´æ£„
 			DestroyWindow(hWnd);
 			break;
 		}
@@ -199,7 +199,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 #ifdef _DEBUG
 //=======================
-// FPS‚Ìæ“¾
+// FPSã®å–å¾—
 //=======================
 int GetFPS()
 {

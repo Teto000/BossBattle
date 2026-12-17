@@ -1,36 +1,36 @@
 //===================================================
 //
-// ƒRƒ“ƒ{•\¦ˆ—
+// ã‚³ãƒ³ãƒœè¡¨ç¤ºå‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "combo.h"
 #include "number.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CCombo::CCombo() : CObject(1)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_initPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//Å‰‚ÌˆÊ’u
-	m_numberPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);//”š‚ÌˆÊ’u
-	m_nNumCombo = 0;							//ƒRƒ“ƒ{”
-	fInterval = 0.0f;							//”’l‚ÌŠÔŠu
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_initPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//æœ€åˆã®ä½ç½®
+	m_numberPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);//æ•°å­—ã®ä½ç½®
+	m_nNumCombo = 0;							//ã‚³ãƒ³ãƒœæ•°
+	fInterval = 0.0f;							//æ•°å€¤ã®é–“éš”
 
 	for (int i = 0; i < nMaxDigits; i++)
 	{
-		m_aPosTexU[i] = 0;		//¡‚ÌŒ…‚Ì”’l
-		m_pNumber[i] = nullptr;	//”’l
+		m_aPosTexU[i] = 0;		//ä»Šã®æ¡ã®æ•°å€¤
+		m_pNumber[i] = nullptr;	//æ•°å€¤
 	}
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CCombo::~CCombo()
 {
@@ -38,18 +38,18 @@ CCombo::~CCombo()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CCombo::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
-	m_pos = pos;		//ˆÊ’u
-	fInterval = 50.0f;	//”’l‚ÌŠÔŠu
+	//åˆæœŸå€¤ã®è¨­å®š
+	m_pos = pos;		//ä½ç½®
+	fInterval = 50.0f;	//æ•°å€¤ã®é–“éš”
 	m_newWidth = 60.0f;
 	m_newHeight = 80.0f;
 
 	//------------------------------
-	// ”’l‚Ìİ’è
+	// æ•°å€¤ã®è¨­å®š
 	//------------------------------
 	for (int i = 0; i < nMaxDigits; i++)
 	{
@@ -64,7 +64,7 @@ HRESULT CCombo::Init(D3DXVECTOR3 pos)
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CCombo::Uninit()
 {
@@ -75,7 +75,7 @@ void CCombo::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CCombo::Update()
 {
@@ -86,45 +86,45 @@ void CCombo::Update()
 		m_pNumber[i]->Update();
 
 		//-------------------
-		// ˆÊ’u‚Ìİ’è
+		// ä½ç½®ã®è¨­å®š
 		//-------------------
 		if (m_pos.x <= m_initPos.x)
-		{//Œ³‚ÌˆÊ’u‚æ‚è¬‚³‚¢‚È‚ç
-			m_pos.x += nPoint;	//ˆÊ’u‚Ì‰ÁZ
+		{//å…ƒã®ä½ç½®ã‚ˆã‚Šå°ã•ã„ãªã‚‰
+			m_pos.x += nPoint;	//ä½ç½®ã®åŠ ç®—
 		}
 		//-------------------
-		// ”šŠÔŠu‚Ìk¬
+		// æ•°å­—é–“éš”ã®ç¸®å°
 		//-------------------
 		if (fInterval >= 50.0f)
-		{//Œ³‚Ì•‚æ‚è‘å‚«‚¢‚È‚ç
+		{//å…ƒã®å¹…ã‚ˆã‚Šå¤§ãã„ãªã‚‰
 			fInterval -= nPoint;
 		}
 		//-------------------
-		// •‚Ìk¬
+		// å¹…ã®ç¸®å°
 		//-------------------
 		if (m_newWidth >= 60.0f)
-		{//Œ³‚Ì•‚æ‚è‘å‚«‚¢‚È‚ç
+		{//å…ƒã®å¹…ã‚ˆã‚Šå¤§ãã„ãªã‚‰
 			m_newWidth -= nPoint;
 		}
 		//-------------------
-		// ‚‚³‚Ìk¬
+		// é«˜ã•ã®ç¸®å°
 		//-------------------
 		if (m_newHeight >= 80.0f)
-		{//Œ³‚Ì•‚æ‚è‘å‚«‚¢‚È‚ç
+		{//å…ƒã®å¹…ã‚ˆã‚Šå¤§ãã„ãªã‚‰
 			m_newHeight -= nPoint;
 		}
 
-		//‘å‚«‚³‚ÌÄİ’è
+		//å¤§ãã•ã®å†è¨­å®š
 		m_pNumber[i]->SetScaling(m_newWidth, m_newHeight);
 
-		//À•W‚ÌÄİ’è
+		//åº§æ¨™ã®å†è¨­å®š
 		m_numberPos = D3DXVECTOR3(m_pos.x + (fInterval * i), m_pos.y, m_pos.z);
 		m_pNumber[i]->SetPosition(m_numberPos);
 	}
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CCombo::Draw()
 {
@@ -136,25 +136,25 @@ void CCombo::Draw()
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uAƒRƒ“ƒ{”
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€ã‚³ãƒ³ãƒœæ•°
 //=======================
 CCombo *CCombo::Create(D3DXVECTOR3 pos, int nNum)
 {
 	CCombo *pCombo = nullptr;
 
 	//----------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pCombo = new CCombo;	//¶¬
+	pCombo = new CCombo;	//ç”Ÿæˆ
 
 	if (pCombo != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//ƒƒ“ƒo•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ä»£å…¥
 		pCombo->m_nNumCombo = nNum;
 		pCombo->m_initPos = pos;
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pCombo->Init(D3DXVECTOR3(pos));
 	}
 
@@ -162,32 +162,32 @@ CCombo *CCombo::Create(D3DXVECTOR3 pos, int nNum)
 }
 
 //=======================
-// ”’l‚Ìİ’è
+// æ•°å€¤ã®è¨­å®š
 //=======================
 void CCombo::SetNumber()
 {
 	for (int i = 0; i < nMaxDigits; i++)
-	{//Œ…”•ª‰ñ‚·
+	{//æ¡æ•°åˆ†å›ã™
 		if (m_pNumber[i] != nullptr)
-		{//null‚¶‚á‚È‚¢‚È‚ç
-			//Œ…”‚ğŒvZ
+		{//nullã˜ã‚ƒãªã„ãªã‚‰
+			//æ¡æ•°ã‚’è¨ˆç®—
 			int nDigit = (int)(log10(m_nNumCombo) + 1);
 
-			//ƒiƒ“ƒo[‚Ì•`‰æ‚ğ—LŒøE–³Œø‚É‚·‚é
+			//ãƒŠãƒ³ãƒãƒ¼ã®æç”»ã‚’æœ‰åŠ¹ãƒ»ç„¡åŠ¹ã«ã™ã‚‹
 			m_pNumber[i]->SetEnable(nMaxDigits - i <= nDigit);
 
 			if (m_nNumCombo == 0)
-			{//ƒRƒ“ƒ{”‚ª0‚È‚ç
-				//ƒiƒ“ƒo[‚Ì•`‰æ‚ğ—LŒøE–³Œø‚É‚·‚é
+			{//ã‚³ãƒ³ãƒœæ•°ãŒ0ãªã‚‰
+				//ãƒŠãƒ³ãƒãƒ¼ã®æç”»ã‚’æœ‰åŠ¹ãƒ»ç„¡åŠ¹ã«ã™ã‚‹
 				m_pNumber[nMaxDigits - 1]->SetEnable(true);
 			}
 
-			//pow‚ÅŒ…”‚ğo‚·B
+			//powã§æ¡æ•°ã‚’å‡ºã™ã€‚
 			int nCntNumber = nMaxDigits - i - 1;
 			int nNum0 = (int)pow(10, nCntNumber + 1);
 			int nNum1 = (int)pow(10, nCntNumber);
 
-			//Œ…‚²‚Æ‚Ì’l‚ğ‹‚ß‚é
+			//æ¡ã”ã¨ã®å€¤ã‚’æ±‚ã‚ã‚‹
 			m_aPosTexU[i] = (m_nNumCombo % nNum0) / nNum1;
 			m_pNumber[i]->Set(m_aPosTexU[i]);
 		}
@@ -195,16 +195,16 @@ void CCombo::SetNumber()
 }
 
 //=======================
-// ”’l‚Ì‰ÁZ
+// æ•°å€¤ã®åŠ ç®—
 //=======================
 int CCombo::AddNumber(int nNum)
 {
 	if (m_nNumCombo + nNum < 100)
-	{//100‚É‚È‚ç‚È‚¢‚È‚ç
+	{//100ã«ãªã‚‰ãªã„ãªã‚‰
 		m_nNumCombo += nNum;
 	}
 
-	//”’l‚Ìİ’è
+	//æ•°å€¤ã®è¨­å®š
 	SetNumber();
 
 	fInterval = 90.0f;
@@ -213,9 +213,9 @@ int CCombo::AddNumber(int nNum)
 	m_newHeight = 120.0f;
 
 	for (int i = 0; i < nMaxDigits; i++)
-	{//Œ…”•ª‰ñ‚·
+	{//æ¡æ•°åˆ†å›ã™
 		if (m_pNumber[i] != nullptr)
-		{//null‚¶‚á‚È‚¢‚È‚ç
+		{//nullã˜ã‚ƒãªã„ãªã‚‰
 			m_pNumber[i]->SetScaling(m_newWidth, m_newHeight);
 			
 			m_numberPos = D3DXVECTOR3(m_pos.x + (fInterval * i), m_pos.y, m_pos.z);
@@ -227,12 +227,12 @@ int CCombo::AddNumber(int nNum)
 }
 
 //=======================
-// ƒRƒ“ƒ{”ƒŠƒZƒbƒg
+// ã‚³ãƒ³ãƒœæ•°ãƒªã‚»ãƒƒãƒˆ
 //=======================
 void CCombo::ResetCombo()
 {
 	m_nNumCombo = 0;
 
-	//”’l‚Ìİ’è
+	//æ•°å€¤ã®è¨­å®š
 	SetNumber();
 }

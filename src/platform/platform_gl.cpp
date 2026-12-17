@@ -1,12 +1,12 @@
 //===================================================
 //
-// mac—pOpenGL•`‰æ(’¸“_FEƒeƒNƒXƒ`ƒƒE•½sŒõ‚Ì’¸“_ƒ‰ƒCƒeƒBƒ“ƒO‚ÌD3D9•`‰æ‚ğGL 3.3 core‚ÅÄŒ»‚·‚é)
+// macç”¨OpenGLæç”»(é ‚ç‚¹è‰²ãƒ»ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ»å¹³è¡Œå…‰ã®é ‚ç‚¹ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°ã®D3D9æç”»ã‚’GL 3.3 coreã§å†ç¾ã™ã‚‹)
 // Author : Claude Code
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #ifdef __EMSCRIPTEN__
 #include <GLES3/gl3.h>
@@ -17,12 +17,12 @@
 #include "renderer.h"
 
 //----------------------
-// “à•”ó‘Ô
+// å†…éƒ¨çŠ¶æ…‹
 //----------------------
 namespace
 {
 #ifdef __EMSCRIPTEN__
-	// WebGL2‚ÍGLSL ES 3.00B–{‘Ì‚Í‹¤’Ê‚ÅAæ“ª‚¾‚¯Ø‚è‘Ö‚¦‚é
+	// WebGL2ã¯GLSL ES 3.00ã€‚æœ¬ä½“ã¯å…±é€šã§ã€å…ˆé ­ã ã‘åˆ‡ã‚Šæ›¿ãˆã‚‹
 	#define GLSL_HEADER "#version 300 es\nprecision highp float;\nprecision highp int;\n"
 #else
 	#define GLSL_HEADER "#version 330 core\n"
@@ -30,17 +30,17 @@ namespace
 
 	GLuint g_program = 0;
 	GLuint g_vao = 0, g_vbo = 0, g_ebo = 0;
-	GLuint g_whiteTex = 0;	// ƒeƒNƒXƒ`ƒƒ–³‚µ‚Ì•`‰æ‚Å‚àƒTƒ“ƒvƒ‰[‚É—LŒø‚ÈƒeƒNƒXƒ`ƒƒ‚ğ‚½‚¹‚é
+	GLuint g_whiteTex = 0;	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ç„¡ã—ã®æç”»ã§ã‚‚ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã«æœ‰åŠ¹ãªãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’æŒãŸã›ã‚‹
 	GLint g_locWVP = -1, g_locScreen = -1, g_loc2D = -1;
 	GLint g_locUseTex = -1, g_locAlphaTest = -1, g_locAlphaRef = -1;
 	GLint g_locWorld = -1, g_locLit = -1, g_locNumLights = -1, g_locLightDir = -1, g_locLightDiffuse = -1;
 	GLint g_locLightAmbient = -1, g_locMatAmbient = -1, g_locMatEmissive = -1;
 	bool g_bWarnedBaseVertex = false;
 
-	// D3DCOLOR‚Íƒƒ‚ƒŠãBGRA‚È‚Ì‚ÅA’¸“_F‚Í.bgra‚Å“ü‚ê‘Ö‚¦‚é
-	// 2D(XYZRHW)‚Í‰æ–ÊƒsƒNƒZƒ‹À•W‚ğNDC‚Ö•ÏŠ·‚µA3D(XYZ)‚ÍD3D‚Ì[“x0`1‚ğGL‚Ì-1`1‚Ö’¼‚·
-	// uWVPEuWorld‚ÍD3D‚ÌsƒxƒNƒgƒ‹—p‚Ìs—ñ‚ğ‚»‚Ì‚Ü‚Ü“]‘—‚·‚é‚½‚ßAGLSLã‚Å‚Í“]’u‚Æ‚µ‚Ä“Ç‚Ü‚ê‚éB—ñƒxƒNƒgƒ‹‘¤‚ÉŠ|‚¯‚é
-	// ƒ‰ƒCƒeƒBƒ“ƒO‚ÍD3D9ŒÅ’è‹@”\‚Ì’¸“_ƒ‰ƒCƒeƒBƒ“ƒO(ƒO[ƒ[)Bƒ‰ƒCƒg‚Ì•ûŒü‚Íƒ[ƒ‹ƒh‹óŠÔ‚Ì‚Ü‚Üg‚¤
+	// D3DCOLORã¯ãƒ¡ãƒ¢ãƒªä¸ŠBGRAãªã®ã§ã€é ‚ç‚¹è‰²ã¯.bgraã§å…¥ã‚Œæ›¿ãˆã‚‹
+	// 2D(XYZRHW)ã¯ç”»é¢ãƒ”ã‚¯ã‚»ãƒ«åº§æ¨™ã‚’NDCã¸å¤‰æ›ã—ã€3D(XYZ)ã¯D3Dã®æ·±åº¦0ï½1ã‚’GLã®-1ï½1ã¸ç›´ã™
+	// uWVPãƒ»uWorldã¯D3Dã®è¡Œãƒ™ã‚¯ãƒˆãƒ«ç”¨ã®è¡Œåˆ—ã‚’ãã®ã¾ã¾è»¢é€ã™ã‚‹ãŸã‚ã€GLSLä¸Šã§ã¯è»¢ç½®ã¨ã—ã¦èª­ã¾ã‚Œã‚‹ã€‚åˆ—ãƒ™ã‚¯ãƒˆãƒ«å´ã«æ›ã‘ã‚‹
+	// ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°ã¯D3D9å›ºå®šæ©Ÿèƒ½ã®é ‚ç‚¹ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°(ã‚°ãƒ¼ãƒ­ãƒ¼)ã€‚ãƒ©ã‚¤ãƒˆã®æ–¹å‘ã¯ãƒ¯ãƒ¼ãƒ«ãƒ‰ç©ºé–“ã®ã¾ã¾ä½¿ã†
 	const char* VERTEX_SHADER =
 		GLSL_HEADER
 		"layout(location = 0) in vec3 aPos;\n"
@@ -146,7 +146,7 @@ namespace
 		return address == D3DTADDRESS_CLAMP ? GL_CLAMP_TO_EDGE : GL_REPEAT;
 	}
 
-	// ‰‰ñg—p‚ÉRGBA8‚ğGPU‚Ö“]‘—‚·‚é(ƒ~ƒbƒvƒ}ƒbƒv‚È‚µ)
+	// åˆå›ä½¿ç”¨æ™‚ã«RGBA8ã‚’GPUã¸è»¢é€ã™ã‚‹(ãƒŸãƒƒãƒ—ãƒãƒƒãƒ—ãªã—)
 	void UploadTexture(const IDirect3DTexture9& tex)
 	{
 		GLuint handle = 0;
@@ -159,7 +159,7 @@ namespace
 }
 
 //================================
-// ‰Šú‰»(GLƒRƒ“ƒeƒLƒXƒgì¬Œã‚ÉŒÄ‚Ô)
+// åˆæœŸåŒ–(GLã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆä½œæˆå¾Œã«å‘¼ã¶)
 //================================
 bool PlatformGLInit()
 {
@@ -213,7 +213,7 @@ bool PlatformGLInit()
 }
 
 //================================
-// GLƒGƒ‰[‚ÌŠm”F(”ñ0‚È‚çstderr‚Éo‚·)
+// GLã‚¨ãƒ©ãƒ¼ã®ç¢ºèª(é0ãªã‚‰stderrã«å‡ºã™)
 //================================
 void PlatformGLCheckError(const char* pWhere)
 {
@@ -225,7 +225,7 @@ void PlatformGLCheckError(const char* pWhere)
 }
 
 //================================
-// D3D9‚Ì•`‰æ1‰ñ•ª‚ğGL‚Å•`‰æ‚·‚é
+// D3D9ã®æç”»1å›åˆ†ã‚’GLã§æç”»ã™ã‚‹
 //================================
 void PlatformGLDraw(const D3D9DrawCall& call)
 {
@@ -261,7 +261,7 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 		return;
 	}
 
-	// FVF‚©‚ç’¸“_‚ÌƒIƒtƒZƒbƒg‚ğZo
+	// FVFã‹ã‚‰é ‚ç‚¹ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’ç®—å‡º
 	const bool b2D = (call.fvf & D3DFVF_XYZRHW) != 0;
 	const bool bNormal = (call.fvf & D3DFVF_NORMAL) != 0;
 	UINT offsetColor = b2D ? 16 : 12;
@@ -269,7 +269,7 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	{
 		offsetColor += 12;
 	}
-	// ƒ‰ƒCƒeƒBƒ“ƒO‚Í–@ü‚Ì‚ ‚é3D’¸“_‚¾‚¯‚ª’Ê‚é(2D‚Í‘ÎÛŠO)
+	// ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°ã¯æ³•ç·šã®ã‚ã‚‹3Dé ‚ç‚¹ã ã‘ãŒé€šã‚‹(2Dã¯å¯¾è±¡å¤–)
 	const bool bLit = call.lighting && bNormal && !b2D;
 	const bool bColor = (call.fvf & D3DFVF_DIFFUSE) != 0;
 	const UINT offsetTex = offsetColor + (bColor ? 4 : 0);
@@ -296,7 +296,7 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	else
 	{
 		glDisableVertexAttribArray(1);
-		// DIFFUSE‚ª–³‚¢ƒ‰ƒCƒeƒBƒ“ƒO‘ÎÛ‚Ì’¸“_‚Íƒ}ƒeƒŠƒAƒ‹‚ÌDiffuse‚ğŒ³‚ÌF‚É‚·‚éBƒVƒF[ƒ_[‚ª.bgra‚Å“ü‚ê‘Ö‚¦‚é‚Ì‚Åbgr‚Ì‡‚Å“n‚·
+		// DIFFUSEãŒç„¡ã„ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°å¯¾è±¡ã®é ‚ç‚¹ã¯ãƒãƒ†ãƒªã‚¢ãƒ«ã®Diffuseã‚’å…ƒã®è‰²ã«ã™ã‚‹ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãŒ.bgraã§å…¥ã‚Œæ›¿ãˆã‚‹ã®ã§bgrã®é †ã§æ¸¡ã™
 		const D3DCOLORVALUE& diffuse = call.material.Diffuse;
 		if (bLit)
 		{
@@ -304,7 +304,7 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 		}
 		else
 		{
-			glVertexAttrib4f(1, 1.0f, 1.0f, 1.0f, 1.0f);	// ƒ‰ƒCƒeƒBƒ“ƒO‚³‚ê‚¸’¸“_F‚à–³‚¯‚ê‚Î”’
+			glVertexAttrib4f(1, 1.0f, 1.0f, 1.0f, 1.0f);	// ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°ã•ã‚Œãšé ‚ç‚¹è‰²ã‚‚ç„¡ã‘ã‚Œã°ç™½
 		}
 	}
 
@@ -342,11 +342,11 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	}
 	glUniform1i(g_locUseTex, bTex ? 1 : 0);
 
-	// ƒAƒ‹ƒtƒ@ƒeƒXƒg‚ÍGREATERŒÅ’è(‘¼‚Ì”äŠrŠÖ”‚Í–¢‘Î‰)
+	// ã‚¢ãƒ«ãƒ•ã‚¡ãƒ†ã‚¹ãƒˆã¯GREATERå›ºå®š(ä»–ã®æ¯”è¼ƒé–¢æ•°ã¯æœªå¯¾å¿œ)
 	glUniform1i(g_locAlphaTest, (call.alphaTest && call.alphaFunc == D3DCMP_GREATER) ? 1 : 0);
 	glUniform1f(g_locAlphaRef, call.alphaRef / 255.0f);
 
-	// 3D‚Í World*View*Projection ‚ğD3DXMatrixMultiply‚Æ“¯‚¶‡‚Å‡¬‚·‚é
+	// 3Dã¯ World*View*Projection ã‚’D3DXMatrixMultiplyã¨åŒã˜é †ã§åˆæˆã™ã‚‹
 	D3DXMATRIX wvp;
 	D3DXMatrixMultiply(&wvp, static_cast<const D3DXMATRIX*>(&call.world), static_cast<const D3DXMATRIX*>(&call.view));
 	D3DXMatrixMultiply(&wvp, &wvp, static_cast<const D3DXMATRIX*>(&call.proj));
@@ -381,11 +381,11 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	glUniform2f(g_locScreen, static_cast<float>(call.width), static_cast<float>(call.height));
 	glUniform1i(g_loc2D, b2D ? 1 : 0);
 
-	// ƒŒƒ“ƒ_[ƒXƒe[ƒg
+	// ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆ
 	if (call.zEnable)
 	{
 		glEnable(GL_DEPTH_TEST);
-		glDepthFunc(GL_LEQUAL);	// D3D9‚ÌŠù’è‚ÌZFUNC
+		glDepthFunc(GL_LEQUAL);	// D3D9ã®æ—¢å®šã®ZFUNC
 	}
 	else
 	{
@@ -399,7 +399,7 @@ void PlatformGLDraw(const D3D9DrawCall& call)
 	else
 	{
 		glEnable(GL_CULL_FACE);
-		glFrontFace(GL_CW);	// D3D‚Ì•\–Ê‚ÍŒv‰ñ‚èBCULL_CCW‚Í”½Œv‰ñ‚è(— –Ê)‚ğÌ‚Ä‚é
+		glFrontFace(GL_CW);	// D3Dã®è¡¨é¢ã¯æ™‚è¨ˆå›ã‚Šã€‚CULL_CCWã¯åæ™‚è¨ˆå›ã‚Š(è£é¢)ã‚’æ¨ã¦ã‚‹
 		glCullFace(GL_BACK);
 	}
 

@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒWƒ‡ƒCƒpƒbƒhƒwƒbƒ_[
+// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author: Koduna Hirohito
 // Author : Sato Teruto
 // Author : Claude Code
@@ -10,99 +10,99 @@
 #define _INPUT_JOYPAD_H_	
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
-#define DIRECTINPUT_VERSION (0x0800)		//ƒrƒ‹ƒhŽž‚ÌŒx‘Îˆ—pƒ}ƒNƒ
+#define DIRECTINPUT_VERSION (0x0800)		//ãƒ“ãƒ«ãƒ‰æ™‚ã®è­¦å‘Šå¯¾å‡¦ç”¨ãƒžã‚¯ãƒ­
 #include "dx9_compat/xinput.h"
 
 //--------------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒžã‚¯ãƒ­å®šç¾©
 //--------------------------------
-#define NUM_KEY_MAX		(256)	// ƒL[‚ÌÅ‘å”iƒL[ƒ{[ƒhj
-#define PLAYER_MAX		(4)		// ƒvƒŒƒCƒ„[‚ÌÅ‘ål”
-#define DIRECTION_MAX	(4)		// Œü‚«‚ÌÅ‘å”
-#define STICK_MAX		(2)		// ƒXƒeƒBƒbƒN‚ÌÅ‘å”
+#define NUM_KEY_MAX		(256)	// ã‚­ãƒ¼ã®æœ€å¤§æ•°ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼‰
+#define PLAYER_MAX		(4)		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æœ€å¤§äººæ•°
+#define DIRECTION_MAX	(4)		// å‘ãã®æœ€å¤§æ•°
+#define STICK_MAX		(2)		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®æœ€å¤§æ•°
 
 //================================
-// ƒWƒ‡ƒCƒpƒbƒhƒNƒ‰ƒX‚Ì’è‹`
+// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CInputJoypad
 {
 public:
 	//--------------------------------------------------
-	// ƒWƒ‡ƒCƒpƒbƒh‚Ì\‘¢‘Ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®æ§‹é€ ä½“
 	//--------------------------------------------------
 	typedef struct
 	{
-		XINPUT_STATE		JoyKeyState[PLAYER_MAX];						// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒvƒŒƒXî•ñ
-		XINPUT_STATE		JoyKeyStateTrigger[PLAYER_MAX];					// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒgƒŠƒK[î•ñ
-		XINPUT_STATE		JoyKeyStateRelease[PLAYER_MAX];					// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒŠƒŠ[ƒXî•ñ
-		D3DXVECTOR3			JoyStickPos[PLAYER_MAX];						// ƒWƒ‡ƒCƒXƒeƒBƒbƒN‚ÌŒX‚«
-		XINPUT_VIBRATION	JoyMoter[PLAYER_MAX];							// ƒWƒ‡ƒCƒpƒbƒh‚Ìƒ‚[ƒ^[
-		int					nTime[PLAYER_MAX];								// U“®Ž‘±ŽžŠÔ
-		WORD				nStrength[PLAYER_MAX];							// U“®‚Ì‹­‚³ (0 - 65535)
-		bool				bUseJoyPad[PLAYER_MAX];							// ƒWƒ‡ƒCƒpƒbƒh‚ðŽg—p‚µ‚Ä‚é‚©
-		bool				bStick[PLAYER_MAX][STICK_MAX][DIRECTION_MAX];	// ƒXƒeƒBƒbƒN‚ÌƒgƒŠƒK[î•ñ
-		bool				bLean[PLAYER_MAX][STICK_MAX][DIRECTION_MAX];	// ƒXƒeƒBƒbƒN‚ªŒX‚¢‚½‚©‚Ç‚¤‚©
+		XINPUT_STATE		JoyKeyState[PLAYER_MAX];						// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒ—ãƒ¬ã‚¹æƒ…å ±
+		XINPUT_STATE		JoyKeyStateTrigger[PLAYER_MAX];					// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±
+		XINPUT_STATE		JoyKeyStateRelease[PLAYER_MAX];					// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒªãƒªãƒ¼ã‚¹æƒ…å ±
+		D3DXVECTOR3			JoyStickPos[PLAYER_MAX];						// ã‚¸ãƒ§ã‚¤ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å‚¾ã
+		XINPUT_VIBRATION	JoyMoter[PLAYER_MAX];							// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒ¢ãƒ¼ã‚¿ãƒ¼
+		int					nTime[PLAYER_MAX];								// æŒ¯å‹•æŒç¶šæ™‚é–“
+		WORD				nStrength[PLAYER_MAX];							// æŒ¯å‹•ã®å¼·ã• (0 - 65535)
+		bool				bUseJoyPad[PLAYER_MAX];							// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã‚’ä½¿ç”¨ã—ã¦ã‚‹ã‹
+		bool				bStick[PLAYER_MAX][STICK_MAX][DIRECTION_MAX];	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®ãƒˆãƒªã‚¬ãƒ¼æƒ…å ±
+		bool				bLean[PLAYER_MAX][STICK_MAX][DIRECTION_MAX];	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ãŒå‚¾ã„ãŸã‹ã©ã†ã‹
 	}Joypad;
 
 	//--------------------------------------------------
-	// —ñ‹“Œ^‚ð’è‹`
+	// åˆ—æŒ™åž‹ã‚’å®šç¾©
 	//--------------------------------------------------
 	typedef enum
 	{
-		JOYKEY_UP = 0,				// \Žšƒ{ƒ^ƒ“ã
-		JOYKEY_DOWN,				// \Žšƒ{ƒ^ƒ“‰º
-		JOYKEY_LEFT,				// \Žšƒ{ƒ^ƒ“¶
-		JOYKEY_RIGHT,				// \Žšƒ{ƒ^ƒ“‰E
-		JOYKEY_START,				// ƒXƒ^[ƒgƒ{ƒ^ƒ“
-		JOYKEY_BACK,				// ƒoƒbƒNƒ{ƒ^ƒ“
-		JOYKEY_LEFT_THUMB,			// ¶ƒXƒeƒBƒbƒN‰Ÿž‚Ý
-		JOYKEY_RIGHT_THUMB,			// ‰EƒXƒeƒBƒbƒN‰Ÿž‚Ý
-		JOYKEY_LEFT_SHOULDER,		// L‚Pƒ{ƒ^ƒ“
-		JOYKEY_RIGHT_SHOULDER,		// R‚Pƒ{ƒ^ƒ“
-		JOYKEY_LEFT_TRIGGER,		// L‚QƒgƒŠƒK[
-		JOYKEY_RIGHT_TRIGGER,		// R‚QƒgƒŠƒK[
-		JOYKEY_A,					// Aƒ{ƒ^ƒ“
-		JOYKEY_B,					// Bƒ{ƒ^ƒ“
-		JOYKEY_X,					// Xƒ{ƒ^ƒ“
-		JOYKEY_Y,					// Yƒ{ƒ^ƒ“
-		JOYKEY_LEFT_STICK,			// ¶ƒXƒeƒBƒbƒN
-		JOYKEY_RIGHT_STICK,			// ‰EƒXƒeƒBƒbƒN
+		JOYKEY_UP = 0,				// åå­—ãƒœã‚¿ãƒ³ä¸Š
+		JOYKEY_DOWN,				// åå­—ãƒœã‚¿ãƒ³ä¸‹
+		JOYKEY_LEFT,				// åå­—ãƒœã‚¿ãƒ³å·¦
+		JOYKEY_RIGHT,				// åå­—ãƒœã‚¿ãƒ³å³
+		JOYKEY_START,				// ã‚¹ã‚¿ãƒ¼ãƒˆãƒœã‚¿ãƒ³
+		JOYKEY_BACK,				// ãƒãƒƒã‚¯ãƒœã‚¿ãƒ³
+		JOYKEY_LEFT_THUMB,			// å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯æŠ¼è¾¼ã¿
+		JOYKEY_RIGHT_THUMB,			// å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯æŠ¼è¾¼ã¿
+		JOYKEY_LEFT_SHOULDER,		// Lï¼‘ãƒœã‚¿ãƒ³
+		JOYKEY_RIGHT_SHOULDER,		// Rï¼‘ãƒœã‚¿ãƒ³
+		JOYKEY_LEFT_TRIGGER,		// Lï¼’ãƒˆãƒªã‚¬ãƒ¼
+		JOYKEY_RIGHT_TRIGGER,		// Rï¼’ãƒˆãƒªã‚¬ãƒ¼
+		JOYKEY_A,					// Aãƒœã‚¿ãƒ³
+		JOYKEY_B,					// Bãƒœã‚¿ãƒ³
+		JOYKEY_X,					// Xãƒœã‚¿ãƒ³
+		JOYKEY_Y,					// Yãƒœã‚¿ãƒ³
+		JOYKEY_LEFT_STICK,			// å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯
+		JOYKEY_RIGHT_STICK,			// å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯
 		JOYKEY_MAX,
 	}JOYKEY;
 
-	CInputJoypad();		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CInputJoypad();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CInputJoypad();		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CInputJoypad();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//-----------------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-----------------------------
-	HRESULT Init();	//‰Šú‰»
-	void Uninit();	//I—¹
-	void Update();	//XV
-	void UpdateStickTrigger(JOYKEY Stick, JOYKEY Key, int nPlayer);	// ƒXƒeƒBƒbƒN‚ÌƒgƒŠƒK[‚ÌXV
+	HRESULT Init();	//åˆæœŸåŒ–
+	void Uninit();	//çµ‚äº†
+	void Update();	//æ›´æ–°
+	void UpdateStickTrigger(JOYKEY Stick, JOYKEY Key, int nPlayer);	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®ãƒˆãƒªã‚¬ãƒ¼ã®æ›´æ–°
 
 	//-----------------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-----------------------------
-	bool AllPress(void);											// ƒWƒ‡ƒCƒpƒbƒhƒvƒŒƒXˆ—(ƒL[Žw’è‚È‚µ)
-	bool Press(JOYKEY Key);											// ƒWƒ‡ƒCƒpƒbƒhƒvƒŒƒXˆ—(ƒvƒŒƒCƒ„[Žw’è‚È‚µ)
-	bool IdxPress(JOYKEY Key, int nPlayer);							// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒvƒŒƒXˆ—(ƒvƒŒƒCƒ„[Žw’è‚ ‚è)
-	bool AllTrigger(void);											// ƒWƒ‡ƒCƒpƒbƒhƒgƒŠƒK[ˆ—(ƒL[Žw’è‚È‚µ)
-	bool Trigger(JOYKEY Key);										// ƒWƒ‡ƒCƒpƒbƒhƒgƒŠƒK[ˆ—(ƒvƒŒƒCƒ„[Žw’è‚È‚µ)
-	bool IdxTrigger(JOYKEY Key, int nPlayer);						// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒgƒŠƒK[ˆ—(ƒvƒŒƒCƒ„[Žw’è‚ ‚è)
-	bool Release(JOYKEY Key);										// ƒWƒ‡ƒCƒpƒbƒhƒŠƒŠ[ƒXˆ—(ƒvƒŒƒCƒ„[Žw’è‚È‚µ)
-	bool IdxRelease(JOYKEY Key, int nPlayer);						// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒŠƒŠ[ƒXˆ—(ƒvƒŒƒCƒ„[Žw’è‚ ‚è)
-	D3DXVECTOR3 Stick(JOYKEY Key, int nPlayer);						// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒXƒeƒBƒbƒNˆ—
-	bool IsJoyPadUse(int nPlayer);									// ƒWƒ‡ƒCƒpƒbƒh‚ÌŽg—pó‹µ
-	bool IdxStickTrigger(JOYKEY Stick, JOYKEY Key, int nPlayer);	// ƒWƒ‡ƒCƒpƒbƒh‚ÌƒXƒeƒBƒbƒN‚ÌƒgƒŠƒK[ˆ—(ƒvƒŒƒCƒ„[Žw’è‚ ‚è)
+	bool AllPress(void);											// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒ—ãƒ¬ã‚¹å‡¦ç†(ã‚­ãƒ¼æŒ‡å®šãªã—)
+	bool Press(JOYKEY Key);											// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒ—ãƒ¬ã‚¹å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šãªã—)
+	bool IdxPress(JOYKEY Key, int nPlayer);							// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒ—ãƒ¬ã‚¹å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šã‚ã‚Š)
+	bool AllTrigger(void);											// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†(ã‚­ãƒ¼æŒ‡å®šãªã—)
+	bool Trigger(JOYKEY Key);										// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šãªã—)
+	bool IdxTrigger(JOYKEY Key, int nPlayer);						// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šã‚ã‚Š)
+	bool Release(JOYKEY Key);										// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ãƒªãƒªãƒ¼ã‚¹å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šãªã—)
+	bool IdxRelease(JOYKEY Key, int nPlayer);						// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ãƒªãƒªãƒ¼ã‚¹å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šã‚ã‚Š)
+	D3DXVECTOR3 Stick(JOYKEY Key, int nPlayer);						// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ã‚¹ãƒ†ã‚£ãƒƒã‚¯å‡¦ç†
+	bool IsJoyPadUse(int nPlayer);									// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ä½¿ç”¨çŠ¶æ³
+	bool IdxStickTrigger(JOYKEY Stick, JOYKEY Key, int nPlayer);	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã®ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®ãƒˆãƒªã‚¬ãƒ¼å‡¦ç†(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡å®šã‚ã‚Š)
 
 private:
 	//-----------------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-----------------------------
-	static Joypad m_Joypad;	//\‘¢‘Ì
+	static Joypad m_Joypad;	//æ§‹é€ ä½“
 };
 
 #endif // !_INPUT_JOYPAD_H_

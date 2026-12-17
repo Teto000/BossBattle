@@ -1,12 +1,12 @@
 //===================================================
 //
-// ���[�V��������
+// モーション処理
 // Author:Teruto Sato
 //
 //===================================================
 
 //------------------------
-// �C���N���[�h
+// インクルード
 //------------------------
 #include <stdio.h>
 #include <assert.h>
@@ -14,7 +14,7 @@
 #include "model.h"
 
 //=======================================
-// �R���X�g���N�^
+// コンストラクタ
 //=======================================
 CMotion::CMotion()
 {
@@ -22,7 +22,7 @@ CMotion::CMotion()
 }
 
 //=======================================
-// �f�X�g���N�^
+// デストラクタ
 //=======================================
 CMotion::~CMotion()
 {
@@ -30,17 +30,17 @@ CMotion::~CMotion()
 }
 
 //=======================================
-// �I������
+// 終了処理
 //=======================================
 void CMotion::Uninit()
 {
 	//--------------------------------
-	// ���f���̏I��
+	// モデルの終了
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//���f���p�[�c������
+	{//モデルパーツ数分回す
 		if (m_pModel[i])
-		{//���f����null����Ȃ��Ȃ�
+		{//モデルがnullじゃないなら
 			m_pModel[i]->Uninit();
 			delete m_pModel[i];
 			m_pModel[i] = nullptr;
@@ -49,34 +49,34 @@ void CMotion::Uninit()
 }
 
 //=======================================
-// �X�V����
+// 更新処理
 //=======================================
 void CMotion::Update()
 {	
 	//--------------------------------
-	// ���f���̍X�V
+	// モデルの更新
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//���f���p�[�c������
+	{//モデルパーツ数分回す
 		if (m_pModel[i])
-		{//���f����null����Ȃ��Ȃ�
+		{//モデルがnullじゃないなら
 			m_pModel[i]->Update();
 		}
 	}
 }
 
 //=======================================
-// �`�揈��
+// 描画処理
 //=======================================
 void CMotion::Draw(D3DXMATRIX mtxWorld)
 {
 	//--------------------------------
-	// ���f���̕`��
+	// モデルの描画
 	//--------------------------------
 	for (int i = 0; i < MAX_PARTS; i++)
-	{//���f���p�[�c������
+	{//モデルパーツ数分回す
 		if (!m_pModel[i])
-		{//���f����null�Ȃ�
+		{//モデルがnullなら
 			return;
 		}
 
@@ -85,226 +85,226 @@ void CMotion::Draw(D3DXMATRIX mtxWorld)
 }
 
 //=============================
-// ���f���̐���
+// モデルの生成
 //=============================
 void CMotion::SetModel()
 {
-	//���f��0�F�^�C��
+	//モデル0：タイヤ
 	m_pModel[0] = CModel::Create("data\\MODEL\\Player\\wheel.x", nullptr,
 		D3DXVECTOR3(0.0f, 30.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��1�F��
+	//モデル1：体
 	m_pModel[1] = CModel::Create("data\\MODEL\\Player\\body.x", nullptr,
 		D3DXVECTOR3(0.0f, 30.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��2�F��
+	//モデル2：頭
 	m_pModel[2] = CModel::Create("data\\MODEL\\Player\\head.x", m_pModel[1],
 		D3DXVECTOR3(0.0f, 105.0f, 12.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��3�F�E�r
+	//モデル3：右腕
 	m_pModel[3] = CModel::Create("data\\MODEL\\Player\\armR.x", m_pModel[1],
 		D3DXVECTOR3(-25.0f, 85.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��4�F�E��
+	//モデル4：右手
 	m_pModel[4] = CModel::Create("data\\MODEL\\Player\\handR.x", m_pModel[3],
 		D3DXVECTOR3(-4.0f, -40.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��5�F���r
+	//モデル5：左腕
 	m_pModel[5] = CModel::Create("data\\MODEL\\Player\\armL.x", m_pModel[1],
 		D3DXVECTOR3(25.0f, 85.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 
-	//���f��6�F����
+	//モデル6：左手
 	m_pModel[6] = CModel::Create("data\\MODEL\\Player\\handL.x", m_pModel[5],
 		D3DXVECTOR3(4.0f, -40.0f, 0.0f), D3DXVECTOR3(0.0f, 0.0f, 0.0f));
 }
 
 //==========================================
-// �t�@�C�����烂�[�V���������擾
+// ファイルからモーション情報を取得
 //==========================================
 void CMotion::GetFileMotion()
 {
-	const int nMaxText = 256;	//�����̍ő吔
+	const int nMaxText = 256;	//文字の最大数
 
-	FILE *pFile;				//�t�@�C���|�C���^��錾����
-	char cText[nMaxText];		//1�s���̕����ǂݎ��p�ϐ�
-	char cTextHead[nMaxText];	//�����������悤�̕ϐ�
-	int nNumMotion = 0;			//�ǂݍ��ݒ��̃��[�V�����ԍ�
-	int nNumKey = 0;			//�ǂݍ��ݒ��̃L�[�ԍ�
-	int nNumParts = 0;			//�ǂݍ��ݒ��̃p�[�c�ԍ�
+	FILE *pFile;				//ファイルポインタを宣言する
+	char cText[nMaxText];		//1行分の文字読み取り用変数
+	char cTextHead[nMaxText];	//頭文字を取るようの変数
+	int nNumMotion = 0;			//読み込み中のモーション番号
+	int nNumKey = 0;			//読み込み中のキー番号
+	int nNumParts = 0;			//読み込み中のパーツ番号
 
 	//--------------------------------
-	// �t�@�C���̓ǂݍ���
+	// ファイルの読み込み
 	//--------------------------------
-	//�t�@�C�����J��
+	//ファイルを開く
 	pFile = fopen("data/MOTION/player.txt", "r");
 
 	if (pFile == nullptr)
-	{//�J���Ȃ�������
+	{//開けなかったら
 		assert(false);
 	}
 
-	//�����̓ǂݎ�菈��
+	//文字の読み取り処理
 	while (fgets(cText, nMaxText, pFile) != nullptr)
 	{
-		//������̕���
+		//文字列の分析
 		sscanf(cText, "%s", &cTextHead);
 
 		//========================================
-		// ���[�V�������
+		// モーション情報
 		//========================================
 		if (strcmp(&cTextHead[0], "MOTIONSET") == 0)
-		{//��������MOTIONSET�Ȃ�
-		 //�����̓ǂݎ�菈��
+		{//頭文字がMOTIONSETなら
+		 //文字の読み取り処理
 			while (fgets(cText, nMaxText, pFile) != nullptr)
 			{
-				//������̕���
+				//文字列の分析
 				sscanf(cText, "%s", &cTextHead);
 
 				//-------------------------------
-				// ���[�v���邩�ǂ���
+				// ループするかどうか
 				//-------------------------------
 				if (strcmp(&cTextHead[0], "LOOP") == 0)
-				{//��������LOOP�Ȃ�
+				{//頭文字がLOOPなら
 					int nLoop = 0;
 
-					//�����񂩂烋�[�v�̒l��ǂݎ��
+					//文字列からループの値を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &nLoop);
 
 					if (nLoop == 0)
-					{//�ǂݎ�����l��0�Ȃ�
+					{//読み取った値が0なら
 						m_aMotionSet[nNumMotion].bLoop = false;
 					}
 					else if (nLoop == 1)
-					{//�ǂݎ�����l��1�Ȃ�
+					{//読み取った値が1なら
 						m_aMotionSet[nNumMotion].bLoop = true;
 					}
 				}
 				//-------------------------------
-				// �����蔻��̊J�n����
+				// 当たり判定の開始時間
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "COLLISION") == 0)
-				{//��������COLLISION�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がCOLLISIONなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nStartCollision);
 				}
 				//-------------------------------
-				// ���̍U�����͊J�n����
+				// 次の攻撃入力開始時間
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NEXT_ATTACK") == 0)
-				{//��������NEXT_ATTACK�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がNEXT_ATTACKなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNextAtkTime);
 				}
 				//-------------------------------
-				// �U���ɕK�v�ȃ|�C���g��
+				// 攻撃に必要なポイント数
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_POINT") == 0)
-				{//��������NUM_POINT�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がNUM_POINTなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumPoint);
 				}
 				//-------------------------------
-				// �N���e�B�J����
+				// クリティカル率
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "CRITICAL") == 0)
-				{//��������CRITICAL�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がCRITICALなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nCritical);
 				}
 				//-------------------------------
-				// �q�b�g��
+				// ヒット数
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_HIT") == 0)
-				{//��������NUM_HIT�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がNUM_HITなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumHit);
 				}
 				//-------------------------------
-				// �q�b�g�Ԋu
+				// ヒット間隔
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "HIT_INTERVAL") == 0)
-				{//��������HIT_INTERVAL�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がHIT_INTERVALなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nHitInterval);
 				}
 				//-------------------------------
-				// �_���[�W�{��
+				// ダメージ倍率
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "DAMAGE_MAG") == 0)
-				{//��������DAMAGE_MAG�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がDAMAGE_MAGなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %f", &cTextHead, &m_aMotionSet[nNumMotion].fDamageMag);
 				}
 				//-------------------------------
-				// �L�[�̍ő吔
+				// キーの最大数
 				//-------------------------------
 				else if (strcmp(&cTextHead[0], "NUM_KEY") == 0)
-				{//��������NUM_KEY�Ȃ�
-				 //�����񂩂�L�[�̍ő吔��ǂݎ��
+				{//頭文字がNUM_KEYなら
+				 //文字列からキーの最大数を読み取る
 					sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].nNumKey);
 				}
 				//========================================
-				// �L�[�Z�b�g���
+				// キーセット情報
 				//========================================
 				else if (strcmp(&cTextHead[0], "KEYSET") == 0)
-				{//��������KEYSET�Ȃ�
-				 //�����̓ǂݎ�菈��
+				{//頭文字がKEYSETなら
+				 //文字の読み取り処理
 					while (fgets(cText, nMaxText, pFile) != nullptr)
 					{
-						//������̕���
+						//文字列の分析
 						sscanf(cText, "%s", &cTextHead);
 
 						//-------------------------------
-						// �t���[����
+						// フレーム数
 						//-------------------------------
 						if (strcmp(&cTextHead[0], "FRAME") == 0)
-						{//��������FRAME�Ȃ�
-						 //�����񂩂�L�[�̍ő吔��ǂݎ��
+						{//頭文字がFRAMEなら
+						 //文字列からキーの最大数を読み取る
 							sscanf(cText, "%s = %d", &cTextHead, &m_aMotionSet[nNumMotion].aKeySet[nNumKey].nFrame);
 						}
 						//========================================
-						// �L�[���
+						// キー情報
 						//========================================
 						else if (strcmp(&cTextHead[0], "KEY") == 0)
-						{//��������KEY�Ȃ�
-						 //�����̓ǂݎ�菈��
+						{//頭文字がKEYなら
+						 //文字の読み取り処理
 							while (fgets(cText, nMaxText, pFile) != nullptr)
 							{
-								//������̕���
+								//文字列の分析
 								sscanf(cText, "%s", &cTextHead);
 
 								//-------------------------------
-								// �ʒu
+								// 位置
 								//-------------------------------
 								if (strcmp(&cTextHead[0], "POS") == 0)
-								{//��������POS�Ȃ�
-								 //�����񂩂�ʒu��ǂݎ��
+								{//頭文字がPOSなら
+								 //文字列から位置を読み取る
 									sscanf(cText, "%s = %f %f %f", &cTextHead,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.x,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.y,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].pos.z);
 								}
 								//-------------------------------
-								// ����
+								// 向き
 								//-------------------------------
 								else if (strcmp(&cTextHead[0], "ROT") == 0)
-								{//��������ROT�Ȃ�
-								 //�����񂩂������ǂݎ��
+								{//頭文字がROTなら
+								 //文字列から向きを読み取る
 									sscanf(cText, "%s = %f %f %f", &cTextHead,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.x,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.y,
 										&m_aMotionSet[nNumMotion].aKeySet[nNumKey].aKey[nNumParts].rot.z);
 								}
 								else if (strcmp(&cTextHead[0], "END_KEY") == 0)
-								{//�L�[�̓ǂݎ�肪�I��������
+								{//キーの読み取りが終了したら
 									if (nNumParts + 1 < MAX_PARTS)
-									{//�p�[�c���𒴂��Ȃ��Ȃ�
-									 //�p�[�c�ԍ��̉��Z
+									{//パーツ数を超えないなら
+									 //パーツ番号の加算
 										nNumParts++;
 									}
 									else
-									{//�p�[�c�����ǂݍ��񂾂�
-									 //�p�[�c�ԍ������Z�b�g
+									{//パーツ数分読み込んだら
+									 //パーツ番号をリセット
 										nNumParts = 0;
 									}
 									break;
@@ -312,10 +312,10 @@ void CMotion::GetFileMotion()
 							}
 						}
 						else if (strcmp(&cTextHead[0], "END_KEYSET") == 0)
-						{//�L�[�Z�b�g�̓ǂݎ�肪�I��������
+						{//キーセットの読み取りが終了したら
 							if (nNumKey < m_aMotionSet[nNumMotion].nNumKey)
-							{//�L�[�����ő傶��Ȃ��Ȃ�
-							 //�L�[�ԍ��̉��Z
+							{//キー数が最大じゃないなら
+							 //キー番号の加算
 								nNumKey++;
 							}
 							break;
@@ -323,10 +323,10 @@ void CMotion::GetFileMotion()
 					}
 				}
 				else if (strcmp(&cTextHead[0], "END_MOTIONSET") == 0)
-				{//���[�V�����̓ǂݎ�肪�I��������
-				 //�L�[�ԍ������Z�b�g
+				{//モーションの読み取りが終了したら
+				 //キー番号をリセット
 					nNumKey = 0;
-					//���[�V�����ԍ��̉��Z
+					//モーション番号の加算
 					nNumMotion++;
 					break;
 				}
@@ -334,27 +334,27 @@ void CMotion::GetFileMotion()
 		}
 
 		//----------------------------------
-		// �ۑ����̕�����̏�����
+		// 保存中の文字列の初期化
 		//----------------------------------
 		ZeroMemory(&cText, sizeof(cText));
 		ZeroMemory(&cTextHead, sizeof(cTextHead));
 	}
 
-	//�t�@�C�������
+	//ファイルを閉じる
 	fclose(pFile);
 }
 
 //==========================================
-// ���[�V�����̐ݒ�
-// �����F��ށA���[�v��ԁA�L�[��
+// モーションの設定
+// 引数：種類、ループ状態、キー数
 //==========================================
 void CMotion::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 {
 	if (m_nCurrentKey + 1 >= nNumKey)
-	{//�L�[���ő吔�ɒB������
+	{//キーが最大数に達したら
 		if (bLoop)
-		{//���[�v����Ȃ�
-			m_nCurrentKey = 0;	//�L�[�ԍ��̏�����
+		{//ループするなら
+			m_nCurrentKey = 0;	//キー番号の初期化
 		}
 		else
 		{
@@ -363,102 +363,102 @@ void CMotion::SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey)
 	}
 
 	for (int i = 1; i < MAX_PARTS; i++)
-	{//���f���p�[�c������
+	{//モデルパーツ数分回す
 		//-------------------------------------------------------
-		// NULL�`�F�b�N
+		// NULLチェック
 		//-------------------------------------------------------
 		if (!m_pModel[i])
-		{//���f���p�[�c��null�Ȃ�
+		{//モデルパーツがnullなら
 			return;
 		}
 
-		//�L�[�����������ϐ�
+		//キー情報を持った変数
 		KEY key = m_aMotionSet[type].aKeySet[m_nCurrentKey].aKey[i];
 		KEY keyNext = m_aMotionSet[type].aKeySet[m_nCurrentKey + 1].aKey[i];
 
 		//-------------------------------------------------------
-		// ���ݒl���擾
+		// 現在値を取得
 		//-------------------------------------------------------
-		//�ʒu���擾
+		//位置を取得
 		float fPosX = m_pModel[i]->GetPos().x;
 		float fPosY = m_pModel[i]->GetPos().y;
 		float fPosZ = m_pModel[i]->GetPos().z;
 
-		//�������擾
+		//向きを取得
 		float fRotX = m_pModel[i]->GetRot().x;
 		float fRotY = m_pModel[i]->GetRot().y;
 		float fRotZ = m_pModel[i]->GetRot().z;
 
 		//-------------------------------------------------------
-		// �����̌v�Z
-		// (�I���l - �J�n�l)
+		// 差分の計算
+		// (終了値 - 開始値)
 		//-------------------------------------------------------
-		//�ʒu
+		//位置
 		float fDifPosX = keyNext.pos.x - key.pos.x;
 		float fDifPosY = keyNext.pos.y - key.pos.y;
 		float fDifPosZ = keyNext.pos.z - key.pos.z;
 
-		//����
+		//向き
 		float fDifRotX = keyNext.rot.x - key.rot.x;
 		float fDifRotY = keyNext.rot.y - key.rot.y;
 		float fDifRotZ = keyNext.rot.z - key.rot.z;
 
 		//-------------------------------------------------------
-		// ���Βl�̌v�Z
-		// (���[�V�����J�E���^�[ / �t���[����)
+		// 相対値の計算
+		// (モーションカウンター / フレーム数)
 		//-------------------------------------------------------
 		float fNumRelative = m_nCntMotion / (float)m_aMotionSet[type].aKeySet[m_nCurrentKey].nFrame;
 
 		//-------------------------------------------------------
-		// ���ݒl�̌v�Z
-		// (�J�n�l + (���� * ���Βl))
+		// 現在値の計算
+		// (開始値 + (差分 * 相対値))
 		//-------------------------------------------------------
-		//�ʒu
+		//位置
 		fPosX += key.pos.x + (fDifPosX * fNumRelative);
 		fPosY += key.pos.y + (fDifPosY * fNumRelative);
 		fPosZ += key.pos.z + (fDifPosZ * fNumRelative);
 
-		//����
+		//向き
 		fRotX = key.rot.x + (fDifRotX * fNumRelative);
 		fRotY = key.rot.y + (fDifRotY * fNumRelative);
 		fRotZ = key.rot.z + (fDifRotZ * fNumRelative);
 
 		//-------------------------------------------------------
-		// ���f�����̐ݒ�
+		// モデル情報の設定
 		//-------------------------------------------------------
-		//�ʒu�̐ݒ�
+		//位置の設定
 		m_pModel[i]->SetPos(D3DXVECTOR3(fPosX, fPosY, fPosZ));
 
-		//�����̐ݒ�
+		//向きの設定
 		m_pModel[i]->SetRot(D3DXVECTOR3(fRotX, fRotY, fRotZ));
 	}
 
-	//���[�V�����J�E���^�[��i�߂�
+	//モーションカウンターを進める
 	m_nCntMotion++;
 
 	//--------------------------------
-	// ������
+	// 初期化
 	//--------------------------------
 	if (m_nCntMotion >= m_aMotionSet[type].aKeySet[m_nCurrentKey].nFrame)
-	{//���[�V�����J�E���^�[���Đ��t���[���ɒB������
-		m_nCurrentKey++;	//�L�[�ԍ������Z
-		m_nCntMotion = 0;	//���[�V�����J�E���^�[��������
+	{//モーションカウンターが再生フレームに達したら
+		m_nCurrentKey++;	//キー番号を加算
+		m_nCntMotion = 0;	//モーションカウンターを初期化
 	}
 }
 
 //==========================================
-// ���[�V�����̕ύX
-// �����F�ύX���������[�V�����̗�
+// モーションの変更
+// 引数：変更したいモーションの列挙
 //==========================================
 CMotion::MOTION_TYPE CMotion::ChangeMotion(MOTION_TYPE type)
 {
-	//���[�V�����̕ύX
+	//モーションの変更
 	m_type = type;
 
-	//���[�V�������̏�����
+	//モーション情報の初期化
 	if (m_type == CMotion::MOTION_ATTACK_1
 		|| m_type == CMotion::MOTION_ATTACK_2)
-	{//�ǂꂩ�U�����[�V�����Ȃ�
+	{//どれか攻撃モーションなら
 		m_nCurrentKey = 0;
 		m_nCntMotion = 0;
 	}

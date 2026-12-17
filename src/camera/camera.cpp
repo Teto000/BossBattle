@@ -1,13 +1,13 @@
 //===================================================
 //
-// ƒJƒƒ‰‚Ìˆ—
+// ã‚«ãƒ¡ãƒ©ã®å‡¦ç†
 // Author:Teruto Sato
 // Author : Claude Code
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "camera.h"
 #include "input.h"
@@ -21,7 +21,7 @@
 #include "utility.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CCamera::CCamera()
 {
@@ -36,13 +36,13 @@ CCamera::CCamera()
 	m_TSPEED = 0.0f;
 	m_bLockOn = true;
 
-	//ƒJƒƒ‰‚ÌU“®
+	//ã‚«ãƒ¡ãƒ©ã®æŒ¯å‹•
 	m_nQuakeFreamCount = 0;
 	m_fQuakeMagnitude = 0.0f;
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CCamera::~CCamera()
 {
@@ -50,12 +50,12 @@ CCamera::~CCamera()
 }
 
 //========================
-// ƒJƒƒ‰‚Ì‰Šú‰»ˆ—
+// ã‚«ãƒ¡ãƒ©ã®åˆæœŸåŒ–å‡¦ç†
 //========================
 void CCamera::Init(void)
 {
 	//---------------------------------
-	// ‹“_E’‹“_Eã•ûŒü‚ğİ’è‚·‚é
+	// è¦–ç‚¹ãƒ»æ³¨è¦–ç‚¹ãƒ»ä¸Šæ–¹å‘ã‚’è¨­å®šã™ã‚‹
 	//---------------------------------
 	m_posV = D3DXVECTOR3(0.0f, 200.0f, -400.0f);
 	m_posR = D3DXVECTOR3(0.0f, 100.0f, 0.0f);
@@ -63,11 +63,11 @@ void CCamera::Init(void)
 	m_worldPosV = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	m_worldPosR = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	m_vecU = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
-	m_TSPEED = 0.02f;		//ƒJƒƒ‰‚Ì‰ñ“]‘¬“x(Turn)
+	m_TSPEED = 0.02f;		//ã‚«ãƒ¡ãƒ©ã®å›è»¢é€Ÿåº¦(Turn)
 }
 
 //========================
-// ƒJƒƒ‰‚ÌI—¹ˆ—
+// ã‚«ãƒ¡ãƒ©ã®çµ‚äº†å‡¦ç†
 //========================
 void CCamera::Uninit(void)
 {
@@ -75,220 +75,220 @@ void CCamera::Uninit(void)
 }
 
 //========================
-// ƒJƒƒ‰‚ÌXVˆ—
+// ã‚«ãƒ¡ãƒ©ã®æ›´æ–°å‡¦ç†
 //========================
 void CCamera::Update(void)
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ƒfƒoƒCƒX‚Ìæ“¾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 
-	//‰ñ“]
+	//å›è»¢
 	Turn();
 
 	//----------------------------------------
-	// ƒƒbƒNƒIƒ“ó‘Ô‚ÌØ‚è‘Ö‚¦
+	// ãƒ­ãƒƒã‚¯ã‚ªãƒ³çŠ¶æ…‹ã®åˆ‡ã‚Šæ›¿ãˆ
 	//----------------------------------------
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
 	if (CInputKeyboard::Trigger(DIK_SPACE)
 		|| joypad->Trigger(CInputJoypad::JOYKEY_RIGHT_THUMB))
 	{
-		//ƒƒbƒNƒIƒ“ó‘Ô‚ğØ‚è‘Ö‚¦
+		//ãƒ­ãƒƒã‚¯ã‚ªãƒ³çŠ¶æ…‹ã‚’åˆ‡ã‚Šæ›¿ãˆ
 		m_bLockOn = !m_bLockOn;
 	}
 
 	if (CGame::GetFinish())
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é‚È‚ç
-		//ƒƒbƒNƒIƒ“‚ğ‰ğœ
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ãªã‚‰
+		//ãƒ­ãƒƒã‚¯ã‚ªãƒ³ã‚’è§£é™¤
 		m_bLockOn = false;
 	}
 
 	//----------------------------------------
-	// s—ñ‚ğg‚Á‚½ƒJƒƒ‰§Œä
+	// è¡Œåˆ—ã‚’ä½¿ã£ãŸã‚«ãƒ¡ãƒ©åˆ¶å¾¡
 	//----------------------------------------
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ğæ“¾
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‚’å–å¾—
 	D3DXVECTOR3 playerPos = CGame::GetPlayer()->GetPosition();
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//s—ñ‚É‰ñ“]‚ğ”½‰f
+	//è¡Œåˆ—ã«å›è»¢ã‚’åæ˜ 
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//s—ñ‚ÉˆÚ“®‚ğ”½‰f
+	//è¡Œåˆ—ã«ç§»å‹•ã‚’åæ˜ 
 	D3DXMatrixTranslation(&mtxTrans, playerPos.x, playerPos.y, playerPos.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
-	//ƒ[ƒ‹ƒh•ÏŠ·s—ñ‚ğg‚Á‚ÄposV,posR‚ğ‹‚ß‚é
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰å¤‰æ›è¡Œåˆ—ã‚’ä½¿ã£ã¦posV,posRã‚’æ±‚ã‚ã‚‹
 	D3DXVec3TransformCoord(&m_posRDest, &m_posR, &m_mtxWorld);
 	D3DXVec3TransformCoord(&m_posVDest, &m_posV, &m_mtxWorld);
 
 	//----------------------------------------
-	// ƒƒbƒNƒIƒ“ˆ—
+	// ãƒ­ãƒƒã‚¯ã‚ªãƒ³å‡¦ç†
 	//----------------------------------------
-	//ƒƒbƒNƒIƒ“ˆÊ’u
+	//ãƒ­ãƒƒã‚¯ã‚ªãƒ³ä½ç½®
 	D3DXVECTOR3 lockOnPos;
 	if (CGame::GetEnemy())
-	{//“G‚ªnull‚¶‚á‚È‚¢‚È‚ç
+	{//æ•µãŒnullã˜ã‚ƒãªã„ãªã‚‰
 		lockOnPos = CGame::GetEnemy()->GetPosition();
 	}
 
 	if (m_bLockOn)
-	{//ƒƒbƒNƒIƒ“ó‘Ô‚È‚ç
-		//’‹“_‚ğƒƒbƒNƒIƒ“ˆÊ’u‚Éİ’è
+	{//ãƒ­ãƒƒã‚¯ã‚ªãƒ³çŠ¶æ…‹ãªã‚‰
+		//æ³¨è¦–ç‚¹ã‚’ãƒ­ãƒƒã‚¯ã‚ªãƒ³ä½ç½®ã«è¨­å®š
 		m_posRDest = lockOnPos;
-		m_posRDest.y += 100.0f;	//’‹“_‚ÌÀ•W‚ğ‚‚­‚·‚é
+		m_posRDest.y += 100.0f;	//æ³¨è¦–ç‚¹ã®åº§æ¨™ã‚’é«˜ãã™ã‚‹
 
-		//ƒvƒŒƒCƒ„[ˆÊ’u‚ÆƒƒbƒNƒIƒ“ˆÊ’uŠÔ‚ÌƒxƒNƒgƒ‹‚ğ‹‚ß‚é
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä½ç½®ã¨ãƒ­ãƒƒã‚¯ã‚ªãƒ³ä½ç½®é–“ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’æ±‚ã‚ã‚‹
 		D3DXVECTOR3 vec = lockOnPos - playerPos;
 
-		//³‹K‰»
+		//æ­£è¦åŒ–
 		D3DXVec3Normalize(&vec, &vec);
 
-		//‹“_‚ÌˆÊ’u‚ğİ’è
+		//è¦–ç‚¹ã®ä½ç½®ã‚’è¨­å®š
 		{
-			float posV_y = m_posVDest.y;				//yÀ•W‚ğ•Û‘¶
-			m_posVDest = playerPos + (-vec) * 500.0f;	//‹“_‚ÌˆÊ’u‚ğ•ÏX
-			m_posVDest.y = posV_y;						//yÀ•W‚ğ–ß‚·
+			float posV_y = m_posVDest.y;				//yåº§æ¨™ã‚’ä¿å­˜
+			m_posVDest = playerPos + (-vec) * 500.0f;	//è¦–ç‚¹ã®ä½ç½®ã‚’å¤‰æ›´
+			m_posVDest.y = posV_y;						//yåº§æ¨™ã‚’æˆ»ã™
 		}
 
-		//ƒJƒƒ‰‚ÌŠp“x‚ğƒƒbƒNƒIƒ“æ‚É‡‚í‚¹‚é
+		//ã‚«ãƒ¡ãƒ©ã®è§’åº¦ã‚’ãƒ­ãƒƒã‚¯ã‚ªãƒ³å…ˆã«åˆã‚ã›ã‚‹
 		m_rot.y = atan2f(m_worldPosR.x - m_worldPosV.x, m_worldPosR.z - m_worldPosV.z);
 	}
 
-	// ¶‰E‚ÌŠp“x‚Ì³‹K‰»
+	// å·¦å³ã®è§’åº¦ã®æ­£è¦åŒ–
 	m_rot.y = CUtility::GetNorRot(m_rot.y);
 
-	//Œ¸Š
+	//æ¸›è¡°
 	m_worldPosR += (m_posRDest - m_worldPosR) * 0.1f;
 	m_worldPosV += (m_posVDest - m_worldPosV) * 0.1f;
 
-	//‹“_E’‹“_‚Ì•\¦
-	CDebugProc::Print("‹“_F%f,%f,%f", m_worldPosV.x, m_worldPosV.y, m_worldPosV.z);
-	CDebugProc::Print("’‹“_F%f,%f,%f", m_worldPosR.x, m_worldPosR.y, m_worldPosR.z);
-	CDebugProc::Print("‰ñ“]F%f,%f,%f", m_rot.x, m_rot.y, m_rot.z);
+	//è¦–ç‚¹ãƒ»æ³¨è¦–ç‚¹ã®è¡¨ç¤º
+	CDebugProc::Print("è¦–ç‚¹ï¼š%f,%f,%f", m_worldPosV.x, m_worldPosV.y, m_worldPosV.z);
+	CDebugProc::Print("æ³¨è¦–ç‚¹ï¼š%f,%f,%f", m_worldPosR.x, m_worldPosR.y, m_worldPosR.z);
+	CDebugProc::Print("å›è»¢ï¼š%f,%f,%f", m_rot.x, m_rot.y, m_rot.z);
 }
 
 //========================
-// ƒJƒƒ‰‚Ìİ’èˆ—
+// ã‚«ãƒ¡ãƒ©ã®è¨­å®šå‡¦ç†
 //========================
 void CCamera::SetCamera(LPDIRECT3DDEVICE9 pDevice)
 {
 	//--------------------------------
-	// ƒJƒƒ‰î•ñ‚ÌU“®
+	// ã‚«ãƒ¡ãƒ©æƒ…å ±ã®æŒ¯å‹•
 	//--------------------------------
 	D3DXVECTOR3 adjustPos(0.0f, 0.0f, 0.0f);
 
 	if (m_nQuakeFreamCount > 0)
-	{//—h‚ç‚·ƒtƒŒ[ƒ€”‚ª0‚æ‚è‘å‚«‚¢‚È‚ç
-		//ƒtƒŒ[ƒ€”‚ÌŒ¸­
+	{//æºã‚‰ã™ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ãŒ0ã‚ˆã‚Šå¤§ãã„ãªã‚‰
+		//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã®æ¸›å°‘
 		m_nQuakeFreamCount--;
 
-		//ƒ‰ƒ“ƒ_ƒ€‚È’l‚ğİ’è
+		//ãƒ©ãƒ³ãƒ€ãƒ ãªå€¤ã‚’è¨­å®š
 		adjustPos.x = m_fQuakeMagnitude * (rand() % (int)m_maxShake.x - ((int)m_maxShake.x / 2.0f));
 		adjustPos.y = m_fQuakeMagnitude * (rand() % (int)m_maxShake.y - ((int)m_maxShake.y / 2.0f));
 		adjustPos.z = m_fQuakeMagnitude * (rand() % (int)m_maxShake.z - ((int)m_maxShake.z / 2.0f));
 	}
 
 	//--------------------------------
-	// ƒJƒƒ‰î•ñ‚Ìİ’è
+	// ã‚«ãƒ¡ãƒ©æƒ…å ±ã®è¨­å®š
 	//--------------------------------
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxView);
 
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚Ìì¬
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®ä½œæˆ
 	D3DXVECTOR3 posV = m_worldPosV + adjustPos;
 	D3DXVECTOR3 posR = m_worldPosR + adjustPos;
 	D3DXMatrixLookAtLH(&m_mtxView,
-					   &posV,	//‹“_
-					   &posR,	//’‹“_
-					   &m_vecU);					//ã‚ÌŒü‚«
+					   &posV,	//è¦–ç‚¹
+					   &posR,	//æ³¨è¦–ç‚¹
+					   &m_vecU);					//ä¸Šã®å‘ã
 
-	//ƒrƒ…[ƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_VIEW, &m_mtxView);
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxProjection);
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚Ìì¬
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®ä½œæˆ
 	D3DXMatrixPerspectiveFovLH(&m_mtxProjection,
-							   D3DXToRadian(45.0f),	//‹–ìŠp
-							   (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT,	//ƒAƒXƒyƒNƒg”ä
+							   D3DXToRadian(45.0f),	//è¦–é‡è§’
+							   (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT,	//ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
 							   10.0f,		//near
 							   100000.0f);	//far
 
-	//ƒvƒƒWƒFƒNƒVƒ‡ƒ“ƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_PROJECTION, &m_mtxProjection);
 
 	//--------------------------------
-	// ƒtƒHƒO
+	// ãƒ•ã‚©ã‚°
 	//--------------------------------
-	//ƒtƒHƒO‚Ì—LŒøİ’è
+	//ãƒ•ã‚©ã‚°ã®æœ‰åŠ¹è¨­å®š
 	pDevice->SetRenderState(D3DRS_FOGENABLE, TRUE);
 
-	//ƒtƒHƒOƒJƒ‰[‚Ìİ’è
+	//ãƒ•ã‚©ã‚°ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 	pDevice->SetRenderState(D3DRS_FOGCOLOR, D3DXCOLOR(1.f, 1.f, 1.f, 1.f));
 
 	//----------------------------
-	// ƒtƒHƒOƒ‚[ƒh‚Ìİ’è
-	// ”ÍˆÍw’è:D3DFOG_LINEAR , –§“xw’è:D3DFOG_EXP
+	// ãƒ•ã‚©ã‚°ãƒ¢ãƒ¼ãƒ‰ã®è¨­å®š
+	// ç¯„å›²æŒ‡å®š:D3DFOG_LINEAR , å¯†åº¦æŒ‡å®š:D3DFOG_EXP
 	//----------------------------
-	pDevice->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_EXP);	//–§“xw’è
+	pDevice->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_EXP);	//å¯†åº¦æŒ‡å®š
 
 	//----------------------------
-	// –§“xw’è‚Ìˆ—
+	// å¯†åº¦æŒ‡å®šæ™‚ã®å‡¦ç†
 	//----------------------------
-	float fFogDensity = 0.000f;		//–§“x(0.001‚Å‚à‚©‚È‚è^‚Á”’)
+	float fFogDensity = 0.000f;		//å¯†åº¦(0.001ã§ã‚‚ã‹ãªã‚ŠçœŸã£ç™½)
 	pDevice->SetRenderState(D3DRS_FOGDENSITY, *(DWORD*)(&fFogDensity));
 }
 
 //========================
-// ƒJƒƒ‰‚Ìù‰ñ
+// ã‚«ãƒ¡ãƒ©ã®æ—‹å›
 //========================
 void CCamera::Turn()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 	D3DXVECTOR3 stick = joypad->Stick(CInputJoypad::JOYKEY_RIGHT_STICK, 0);
 
-	//ƒXƒeƒBƒbƒN‚ğ“®‚©‚·’l‚Ìİ’è
+	//ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’å‹•ã‹ã™å€¤ã®è¨­å®š
 	float fMoveValue = 0.5f;
 
 	//------------------
-	// ’‹“_‚Ìù‰ñ
+	// æ³¨è¦–ç‚¹ã®æ—‹å›
 	//------------------
 	if (CGame::GetFinish() == false)
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚È‚¢‚È‚ç
-		if (CInputKeyboard::Press(DIK_Q) || stick.x <= -fMoveValue)	//¶‰ñ“]
-		{//QƒL[‚ª‰Ÿ‚³‚ê‚½
-			m_rot.y -= m_TSPEED;	//‰ñ“]—Ê‚Ì‘‰Á
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ãªã„ãªã‚‰
+		if (CInputKeyboard::Press(DIK_Q) || stick.x <= -fMoveValue)	//å·¦å›è»¢
+		{//Qã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
+			m_rot.y -= m_TSPEED;	//å›è»¢é‡ã®å¢—åŠ 
 		}
-		else if (CInputKeyboard::Press(DIK_E) || stick.x >= fMoveValue)	//‰E‰ñ“]
-		{//EƒL[‚ª‰Ÿ‚³‚ê‚½
+		else if (CInputKeyboard::Press(DIK_E) || stick.x >= fMoveValue)	//å³å›è»¢
+		{//Eã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 			m_rot.y += m_TSPEED;
 		}
-		if (CInputKeyboard::Press(DIK_Y) || stick.y >= fMoveValue)	//ã‰ñ“]
-		{//YƒL[‚ª‰Ÿ‚³‚ê‚½
+		if (CInputKeyboard::Press(DIK_Y) || stick.y >= fMoveValue)	//ä¸Šå›è»¢
+		{//Yã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 			m_rot.x -= m_TSPEED;
 		}
-		else if (CInputKeyboard::Press(DIK_B) || stick.y <= -fMoveValue)	//‰º‰ñ“]
-		{//BƒL[‚ª‰Ÿ‚³‚ê‚½
+		else if (CInputKeyboard::Press(DIK_B) || stick.y <= -fMoveValue)	//ä¸‹å›è»¢
+		{//Bã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 			m_rot.x += m_TSPEED;
 		}
 	}
 
 	if (CGame::GetFinish())
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚é‚È‚ç
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã‚‹ãªã‚‰
 		m_rot.y -= m_TSPEED / 3;
 	}
 
-	//ã‰ºù‰ñ‚ÌãŒÀ’l’Ç‰Á
+	//ä¸Šä¸‹æ—‹å›ã®ä¸Šé™å€¤è¿½åŠ 
 	if (m_rot.x >= 1.2f)
 	{
 		m_rot.x = 1.2f;
@@ -300,17 +300,17 @@ void CCamera::Turn()
 }
 
 //========================
-// ƒJƒƒ‰‚ÌU“®î•ñ‚Ìİ’è
+// ã‚«ãƒ¡ãƒ©ã®æŒ¯å‹•æƒ…å ±ã®è¨­å®š
 //========================
 void CCamera::ShakeCamera(int fream, float magnitude, D3DXVECTOR3 max)
 {
-	m_nQuakeFreamCount = fream;			//—h‚ç‚·ƒtƒŒ[ƒ€”
-	m_fQuakeMagnitude = magnitude;		//—h‚ê‚Ì—Ê
-	m_maxShake = max;					//—h‚ê‚Ì‘å‚«‚³‚ÌÅ‘å’l
+	m_nQuakeFreamCount = fream;			//æºã‚‰ã™ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	m_fQuakeMagnitude = magnitude;		//æºã‚Œã®é‡
+	m_maxShake = max;					//æºã‚Œã®å¤§ãã•ã®æœ€å¤§å€¤
 }
 
 //========================
-// Šp“x‚Ìæ“¾
+// è§’åº¦ã®å–å¾—
 //========================
 D3DXVECTOR3 CCamera::GetRot()
 {

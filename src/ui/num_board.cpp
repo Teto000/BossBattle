@@ -1,28 +1,28 @@
 //===================================================
 //
-// ”’l‚ğƒrƒ‹ƒ{[ƒh‚Å•\¦‚·‚éˆ—
+// æ•°å€¤ã‚’ãƒ“ãƒ«ãƒœãƒ¼ãƒ‰ã§è¡¨ç¤ºã™ã‚‹å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "num_board.h"
 #include "application.h"
 #include "renderer.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CNumBoard::CNumBoard() : CBillBoard(0)
 {
-	m_nValue = 0;		//”’l
-	m_bDraw = false;	//•`‰æƒtƒ‰ƒO
+	m_nValue = 0;		//æ•°å€¤
+	m_bDraw = false;	//æç”»ãƒ•ãƒ©ã‚°
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CNumBoard::~CNumBoard()
 {
@@ -30,79 +30,79 @@ CNumBoard::~CNumBoard()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CNumBoard::Init(D3DXVECTOR3 pos)
 {
-	//ƒIƒuƒWƒFƒNƒg‚Ì‰Šú‰»
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
 	CBillBoard::Init(pos);
 
-	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 	CBillBoard::SetTexture(CTexture::TEXTURE_NUMBER);
 
 	return S_OK;
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CNumBoard::Uninit()
 {
-	//ƒIƒuƒWƒFƒNƒg‚ÌI—¹
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®çµ‚äº†
 	CBillBoard::Uninit();
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CNumBoard::Update()
 {
-	//ƒIƒuƒWƒFƒNƒg‚ÌXV
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ›´æ–°
 	CBillBoard::Update();
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CNumBoard::Draw()
 {
 	if (!m_bDraw)
-	{//•`‰æ‚µ‚È‚¢ó‘Ô‚È‚ç
+	{//æç”»ã—ãªã„çŠ¶æ…‹ãªã‚‰
 		return;
 	}
 
-	//ƒfƒoƒCƒX‚Ìæ“¾
+	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	//Zƒoƒbƒtƒ@‚ÌƒNƒŠƒA
+	//Zãƒãƒƒãƒ•ã‚¡ã®ã‚¯ãƒªã‚¢
 	pDevice->SetRenderState(D3DRS_ZENABLE, FALSE);
 
-	//ƒIƒuƒWƒFƒNƒg‚Ì•`‰æ
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æç”»
 	CBillBoard::Draw();
 
-	// Zƒoƒbƒtƒ@‚Ì—LŒø‰»İ’è
+	// Zãƒãƒƒãƒ•ã‚¡ã®æœ‰åŠ¹åŒ–è¨­å®š
 	pDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uA’lAŒ…”
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€å€¤ã€æ¡æ•°
 //=======================
 CNumBoard *CNumBoard::Create(D3DXVECTOR3 pos, int nValue)
 {
 	CNumBoard *pNumber = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pNumber = new CNumBoard;	//¶¬
+	pNumber = new CNumBoard;	//ç”Ÿæˆ
 
 	if (pNumber != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-	 //ƒƒ“ƒo•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+	 //ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ä»£å…¥
 		pNumber->m_nValue = nValue;
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pNumber->Init(D3DXVECTOR3(pos));
 		pNumber->SetObjType(OBJTYPE_NUMBER);
 	}
@@ -111,8 +111,8 @@ CNumBoard *CNumBoard::Create(D3DXVECTOR3 pos, int nValue)
 }
 
 //=======================
-// ”’l‚Ìİ’è
-// ˆø”FŒ…”
+// æ•°å€¤ã®è¨­å®š
+// å¼•æ•°ï¼šæ¡æ•°
 //=======================
 void CNumBoard::Set(int nDigit)
 {

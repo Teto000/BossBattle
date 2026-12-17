@@ -1,13 +1,13 @@
 //===================================================
 //
-// ƒŒƒ“ƒ_ƒŠƒ“ƒO‚Ìˆ—
+// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ã®å‡¦ç†
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 
 //--------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------
 #include "dx9_compat/d3dx9.h"
 #include <assert.h>
@@ -25,25 +25,25 @@
 #include "mode.h"
 
 //-----------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //-----------------------
-CCamera*		CRenderer::m_pCamera = nullptr;			//ƒJƒƒ‰
-CTitleCamera*	CRenderer::m_pTitleCamera = nullptr;	//ƒ^ƒCƒgƒ‹ƒJƒƒ‰
+CCamera*		CRenderer::m_pCamera = nullptr;			//ã‚«ãƒ¡ãƒ©
+CTitleCamera*	CRenderer::m_pTitleCamera = nullptr;	//ã‚¿ã‚¤ãƒˆãƒ«ã‚«ãƒ¡ãƒ©
 
 //=========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=========================
 CRenderer::CRenderer()
 {
-	m_pD3D = nullptr;		// Direct3DƒIƒuƒWƒFƒNƒg
-	m_pD3DDevice = nullptr;	// DeviceƒIƒuƒWƒFƒNƒg
+	m_pD3D = nullptr;		// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	m_pD3DDevice = nullptr;	// Deviceã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 
-	m_pFont = nullptr;		// ƒtƒHƒ“ƒg
+	m_pFont = nullptr;		// ãƒ•ã‚©ãƒ³ãƒˆ
 	m_bWIRE = false;
 }
 
 //=========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=========================
 CRenderer::~CRenderer()
 {
@@ -53,67 +53,67 @@ CRenderer::~CRenderer()
 }
 
 //=============================================================================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=============================================================================
 HRESULT CRenderer::Init(HWND hWnd, bool bWindow)
 {
 	D3DPRESENT_PARAMETERS d3dpp;
 	D3DDISPLAYMODE d3ddm;
 
-	// Direct3DƒIƒuƒWƒFƒNƒg‚Ìì¬
+	// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 	m_pD3D = Direct3DCreate9(D3D_SDK_VERSION);
 	if (m_pD3D == nullptr)
 	{
 		return E_FAIL;
 	}
 
-	// Œ»İ‚ÌƒfƒBƒXƒvƒŒƒCƒ‚[ƒh‚ğæ“¾
+	// ç¾åœ¨ã®ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰ã‚’å–å¾—
 	if (FAILED(m_pD3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &d3ddm)))
 	{
 		return E_FAIL;
 	}
 
-	// ƒfƒoƒCƒX‚ÌƒvƒŒƒ[ƒ“ƒe[ƒVƒ‡ƒ“ƒpƒ‰ƒ[ƒ^‚Ìİ’è
-	ZeroMemory(&d3dpp, sizeof(d3dpp));					// ƒ[ƒN‚ğƒ[ƒƒNƒŠƒA
-	d3dpp.BackBufferCount = 1;							// ƒoƒbƒNƒoƒbƒtƒ@‚Ì”
-	d3dpp.BackBufferWidth = SCREEN_WIDTH;				// ƒQ[ƒ€‰æ–ÊƒTƒCƒY(•)
-	d3dpp.BackBufferHeight = SCREEN_HEIGHT;				// ƒQ[ƒ€‰æ–ÊƒTƒCƒY(‚‚³)
-	d3dpp.BackBufferFormat = d3ddm.Format;				// ƒJƒ‰[ƒ‚[ƒh‚Ìw’è
-	d3dpp.SwapEffect = D3DSWAPEFFECT_DISCARD;			// ‰f‘œM†‚É“¯Šú‚µ‚ÄƒtƒŠƒbƒv‚·‚é
-	d3dpp.EnableAutoDepthStencil = TRUE;				// ƒfƒvƒXƒoƒbƒtƒ@i‚yƒoƒbƒtƒ@j‚ÆƒXƒeƒ“ƒVƒ‹ƒoƒbƒtƒ@‚ğì¬
-	d3dpp.AutoDepthStencilFormat = D3DFMT_D16;			// ƒfƒvƒXƒoƒbƒtƒ@‚Æ‚µ‚Ä16bit‚ğg‚¤
-	d3dpp.Windowed = bWindow;							// ƒEƒBƒ“ƒhƒEƒ‚[ƒh
-	d3dpp.FullScreen_RefreshRateInHz = D3DPRESENT_RATE_DEFAULT;	// ƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg
-	d3dpp.PresentationInterval = D3DPRESENT_INTERVAL_DEFAULT;	// ƒCƒ“ƒ^[ƒoƒ‹
+	// ãƒ‡ãƒã‚¤ã‚¹ã®ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®è¨­å®š
+	ZeroMemory(&d3dpp, sizeof(d3dpp));					// ãƒ¯ãƒ¼ã‚¯ã‚’ã‚¼ãƒ­ã‚¯ãƒªã‚¢
+	d3dpp.BackBufferCount = 1;							// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã®æ•°
+	d3dpp.BackBufferWidth = SCREEN_WIDTH;				// ã‚²ãƒ¼ãƒ ç”»é¢ã‚µã‚¤ã‚º(å¹…)
+	d3dpp.BackBufferHeight = SCREEN_HEIGHT;				// ã‚²ãƒ¼ãƒ ç”»é¢ã‚µã‚¤ã‚º(é«˜ã•)
+	d3dpp.BackBufferFormat = d3ddm.Format;				// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ¼ãƒ‰ã®æŒ‡å®š
+	d3dpp.SwapEffect = D3DSWAPEFFECT_DISCARD;			// æ˜ åƒä¿¡å·ã«åŒæœŸã—ã¦ãƒ•ãƒªãƒƒãƒ—ã™ã‚‹
+	d3dpp.EnableAutoDepthStencil = TRUE;				// ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ï¼ˆï¼ºãƒãƒƒãƒ•ã‚¡ï¼‰ã¨ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ãƒãƒƒãƒ•ã‚¡ã‚’ä½œæˆ
+	d3dpp.AutoDepthStencilFormat = D3DFMT_D16;			// ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ã¨ã—ã¦16bitã‚’ä½¿ã†
+	d3dpp.Windowed = bWindow;							// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰
+	d3dpp.FullScreen_RefreshRateInHz = D3DPRESENT_RATE_DEFAULT;	// ãƒªãƒ•ãƒ¬ãƒƒã‚·ãƒ¥ãƒ¬ãƒ¼ãƒˆ
+	d3dpp.PresentationInterval = D3DPRESENT_INTERVAL_DEFAULT;	// ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«
 
-	// ƒfƒBƒXƒvƒŒƒCƒAƒ_ƒvƒ^‚ğ•\‚·‚½‚ß‚ÌƒfƒoƒCƒX‚ğì¬
-	// •`‰æ‚Æ’¸“_ˆ—‚ğƒn[ƒhƒEƒFƒA‚Ås‚È‚¤
+	// ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ã‚¢ãƒ€ãƒ—ã‚¿ã‚’è¡¨ã™ãŸã‚ã®ãƒ‡ãƒã‚¤ã‚¹ã‚’ä½œæˆ
+	// æç”»ã¨é ‚ç‚¹å‡¦ç†ã‚’ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ã§è¡Œãªã†
 	if ((FAILED(m_pD3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, hWnd, D3DCREATE_HARDWARE_VERTEXPROCESSING, &d3dpp, &m_pD3DDevice))) &&
-		// ã‹L‚Ìİ’è‚ª¸”s‚µ‚½‚ç
-		// •`‰æ‚ğƒn[ƒhƒEƒFƒA‚Ås‚¢A’¸“_ˆ—‚ÍCPU‚Ås‚È‚¤
+		// ä¸Šè¨˜ã®è¨­å®šãŒå¤±æ•—ã—ãŸã‚‰
+		// æç”»ã‚’ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ã§è¡Œã„ã€é ‚ç‚¹å‡¦ç†ã¯CPUã§è¡Œãªã†
 		(FAILED(m_pD3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, hWnd, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &d3dpp, &m_pD3DDevice))) &&
-		// ã‹L‚Ìİ’è‚ª¸”s‚µ‚½‚ç
-		// •`‰æ‚Æ’¸“_ˆ—‚ğCPU‚Ås‚È‚¤
+		// ä¸Šè¨˜ã®è¨­å®šãŒå¤±æ•—ã—ãŸã‚‰
+		// æç”»ã¨é ‚ç‚¹å‡¦ç†ã‚’CPUã§è¡Œãªã†
 		(FAILED(m_pD3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF, hWnd, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &d3dpp, &m_pD3DDevice))))
 	{
-		// ¶¬¸”s
+		// ç”Ÿæˆå¤±æ•—
 		return E_FAIL;
 	}
 
-	// ƒŒƒ“ƒ_[ƒXƒe[ƒg‚Ìİ’è
+	// ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 	m_pD3DDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_CCW);
 	m_pD3DDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 	m_pD3DDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
 	m_pD3DDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
 
-	// ƒTƒ“ƒvƒ‰[ƒXƒe[ƒg‚Ìİ’è
+	// ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 	m_pD3DDevice->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
 	m_pD3DDevice->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
 	m_pD3DDevice->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
 	m_pD3DDevice->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
 
-	// ƒeƒNƒXƒ`ƒƒƒXƒe[ƒWƒXƒe[ƒg‚Ìİ’è
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
@@ -122,12 +122,12 @@ HRESULT CRenderer::Init(HWND hWnd, bool bWindow)
 }
 
 //=============================================================================
-// I—¹
+// çµ‚äº†
 //=============================================================================
 void CRenderer::Uninit()
 {
 #ifdef _DEBUG
-	// ƒfƒoƒbƒOî•ñ•\¦—pƒtƒHƒ“ƒg‚Ì”jŠü
+	// ãƒ‡ãƒãƒƒã‚°æƒ…å ±è¡¨ç¤ºç”¨ãƒ•ã‚©ãƒ³ãƒˆã®ç ´æ£„
 	if (m_pFont != nullptr)
 	{
 		m_pFont->Release();
@@ -135,14 +135,14 @@ void CRenderer::Uninit()
 	}
 #endif // _DEBUG
 
-	// ƒfƒoƒCƒX‚Ì”jŠü
+	// ãƒ‡ãƒã‚¤ã‚¹ã®ç ´æ£„
 	if (m_pD3DDevice != nullptr)
 	{
 		m_pD3DDevice->Release();
 		m_pD3DDevice = nullptr;
 	}
 
-	// Direct3DƒIƒuƒWƒFƒNƒg‚Ì”jŠü
+	// Direct3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç ´æ£„
 	if (m_pD3D != nullptr)
 	{
 		m_pD3D->Release();
@@ -151,37 +151,37 @@ void CRenderer::Uninit()
 }
 
 //=============================================================================
-// XV
+// æ›´æ–°
 //=============================================================================
 void CRenderer::Update()
 {
-	//ƒIƒuƒWƒFƒNƒg‚ÌXV
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ›´æ–°
 	CObject::UpdateAll();
 
 #ifdef _DEBUG
 	if (CInputKeyboard::Trigger(DIK_F4))
-	{//F4ƒL[‚ª‰Ÿ‚³‚ê‚½
+	{//F4ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ
 		if (m_bWIRE == false)
-		{//ƒƒCƒ„[ƒtƒŒ[ƒ€‚¶‚á‚È‚¢‚È‚ç
-			//ƒƒCƒ„[ƒtƒŒ[ƒ€‚Ìİ’è
+		{//ãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã˜ã‚ƒãªã„ãªã‚‰
+			//ãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã®è¨­å®š
 			m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
 		}
 		else if (m_bWIRE == true)
-		{//ƒƒCƒ„[ƒtƒŒ[ƒ€‚È‚ç
-			//ƒƒCƒ„[ƒtƒŒ[ƒ€‚ğŒ³‚Ìó‘Ô‚É‚·‚é
+		{//ãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ãªã‚‰
+			//ãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’å…ƒã®çŠ¶æ…‹ã«ã™ã‚‹
 			m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 		}
-		m_bWIRE = !m_bWIRE;		//ƒƒCƒ„[‚Ìó‘Ô‚ğØ‚è‘Ö‚¦‚é
+		m_bWIRE = !m_bWIRE;		//ãƒ¯ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
 	}
 #endif // _DEBUG
 }
 
 //=============================================================================
-// •`‰æ
+// æç”»
 //=============================================================================
 void CRenderer::Draw()
 {
-	// ƒoƒbƒNƒoƒbƒtƒ@•‚yƒoƒbƒtƒ@‚ÌƒNƒŠƒA
+	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ï¼†ï¼ºãƒãƒƒãƒ•ã‚¡ã®ã‚¯ãƒªã‚¢
 	m_pD3DDevice->Clear(0,
 						NULL,
 						(D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER),
@@ -189,34 +189,34 @@ void CRenderer::Draw()
 						1.0f,
 						0);
 
-	// Direct3D‚É‚æ‚é•`‰æ‚ÌŠJn
+	// Direct3Dã«ã‚ˆã‚‹æç”»ã®é–‹å§‹
 	if (SUCCEEDED(m_pD3DDevice->BeginScene()))
 	{
-		//Œ»İ‚Ì‰æ–Ê‚ğæ“¾
+		//ç¾åœ¨ã®ç”»é¢ã‚’å–å¾—
 		CMode::MODE mode = CMode::GetMode();
 
 		switch (mode)
 		{
-		//ƒ^ƒCƒgƒ‹‰æ–Ê‚È‚ç
+		//ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ãªã‚‰
 		case CMode::MODE_TITLE:
 			if (CMode::GetTitle())
 			{
-				//ƒJƒƒ‰‚Ìæ“¾
+				//ã‚«ãƒ¡ãƒ©ã®å–å¾—
 				m_pTitleCamera = CTitle::GetCamera();
 
-				//ƒJƒƒ‰‚Ìİ’è
+				//ã‚«ãƒ¡ãƒ©ã®è¨­å®š
 				m_pTitleCamera->SetCamera(m_pD3DDevice);
 			}
 			break;
 
-		//ƒQ[ƒ€‰æ–Ê‚È‚ç
+		//ã‚²ãƒ¼ãƒ ç”»é¢ãªã‚‰
 		case CMode::MODE_GAME:
 			if (CMode::GetGame())
 			{
-				//ƒJƒƒ‰‚Ìæ“¾
+				//ã‚«ãƒ¡ãƒ©ã®å–å¾—
 				m_pCamera = CGame::GetCamera();
 
-				//ƒJƒƒ‰‚Ìİ’è
+				//ã‚«ãƒ¡ãƒ©ã®è¨­å®š
 				m_pCamera->SetCamera(m_pD3DDevice);
 			}
 			break;
@@ -225,17 +225,17 @@ void CRenderer::Draw()
 			break;
 		}
 
-		//ƒIƒuƒWƒFƒNƒg‚Ì•`‰æ
+		//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æç”»
 		CObject::DrawAll();
 
 #ifdef _DEBUG
 		CDebugProc::Draw();
 #endif // _DEBUG
 
-		// Direct3D‚É‚æ‚é•`‰æ‚ÌI—¹
+		// Direct3Dã«ã‚ˆã‚‹æç”»ã®çµ‚äº†
 		m_pD3DDevice->EndScene();
 	}
 
-	// ƒoƒbƒNƒoƒbƒtƒ@‚Æƒtƒƒ“ƒgƒoƒbƒtƒ@‚Ì“ü‚ê‘Ö‚¦
+	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã¨ãƒ•ãƒ­ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®å…¥ã‚Œæ›¿ãˆ
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
 }

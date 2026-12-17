@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒtƒF[ƒh‚Ìˆ—
+// ãƒ•ã‚§ãƒ¼ãƒ‰ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "fade.h"
 #include "input.h"
@@ -17,7 +17,7 @@
 #include "object2d.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CFade::CFade()
 {
@@ -25,7 +25,7 @@ CFade::CFade()
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CFade::~CFade()
 {
@@ -33,14 +33,14 @@ CFade::~CFade()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CFade::Init(CMode::MODE modeNext)
 {
-	//—ñ‹“Œ^‚Ì‰Šú‰»
-	m_fade = FADE_IN;		//ƒtƒF[ƒhƒCƒ“ó‘Ô
-	m_modeNext = modeNext;	//Ÿ‚Ì‰æ–Ê(ƒ‚[ƒh)‚ğİ’è
-	m_col = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);	//•‚¢ƒ|ƒŠƒSƒ“(•s“§–¾)‚É‚µ‚Ä‚¨‚­
+	//åˆ—æŒ™å‹ã®åˆæœŸåŒ–
+	m_fade = FADE_IN;		//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³çŠ¶æ…‹
+	m_modeNext = modeNext;	//æ¬¡ã®ç”»é¢(ãƒ¢ãƒ¼ãƒ‰)ã‚’è¨­å®š
+	m_col = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);	//é»’ã„ãƒãƒªã‚´ãƒ³(ä¸é€æ˜)ã«ã—ã¦ãŠã
 
 	m_pObject = new CObject2D(3);
 
@@ -50,13 +50,13 @@ HRESULT CFade::Init(CMode::MODE modeNext)
 
 	m_pObject->SetColor(m_col);
 
-	m_pObject->SetTexture(CTexture::TEXTURE_NONE);	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	m_pObject->SetTexture(CTexture::TEXTURE_NONE);	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CFade::Uninit()
 {
@@ -64,30 +64,30 @@ void CFade::Uninit()
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CFade::Update()
 {
 	if (m_fade != FADE_NONE)
 	{
 		if (m_fade == FADE_IN)
-		{//ƒtƒF[ƒhƒCƒ“ó‘Ô
-			m_col.a -= 0.02f;	//ƒ|ƒŠƒSƒ“‚ğ“§–¾‚É‚µ‚Ä‚¢‚­
+		{//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³çŠ¶æ…‹
+			m_col.a -= 0.02f;	//ãƒãƒªã‚´ãƒ³ã‚’é€æ˜ã«ã—ã¦ã„ã
 
 			if (m_col.a <= 0.0f)
 			{
 				m_col.a = 0.0f;
-				m_fade = FADE_NONE;	//‰½‚à‚µ‚Ä‚¢‚È‚¢ó‘Ô‚É
+				m_fade = FADE_NONE;	//ä½•ã‚‚ã—ã¦ã„ãªã„çŠ¶æ…‹ã«
 			}
 		}
 		else if (m_fade == FADE_OUT)
-		{//ƒtƒF[ƒhƒAƒEƒgó‘Ô
-			m_col.a += 0.02f;	//ƒ|ƒŠƒSƒ“‚ğ•s“§–¾‚É‚µ‚Ä‚¢‚­
+		{//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆçŠ¶æ…‹
+			m_col.a += 0.02f;	//ãƒãƒªã‚´ãƒ³ã‚’ä¸é€æ˜ã«ã—ã¦ã„ã
 
 			if (m_col.a >= 1.0f)
 			{
 				m_col.a = 1.0f;
-				m_fade = FADE_IN;	//ƒtƒF[ƒhƒCƒ“ó‘Ô‚É
+				m_fade = FADE_IN;	//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³çŠ¶æ…‹ã«
 
 				CMode::SetMode(m_modeNext);
 				m_pObject = new CObject2D(3);
@@ -98,16 +98,16 @@ void CFade::Update()
 
 				m_pObject->SetColor(m_col);
 
-				m_pObject->SetTexture(CTexture::TEXTURE_NONE);	//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+				m_pObject->SetTexture(CTexture::TEXTURE_NONE);	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 			}
 		}
 	}
 	m_pObject->SetColor(m_col);
-	m_pObject->Update();		//Œã‚ë‚É’u‚©‚È‚¢‚Æ¶¬‚³‚ê‚½ˆêu‚¾‚¯“§–¾‚Ì‚Ü‚Ü‚É‚È‚Á‚Ä‚µ‚Ü‚¤
+	m_pObject->Update();		//å¾Œã‚ã«ç½®ã‹ãªã„ã¨ç”Ÿæˆã•ã‚ŒãŸä¸€ç¬ã ã‘é€æ˜ã®ã¾ã¾ã«ãªã£ã¦ã—ã¾ã†
 }
 
 //===========================
-// •`‰æ
+// æç”»
 //===========================
 void CFade::Draw()
 {
@@ -115,14 +115,14 @@ void CFade::Draw()
 }
 
 //===========================
-// İ’è
+// è¨­å®š
 //===========================
 void CFade::SetFade(CMode::MODE modeNext)
 {
 	if (m_fade != FADE_OUT)
 	{
-		m_fade = FADE_OUT;		//ƒtƒF[ƒhƒAƒEƒgó‘Ô‚É
-		m_modeNext = modeNext;	//Ÿ‚Ì‰æ–Ê‚ğİ’è
+		m_fade = FADE_OUT;		//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆçŠ¶æ…‹ã«
+		m_modeNext = modeNext;	//æ¬¡ã®ç”»é¢ã‚’è¨­å®š
 		m_col = D3DXCOLOR(0.0f, 0.0f, 0.0f, 0.0f);
 	}
 }

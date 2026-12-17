@@ -1,6 +1,6 @@
 //===================================================
 //
-// Win32��{�^�EAPI�݊��w�b�_�[(SDK��ˑ��E�E�B���h�E�͍��Ȃ��X�^�u)
+// Win32基本型・API互換ヘッダー(SDK非依存・ウィンドウは作らないスタブ)
 // Author : Claude Code
 //
 //===================================================
@@ -15,7 +15,7 @@
 #include <chrono>
 
 //=======================================
-// ��{�^(��Windows�ł�32bit���ɑ�����)
+// 基本型(非Windowsでも32bit幅に揃える)
 //=======================================
 typedef float FLOAT;
 typedef int BOOL;
@@ -34,8 +34,8 @@ typedef int HRESULT;
 #endif
 
 //=======================================
-// ���ʃR�[�h�Ɛ^�U�l(windows.h�Ɠ����`�B��ɒ�`�ς݂Ȃ牽�����Ȃ�)
-// ��Windows�ł�long��64bit�̂��߁AE_FAIL��32bit�̕��l�ɂ���FAILED���^�ɂȂ�悤�ɂ���
+// 結果コードと真偽値(windows.hと同一定義。先に定義済みなら何もしない)
+// 非Windowsではlongが64bitのため、E_FAILは32bitの負値にしてFAILEDが真になるようにする
 //=======================================
 #ifndef TRUE
 #define TRUE 1
@@ -69,7 +69,7 @@ typedef int HRESULT;
 #define HRESULT_FROM_WIN32(x) ((HRESULT)(x) <= 0 ? ((HRESULT)(x)) : ((HRESULT)(((x) & 0x0000FFFF) | (FACILITY_WIN32 << 16) | 0x80000000)))
 
 //=======================================
-// �Ăяo���K��ƃ|�C���^���̌^
+// 呼び出し規約とポインタ幅の型
 //=======================================
 #ifdef _WIN32
 #define WINAPI __stdcall
@@ -85,7 +85,7 @@ typedef void* HANDLE;
 typedef char* LPSTR;
 
 //=======================================
-// �n���h���^(�ʂ̎�ނ̃n���h����n���ƌ^�G���[�ɂȂ�)
+// ハンドル型(別の種類のハンドルを渡すと型エラーになる)
 //=======================================
 #define DECLARE_HANDLE(name) struct name##__ { int unused; }; typedef struct name##__* name
 DECLARE_HANDLE(HWND);
@@ -96,14 +96,14 @@ DECLARE_HANDLE(HBRUSH);
 DECLARE_HANDLE(HMENU);
 
 //=======================================
-// ������(ANSI�Œ�BUnicode�\���͑ΏۊO)
+// 文字列(ANSI固定。Unicode構成は対象外)
 //=======================================
 typedef char TCHAR;
 typedef const TCHAR* LPCTSTR;
 #define _T(x) x
 
 //=======================================
-// �\����(�����o���͎�SDK�Ɠ���B�ʒu�w�菉�����̂���)
+// 構造体(メンバ順は実SDKと同一。位置指定初期化のため)
 //=======================================
 typedef struct tagRECT
 {
@@ -158,7 +158,7 @@ typedef const GUID& REFGUID;
 typedef const GUID& REFIID;
 
 //=======================================
-// �萔(�E�B���h�E�E���b�Z�[�W�EGDI�E�t�@�C���ECOM�ECRT�f�o�b�O)
+// 定数(ウィンドウ・メッセージ・GDI・ファイル・COM・CRTデバッグ)
 //=======================================
 #define CS_CLASSDC 0x0040
 #define COLOR_WINDOW ((intptr_t)5)
@@ -193,7 +193,7 @@ typedef const GUID& REFIID;
 #define _CrtSetDbgFlag(f) 0
 
 //=======================================
-// �E�B���h�EAPI�̃t�b�N(�v���b�g�t�H�[�������������ށB���ݒ�Ȃ�]���̃X�^�u����)
+// ウィンドウAPIのフック(プラットフォーム側が差し込む。未設定なら従来のスタブ動作)
 //=======================================
 struct Win32Hooks
 {
@@ -207,8 +207,8 @@ struct Win32Hooks
 };
 
 //=======================================
-// �E�B���h�EAPI(���E�B���h�E�͍��Ȃ��BPeekMessage�̓t�b�N���ݒ�Ȃ疈��WM_QUIT��Ԃ��AUpdate/Draw�͑���Ȃ�)
-// TODO: Web�ł̕\�����������܂�����A���E�B���h�E�E���b�Z�[�W���[�v�EMessageBox�̕\������������
+// ウィンドウAPI(実ウィンドウは作らない。PeekMessageはフック未設定なら毎回WM_QUITを返し、Update/Drawは走らない)
+// TODO: Webでの表示方式が決まったら、実ウィンドウ・メッセージループ・MessageBoxの表示を実装する
 //=======================================
 inline unsigned short RegisterClassEx(const WNDCLASSEX*) { return 1; }
 inline BOOL AdjustWindowRect(RECT*, DWORD, BOOL) { return TRUE; }
@@ -240,7 +240,7 @@ inline int MessageBox(HWND, LPCTSTR text, LPCTSTR caption, UINT)
 }
 
 //=======================================
-// ���ԁECOM(timeGetTime��steady_clock��̃~���b)
+// 時間・COM(timeGetTimeはsteady_clock基準のミリ秒)
 //=======================================
 inline UINT timeBeginPeriod(UINT) { return TIMERR_NOERROR; }
 inline UINT timeEndPeriod(UINT) { return TIMERR_NOERROR; }
@@ -252,14 +252,14 @@ inline HRESULT CoInitializeEx(void*, DWORD) { return S_OK; }
 inline void CoUninitialize() {}
 
 //=======================================
-// �t�@�C��I/O(HANDLE��FILE*���ڂ���fopen�x�[�X�̎��ǂݍ���)
+// ファイルI/O(HANDLEにFILE*を載せたfopenベースの実読み込み)
 //=======================================
 inline HANDLE CreateFile(LPCTSTR pFileName, DWORD, DWORD, void*, DWORD, DWORD, HANDLE)
 {
 	FILE* pFile = fopen(pFileName, "rb");
 	return pFile != nullptr ? (HANDLE)pFile : INVALID_HANDLE_VALUE;
 }
-// FILE_BEGIN/CURRENT/END��SEEK_SET/CUR/END�Ɠ��l
+// FILE_BEGIN/CURRENT/ENDはSEEK_SET/CUR/ENDと同値
 inline DWORD SetFilePointer(HANDLE hFile, LONG nDistance, LONG*, DWORD dwMethod)
 {
 	FILE* pFile = (FILE*)hFile;
@@ -283,7 +283,7 @@ inline BOOL CloseHandle(HANDLE hFile) { return fclose((FILE*)hFile) == 0; }
 inline DWORD GetLastError() { return (DWORD)errno; }
 
 //=======================================
-// ������E������(wsprintf�͎�SDK�Ɠ���1024�������)
+// 文字列・メモリ(wsprintfは実SDKと同じ1024文字上限)
 //=======================================
 inline int wsprintf(TCHAR* pBuf, LPCTSTR pFormat, ...)
 {

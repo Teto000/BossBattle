@@ -1,35 +1,35 @@
 //===================================================
 //
-// ƒ‰ƒCƒ“ƒwƒbƒ_[
+// ãƒ©ã‚¤ãƒ³ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 #ifndef _LINE_H_
-#define _LINE_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _LINE_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 #include "object.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
 class CObject3D;
 
 //================================
-// ƒ‰ƒCƒ“ƒNƒ‰ƒX‚Ì’è‹`
+// ãƒ©ã‚¤ãƒ³ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CLine : public CObject
 {
 public:
-	CLine();			//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CLine() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CLine();			//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CLine() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//--------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//--------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -37,7 +37,7 @@ public:
 	void Draw() override;
 
 	//-------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//-------------------
 	void SetPos(D3DXVECTOR3 pos) { m_pos = pos; }
 	static CLine* CreateAll(CLine* line, int nNumber,
@@ -45,35 +45,35 @@ public:
 	void SetLinePos(int nNumber, D3DXVECTOR3 min, D3DXVECTOR3 max);
 
 	//-------------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//-------------------
-	D3DXVECTOR3 GetPosition() override { return m_pos; };	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; };				//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; };			//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return m_pos; };	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; };				//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; };			//é«˜ã•ã®å–å¾—
 
 	//--------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//--------------------
 	static CLine* Create(D3DXVECTOR3 pos, D3DXVECTOR3 start
 						, D3DXVECTOR3 end, D3DXCOLOR col);
 
 private:
 	//--------------------
-	// ’è”
+	// å®šæ•°
 	//--------------------
-	static const int nMaxLine = 128;	//ü‚ÌÅ‘å”
+	static const int nMaxLine = 128;	//ç·šã®æœ€å¤§æ•°
 
 	//--------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//--------------------
-	D3DXVECTOR3 m_pos;		//ˆÊ’u
-	D3DXVECTOR3 m_rot;		//Œü‚«
-	D3DXVECTOR3 m_start;	//n“_
-	D3DXVECTOR3 m_end;		//I“_
-	D3DXCOLOR	m_col;		//F
-	D3DXMATRIX	m_mtxWorld;	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	CObject3D*	m_pObject3D;//ƒIƒuƒWƒFƒNƒg3D
+	D3DXVECTOR3 m_pos;		//ä½ç½®
+	D3DXVECTOR3 m_rot;		//å‘ã
+	D3DXVECTOR3 m_start;	//å§‹ç‚¹
+	D3DXVECTOR3 m_end;		//çµ‚ç‚¹
+	D3DXCOLOR	m_col;		//è‰²
+	D3DXMATRIX	m_mtxWorld;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	CObject3D*	m_pObject3D;//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ3D
 };
 
 #endif // !_LINE_H_

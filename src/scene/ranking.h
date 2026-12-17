@@ -1,33 +1,33 @@
 //===================================================
 //
-// ƒ‰ƒ“ƒLƒ“ƒOƒwƒbƒ_[
+// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _RANKING_H_
-#define _RANKING_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _RANKING_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object.h"
 
 //-------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //-------------------------------
-class CTime;	//ŠÔ
+class CTime;	//æ™‚é–“
 
 //================================
-// ƒ‰ƒ“ƒLƒ“ƒOƒNƒ‰ƒX
+// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚¯ãƒ©ã‚¹
 //================================
 class CRanking : CObject
 {
 public:
-	CRanking();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CRanking();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CRanking();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CRanking();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos);
 	void Uninit();
@@ -39,38 +39,38 @@ public:
 	void Ranking();
 
 	//----------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//----------------
-	static void SetNewTime(int nTime) { m_nTime = nTime; }	//V‚µ‚¢ŠÔ‚ğİ’è
+	static void SetNewTime(int nTime) { m_nTime = nTime; }	//æ–°ã—ã„æ™‚é–“ã‚’è¨­å®š
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override { return D3DXVECTOR3(0.0f, 0.0f, 0.0f); }	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override { return 0.0f; }				//•‚Ìæ“¾
-	float GetHeight() override { return 0.0f; }				//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override { return D3DXVECTOR3(0.0f, 0.0f, 0.0f); }	//ä½ç½®ã®å–å¾—
+	float GetWidth() override { return 0.0f; }				//å¹…ã®å–å¾—
+	float GetHeight() override { return 0.0f; }				//é«˜ã•ã®å–å¾—
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CRanking* Create();
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxRanking = 5;	//•\¦‚·‚éƒ‰ƒ“ƒLƒ“ƒO‚ÌÅ‘å”
+	static const int nMaxRanking = 5;	//è¡¨ç¤ºã™ã‚‹ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®æœ€å¤§æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	int	m_nRankUpdate;				//XVƒ‰ƒ“ƒNNo.
-	CTime*	m_pTime[nMaxRanking];	//ŠÔ
+	int	m_nRankUpdate;				//æ›´æ–°ãƒ©ãƒ³ã‚¯No.
+	CTime*	m_pTime[nMaxRanking];	//æ™‚é–“
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static int m_nTime;	//ŠÔ
+	static int m_nTime;	//æ™‚é–“
 };
 
 #endif

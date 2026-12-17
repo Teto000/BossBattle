@@ -1,106 +1,106 @@
 //===================================================
 //
-// ƒ‚[ƒVƒ‡ƒ“ƒwƒbƒ_[
+// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _MOTION_H_
-#define _MOTION_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–hŽ~
+#define _MOTION_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "object.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CModel;		//ƒ‚ƒfƒ‹
+class CModel;		//ãƒ¢ãƒ‡ãƒ«
 
 //--------------------------------
-// ƒ}ƒNƒ’è‹`
+// ãƒžã‚¯ãƒ­å®šç¾©
 //--------------------------------
-#define MAX_PARTS	(7)		//ƒ‚ƒfƒ‹ƒp[ƒc‚ÌÅ‘å”
-#define MAX_KEY		(5)		//ƒL[‚ÌÅ‘å”
+#define MAX_PARTS	(7)		//ãƒ¢ãƒ‡ãƒ«ãƒ‘ãƒ¼ãƒ„ã®æœ€å¤§æ•°
+#define MAX_KEY		(5)		//ã‚­ãƒ¼ã®æœ€å¤§æ•°
 
 //================================
-// ƒ‚[ƒVƒ‡ƒ“ƒNƒ‰ƒX‚Ì’è‹`
+// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CMotion
 {
 public:
 	//------------------------
-	// ƒL[—v‘f
+	// ã‚­ãƒ¼è¦ç´ 
 	//------------------------
 	struct KEY
 	{
-		D3DXVECTOR3 pos;	//ˆÊ’u
-		D3DXVECTOR3 rot;	//Œü‚«
+		D3DXVECTOR3 pos;	//ä½ç½®
+		D3DXVECTOR3 rot;	//å‘ã
 	};
 
 	//------------------------
-	// ƒL[î•ñ
+	// ã‚­ãƒ¼æƒ…å ±
 	//------------------------
 	struct KEY_SET
 	{
-		int nFrame;	//ƒtƒŒ[ƒ€”
+		int nFrame;	//ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 		KEY aKey[MAX_PARTS];
 	};
 
 	//------------------------
-	// ƒ‚[ƒVƒ‡ƒ“î•ñ
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±
 	//------------------------
 	struct MOTION_SET
 	{
-		bool bLoop;					//ƒ‹[ƒv‚·‚é‚©‚Ç‚¤‚©
-		int nNumKey;				//ƒL[‚ÌÅ‘å”
-		KEY_SET aKeySet[MAX_KEY];	//ƒL[ƒZƒbƒgî•ñ
+		bool bLoop;					//ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ã©ã†ã‹
+		int nNumKey;				//ã‚­ãƒ¼ã®æœ€å¤§æ•°
+		KEY_SET aKeySet[MAX_KEY];	//ã‚­ãƒ¼ã‚»ãƒƒãƒˆæƒ…å ±
 
-		int nStartCollision;		//“–‚½‚è”»’è‚ÌŠJŽnŽžŠÔ
-		int nNextAtkTime;			//ŽŸ‚ÌUŒ‚‚Ì“ü—ÍŠJŽnŽžŠÔ
-		int nNumPoint;				//Á”ïƒ|ƒCƒ“ƒg”
-		int nCritical;				//ƒNƒŠƒeƒBƒJƒ‹—¦
-		int nNumHit;				//ƒqƒbƒg”
-		int nHitInterval;			//ƒqƒbƒgŠÔŠu
-		float fDamageMag;			//ƒ_ƒ[ƒW”{—¦(magnification)
+		int nStartCollision;		//å½“ãŸã‚Šåˆ¤å®šã®é–‹å§‹æ™‚é–“
+		int nNextAtkTime;			//æ¬¡ã®æ”»æ’ƒã®å…¥åŠ›é–‹å§‹æ™‚é–“
+		int nNumPoint;				//æ¶ˆè²»ãƒã‚¤ãƒ³ãƒˆæ•°
+		int nCritical;				//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«çŽ‡
+		int nNumHit;				//ãƒ’ãƒƒãƒˆæ•°
+		int nHitInterval;			//ãƒ’ãƒƒãƒˆé–“éš”
+		float fDamageMag;			//ãƒ€ãƒ¡ãƒ¼ã‚¸å€çŽ‡(magnification)
 	};
 
 	//------------------------
-	// ƒ‚[ƒVƒ‡ƒ“‚ÌŽí—Þ
+	// ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®ç¨®é¡ž
 	//------------------------
 	enum MOTION_TYPE
 	{
-		MOTION_IDOL = 0,	//‘Ò‹@
-		MOTION_MOVE,		//ˆÚ“®
-		MOTION_ATTACK_1,	//’ÊíUŒ‚(1’i–Ú)
-		MOTION_ATTACK_2,	//’ÊíUŒ‚(2’i–Ú)
+		MOTION_IDOL = 0,	//å¾…æ©Ÿ
+		MOTION_MOVE,		//ç§»å‹•
+		MOTION_ATTACK_1,	//é€šå¸¸æ”»æ’ƒ(1æ®µç›®)
+		MOTION_ATTACK_2,	//é€šå¸¸æ”»æ’ƒ(2æ®µç›®)
 		MOTION_MAX
 	};
 
-	CMotion();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CMotion();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CMotion();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CMotion();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------------
 	void Uninit();
 	void Update();
 	void Draw(D3DXMATRIX mtxWorld);
 
-	void SetModel();											//ƒ‚ƒfƒ‹‚ÌÝ’è
-	void SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey);	//ƒ‚[ƒVƒ‡ƒ“‚ÌÝ’è
-	CMotion::MOTION_TYPE ChangeMotion(MOTION_TYPE type);		//ƒ‚[ƒVƒ‡ƒ“‚Ì•ÏX
-	void GetFileMotion();										//ƒtƒ@ƒCƒ‹‚ðŽg‚Á‚½ƒ‚[ƒVƒ‡ƒ“‚ÌŽæ“¾
+	void SetModel();											//ãƒ¢ãƒ‡ãƒ«ã®è¨­å®š
+	void SetMotion(MOTION_TYPE type, bool bLoop, int nNumKey);	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®è¨­å®š
+	CMotion::MOTION_TYPE ChangeMotion(MOTION_TYPE type);		//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å¤‰æ›´
+	void GetFileMotion();										//ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½¿ã£ãŸãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã®å–å¾—
 
 private:
 	//------------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------------
-	int m_nCurrentKey;						//Œ»Ý‚ÌƒL[”Ô†
-	int m_nCntMotion;						//ƒ‚[ƒVƒ‡ƒ“ƒJƒEƒ“ƒ^[
-	MOTION_SET m_aMotionSet[MOTION_MAX];	//ƒ‚[ƒVƒ‡ƒ“î•ñ
-	MOTION_TYPE m_type;						//Œ»Ý‚Ìƒ‚[ƒVƒ‡ƒ“
-	CModel*  m_pModel[MAX_PARTS];			//ƒ‚ƒfƒ‹
+	int m_nCurrentKey;						//ç¾åœ¨ã®ã‚­ãƒ¼ç•ªå·
+	int m_nCntMotion;						//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼
+	MOTION_SET m_aMotionSet[MOTION_MAX];	//ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±
+	MOTION_TYPE m_type;						//ç¾åœ¨ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
+	CModel*  m_pModel[MAX_PARTS];			//ãƒ¢ãƒ‡ãƒ«
 };
 
 #endif

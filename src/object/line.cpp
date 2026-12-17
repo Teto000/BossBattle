@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒ‰ƒCƒ“‚Ìˆ—
+// ãƒ©ã‚¤ãƒ³ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include <assert.h>
 #include "line.h"
@@ -19,21 +19,21 @@
 #include "model.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CLine::CLine() : CObject(0)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ˆÊ’u
-	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//Œü‚«
-	m_start = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//n“_
-	m_end = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//I“_
-	m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//F
-	m_pVtxBuff = nullptr;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//ä½ç½®
+	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//å‘ã
+	m_start = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//å§‹ç‚¹
+	m_end = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//çµ‚ç‚¹
+	m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//è‰²
+	m_pVtxBuff = nullptr;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	m_pObject3D = nullptr;
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CLine::~CLine()
 {
@@ -41,11 +41,11 @@ CLine::~CLine()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CLine::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	m_pos = pos;
 
 	if (m_pObject3D != nullptr)
@@ -53,50 +53,50 @@ HRESULT CLine::Init(D3DXVECTOR3 pos)
 		m_pObject3D->Init(m_pos);
 	}
 
-	//ƒfƒoƒCƒX‚Ìæ“¾
+	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	//’¸“_ƒoƒbƒtƒ@‚Ì¶¬
-	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * 2 * nMaxLine,	//Šm•Û‚·‚éƒoƒbƒtƒ@‚ÌƒTƒCƒY
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç”Ÿæˆ
+	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * 2 * nMaxLine,	//ç¢ºä¿ã™ã‚‹ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
 								D3DUSAGE_WRITEONLY,
-								FVF_VERTEX_3D,			//’¸“_ƒtƒH[ƒ}ƒbƒg
+								FVF_VERTEX_3D,			//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
 								D3DPOOL_MANAGED,
 								&m_pVtxBuff,
 								nullptr);
 
 	//-------------------------------
-	//	’¸“_î•ñ‚Ìİ’è
+	//	é ‚ç‚¹æƒ…å ±ã®è¨­å®š
 	//-------------------------------
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	for (int i = 0; i < nMaxLine; i++)
 	{
-		//’¸“_À•W‚Ìİ’è
+		//é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 		pVtx[0].pos = m_start;
 		pVtx[1].pos = m_end;
 
-		//–@ü‚Ìİ’è
+		//æ³•ç·šã®è¨­å®š
 		pVtx[0].nor = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 		pVtx[1].nor = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 
-		//’¸“_ƒJƒ‰[‚Ìİ’è
+		//é ‚ç‚¹ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 		pVtx[0].col = m_col;
 		pVtx[1].col = m_col;
 
 		pVtx += 2;
 	}
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CLine::Uninit()
 {
@@ -105,7 +105,7 @@ void CLine::Uninit()
 		m_pObject3D->Uninit();
 	}
 
-	//’¸“_ƒoƒbƒtƒ@‚Ì”j‰ó
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ç ´å£Š
 	if (m_pVtxBuff != nullptr)
 	{
 		m_pVtxBuff->Release();
@@ -116,76 +116,76 @@ void CLine::Uninit()
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CLine::Update()
 {
 	//-------------------------------
-	//	’¸“_î•ñ‚Ìİ’è
+	//	é ‚ç‚¹æƒ…å ±ã®è¨­å®š
 	//-------------------------------
-	VERTEX_3D*pVtx;		//’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	VERTEX_3D*pVtx;		//é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒƒbƒN‚µA’¸“_î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ­ãƒƒã‚¯ã—ã€é ‚ç‚¹æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	for (int i = 0; i < nMaxLine; i++)
 	{
-		//’¸“_À•W‚Ìİ’è
+		//é ‚ç‚¹åº§æ¨™ã®è¨­å®š
 		pVtx[0].pos = m_start;
 		pVtx[1].pos = m_end;
 
-		//–@ü‚Ìİ’è
+		//æ³•ç·šã®è¨­å®š
 		pVtx[0].nor = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 		pVtx[1].nor = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 
-		//’¸“_ƒJƒ‰[‚Ìİ’è
+		//é ‚ç‚¹ã‚«ãƒ©ãƒ¼ã®è¨­å®š
 		pVtx[0].col = m_col;
 		pVtx[1].col = m_col;
 
 		pVtx += 2;
 	}
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒAƒ“ƒƒbƒN‚·‚é
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹
 	m_pVtxBuff->Unlock();
 }
 
 //===========================
-// •`‰æ
+// æç”»
 //===========================
 void CLine::Draw()
 {
-	//ƒfƒoƒCƒX‚Ìæ“¾
+	//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();
 
-	D3DXMATRIX mtxRot, mtxTrans;	//ŒvZ—pƒ}ƒgƒŠƒbƒNƒX
+	D3DXMATRIX mtxRot, mtxTrans;	//è¨ˆç®—ç”¨ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ì‰Šú‰»
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//ƒ‰ƒCƒg‚ğ–³Œø‚É‚·‚é
+	//ãƒ©ã‚¤ãƒˆã‚’ç„¡åŠ¹ã«ã™ã‚‹
 	pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
 
-	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX‚Ìİ’è
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹ã®è¨­å®š
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
-	//’¸“_ƒoƒbƒtƒ@‚ğƒf[ƒ^ƒXƒgƒŠ[ƒ€‚Éİ’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ãƒ‡ãƒ¼ã‚¿ã‚¹ãƒˆãƒªãƒ¼ãƒ ã«è¨­å®š
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
-	//’¸“_ƒtƒH[ƒ}ƒbƒg‚Ìİ’è
+	//é ‚ç‚¹ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®è¨­å®š
 	pDevice->SetFVF(FVF_VERTEX_3D);
 
-	//ƒ|ƒŠƒSƒ“‚Ì•`‰æ
-	pDevice->DrawPrimitive(D3DPT_LINELIST,	//ƒvƒŠƒ~ƒeƒBƒu‚Ìí—Ş
-						   2,				//•`‰æ‚·‚éÅ‰‚Ì’¸“_ƒCƒ“ƒfƒbƒNƒX
-						   1);				//•`‰æ‚·‚éƒvƒŠƒ~ƒeƒBƒu”
+	//ãƒãƒªã‚´ãƒ³ã®æç”»
+	pDevice->DrawPrimitive(D3DPT_LINELIST,	//ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ã®ç¨®é¡
+						   2,				//æç”»ã™ã‚‹æœ€åˆã®é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+						   1);				//æç”»ã™ã‚‹ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–æ•°
 
-	//ƒ‰ƒCƒg‚Ì—LŒø‰»
+	//ãƒ©ã‚¤ãƒˆã®æœ‰åŠ¹åŒ–
 	pDevice->SetRenderState(D3DRS_LIGHTING, TRUE);
 }
 
 //===========================
-// ü‚Ìİ’è
-// ˆø”FˆÊ’uAn“_AI“_AF
+// ç·šã®è¨­å®š
+// å¼•æ•°ï¼šä½ç½®ã€å§‹ç‚¹ã€çµ‚ç‚¹ã€è‰²
 //===========================
 CLine* CLine::Create(
 	D3DXVECTOR3 pos, D3DXVECTOR3 start, D3DXVECTOR3 end, D3DXCOLOR col)
@@ -193,19 +193,19 @@ CLine* CLine::Create(
 	CLine* pLine = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pLine = new CLine;	//¶¬
+	pLine = new CLine;	//ç”Ÿæˆ
 	pLine->m_pObject3D = new CObject3D(0);
 
 	if (pLine != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//•Ï”‚É‘ã“ü
-		pLine->m_start = start;	//n“_
-		pLine->m_end = end;		//I“_
-		pLine->m_col = col;		//F
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//å¤‰æ•°ã«ä»£å…¥
+		pLine->m_start = start;	//å§‹ç‚¹
+		pLine->m_end = end;		//çµ‚ç‚¹
+		pLine->m_col = col;		//è‰²
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pLine->Init(pos);
 	}
 
@@ -213,18 +213,18 @@ CLine* CLine::Create(
 }
 
 //===========================
-// ‘S‚Ä‚Ìü‚Ì¶¬
+// å…¨ã¦ã®ç·šã®ç”Ÿæˆ
 //===========================
 CLine* CLine::CreateAll(CLine* line, int nNumber,
 					D3DXVECTOR3 pos, D3DXVECTOR3 min, D3DXVECTOR3 max)
 {
-	//•Ï”
-	D3DXVECTOR3 start(0.0f, 0.0f, 0.0f);		//ŠJnˆÊ’u
-	D3DXVECTOR3 end(0.0f, 0.0f, 0.0f);			//I—¹ˆÊ’u
-	D3DXCOLOR lineCol(1.0f, 0.0f, 0.0f, 1.0f);	//ü‚ÌF
+	//å¤‰æ•°
+	D3DXVECTOR3 start(0.0f, 0.0f, 0.0f);		//é–‹å§‹ä½ç½®
+	D3DXVECTOR3 end(0.0f, 0.0f, 0.0f);			//çµ‚äº†ä½ç½®
+	D3DXCOLOR lineCol(1.0f, 0.0f, 0.0f, 1.0f);	//ç·šã®è‰²
 
 	//-----------------------------------
-	// ‰º•Ó
+	// ä¸‹è¾º
 	//-----------------------------------
 	switch (nNumber)
 	{
@@ -253,7 +253,7 @@ CLine* CLine::CreateAll(CLine* line, int nNumber,
 		break;
 
 	//-----------------------------------
-	// ã•Ó
+	// ä¸Šè¾º
 	//-----------------------------------
 	case 4:
 		start = D3DXVECTOR3(min.x, max.y, min.z);
@@ -280,7 +280,7 @@ CLine* CLine::CreateAll(CLine* line, int nNumber,
 		break;
 
 	//-----------------------------------
-	// c•Ó
+	// ç¸¦è¾º
 	//-----------------------------------
 	case 8:
 		start = D3DXVECTOR3(min.x, min.y, min.z);
@@ -311,12 +311,12 @@ CLine* CLine::CreateAll(CLine* line, int nNumber,
 }
 
 //===========================
-// ü‚ÌŠJnI—¹ˆÊ’u‚ğİ’è
+// ç·šã®é–‹å§‹çµ‚äº†ä½ç½®ã‚’è¨­å®š
 //===========================
 void CLine::SetLinePos(int nNumber, D3DXVECTOR3 min, D3DXVECTOR3 max)
 {
 	//-----------------------------------
-	// ‰º•Ó
+	// ä¸‹è¾º
 	//-----------------------------------
 	switch (nNumber)
 	{
@@ -341,7 +341,7 @@ void CLine::SetLinePos(int nNumber, D3DXVECTOR3 min, D3DXVECTOR3 max)
 		break;
 
 		//-----------------------------------
-		// ã•Ó
+		// ä¸Šè¾º
 		//-----------------------------------
 	case 4:
 		m_start = D3DXVECTOR3(min.x, max.y, min.z);
@@ -364,7 +364,7 @@ void CLine::SetLinePos(int nNumber, D3DXVECTOR3 min, D3DXVECTOR3 max)
 		break;
 
 		//-----------------------------------
-		// c•Ó
+		// ç¸¦è¾º
 		//-----------------------------------
 	case 8:
 		m_start = D3DXVECTOR3(min.x, min.y, min.z);

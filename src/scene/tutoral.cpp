@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒ`ƒ…[ƒgƒŠƒAƒ‹‚Ìˆ—
+// ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include "tutorial.h"
 #include "renderer.h"
@@ -20,20 +20,20 @@
 #include "ranking.h"
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTutorial::CTutorial()
 {
-	m_nNumber = 0;	//”Ô†
+	m_nNumber = 0;	//ç•ªå·
 
 	for (int i = 0; i < nMaxBg; i++)
 	{
-		m_pBg[i] = nullptr;	//”wŒi
+		m_pBg[i] = nullptr;	//èƒŒæ™¯
 	}
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CTutorial::~CTutorial()
 {
@@ -41,14 +41,14 @@ CTutorial::~CTutorial()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CTutorial::Init()
 {
 	m_nNumber = TYPE_MANUAL;;
 
 	{
-		//”wŒi‚Ì¶¬
+		//èƒŒæ™¯ã®ç”Ÿæˆ
 		D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 		m_pBg[m_nNumber] = CBg::Create(pos, CBg::BGTYPE_MANUAL);
 	}
@@ -57,26 +57,26 @@ HRESULT CTutorial::Init()
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CTutorial::Uninit()
 {
-	//BGM‚Ì’â~
+	//BGMã®åœæ­¢
 	CSound::StopSound();
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CTutorial::Update()
 {
-	// ƒWƒ‡ƒCƒpƒbƒh‚Å‚Ì‘€ì
+	// ã‚¸ãƒ§ã‚¤ãƒ‘ãƒƒãƒ‰ã§ã®æ“ä½œ
 	CInputJoypad* joypad = CApplication::GetInput()->GetJoypad();
 
-	//¶¬ˆÊ’u
+	//ç”Ÿæˆä½ç½®
 	D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 
-	//‰æ–Ê‘JˆÚ
+	//ç”»é¢é·ç§»
 	if (CInputKeyboard::AllTrigger()
 		|| joypad->AllTrigger())
 	{
@@ -87,37 +87,37 @@ void CTutorial::Update()
 			m_nNumber++;
 		}
 
-		//SE‚ÌÄ¶
+		//SEã®å†ç”Ÿ
 		CSound::PlaySound(CSound::SOUND_LABEL_SE_BUTTOM);
 	}
 
 	//-------------------------------
-	// ‰æ–ÊØ‚è‘Ö‚¦
+	// ç”»é¢åˆ‡ã‚Šæ›¿ãˆ
 	//-------------------------------
 	if (m_nNumber == TYPE_MANUAL)
-	{//0”Ô‚È‚ç
+	{//0ç•ªãªã‚‰
 		if (!m_pBg[0])
-		{//null‚È‚ç
+		{//nullãªã‚‰
 			m_pBg[0] = CBg::Create(pos, CBg::BGTYPE_MANUAL);
 		}
 	}
 	else if (m_nNumber == TYPE_TUTORIAL1)
-	{//1”Ô‚È‚ç
+	{//1ç•ªãªã‚‰
 		if (!m_pBg[1])
-		{//null‚È‚ç
+		{//nullãªã‚‰
 			m_pBg[1] = CBg::Create(pos, CBg::BGTYPE_TUTORIAL1);
 		}
 	}
 	else if (m_nNumber == TYPE_TUTORIAL2)
-	{//2”Ô‚È‚ç
+	{//2ç•ªãªã‚‰
 		if (!m_pBg[2])
-		{//null‚È‚ç
+		{//nullãªã‚‰
 			m_pBg[2] = CBg::Create(pos, CBg::BGTYPE_TUTORIAL2);
 		}
 	}
 	else
 	{
-		//ƒQ[ƒ€‰æ–Ê‚ÉˆÚs
+		//ã‚²ãƒ¼ãƒ ç”»é¢ã«ç§»è¡Œ
 		CMode::GetFade()->SetFade(CMode::MODE_GAME);
 	}
 }

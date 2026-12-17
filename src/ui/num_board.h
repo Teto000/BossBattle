@@ -1,28 +1,28 @@
 //===================================================
 //
-// ”’l•\¦(ƒrƒ‹ƒ{[ƒh)ƒwƒbƒ_[
+// æ•°å€¤è¡¨ç¤º(ãƒ“ãƒ«ãƒœãƒ¼ãƒ‰)ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _NUM_BOARD_H_
-#define _NUM_BOARD_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _NUM_BOARD_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "billboard.h"
 
 //================================
-// ƒiƒ“ƒo[ƒNƒ‰ƒX
+// ãƒŠãƒ³ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 //================================
 class CNumBoard : public CBillBoard
 {
 public:
-	CNumBoard();				//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CNumBoard() override;	//ƒfƒXƒgƒ‰ƒNƒ^
+	CNumBoard();				//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CNumBoard() override;	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
@@ -30,22 +30,22 @@ public:
 	void Draw() override;
 
 	//------------------
-	// ƒZƒbƒ^[
+	// ã‚»ãƒƒã‚¿ãƒ¼
 	//------------------
-	void Set(int nDigit);	//”’l‚Ìİ’è
-	void SetEnable(bool bEnable) { m_bDraw = bEnable; }	//•`‰æ‚·‚é‚©‚Ç‚¤‚©
+	void Set(int nDigit);	//æ•°å€¤ã®è¨­å®š
+	void SetEnable(bool bEnable) { m_bDraw = bEnable; }	//æç”»ã™ã‚‹ã‹ã©ã†ã‹
 
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
 	static CNumBoard* Create(D3DXVECTOR3 pos, int nValue);
 
 private:
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	int m_nValue;	//”’l
-	bool m_bDraw;	//•`‰æƒtƒ‰ƒO
+	int m_nValue;	//æ•°å€¤
+	bool m_bDraw;	//æç”»ãƒ•ãƒ©ã‚°
 };
 
 #endif

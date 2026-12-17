@@ -1,18 +1,18 @@
 //===================================================
 //
-// ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh‚Ìˆ—
+// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "meshfield.h"
 #include "renderer.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CMeshField::CMeshField() : CMesh(0)
 {
@@ -20,7 +20,7 @@ CMeshField::CMeshField() : CMesh(0)
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CMeshField::~CMeshField()
 {
@@ -28,7 +28,7 @@ CMeshField::~CMeshField()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CMeshField::Init(D3DXVECTOR3 pos)
 {
@@ -40,7 +40,7 @@ HRESULT CMeshField::Init(D3DXVECTOR3 pos)
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CMeshField::Uninit()
 {
@@ -48,7 +48,7 @@ void CMeshField::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CMeshField::Update()
 {
@@ -56,7 +56,7 @@ void CMeshField::Update()
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CMeshField::Draw()
 {
@@ -64,20 +64,20 @@ void CMeshField::Draw()
 }
 
 //=======================
-// ¶¬
+// ç”Ÿæˆ
 //=======================
 CMeshField *CMeshField::Create()
 {
 	CMeshField *pMeshField = nullptr;
 
 	//----------------------------------
-	// ƒ|ƒŠƒSƒ“‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pMeshField = new CMeshField;	//¶¬
+	pMeshField = new CMeshField;	//ç”Ÿæˆ
 
 	if (pMeshField != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//‰Šú‰»
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//åˆæœŸåŒ–
 		{
 			D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 			pMeshField->Init(D3DXVECTOR3(pos));

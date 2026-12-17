@@ -1,78 +1,78 @@
 //===================================================
 //
-// ƒƒbƒVƒ…ƒwƒbƒ_[
+// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 //
 //===================================================
 #ifndef _MESH_H_
-#define _MESH_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–h~
+#define _MESH_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //-------------------------------
 #include "object3d.h"
 #include "renderer.h"
 
 //================================
-// ƒƒbƒVƒ…ƒNƒ‰ƒX
+// ãƒ¡ãƒƒã‚·ãƒ¥ã‚¯ãƒ©ã‚¹
 //================================
 class CMesh : public CObject
 {
 public:
 	CMesh();
-	explicit CMesh(int nPriority);	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CMesh();	//ƒfƒXƒgƒ‰ƒNƒ^
+	explicit CMesh(int nPriority);	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CMesh();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	HRESULT Init(D3DXVECTOR3 pos) override;
 	void Uninit() override;
 	void Update() override;
 	void Draw() override;
 
-	void SetMeshSize(int nDivision, float fWidth);	//Å‘å•‚Ìİ’è
-	void SetTexture(CTexture::TEXTURE texture);		//ƒeƒNƒXƒ`ƒƒ‚Ìİ’è
+	void SetMeshSize(int nDivision, float fWidth);	//æœ€å¤§å¹…ã®è¨­å®š
+	void SetTexture(CTexture::TEXTURE texture);		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¨­å®š
 
 	//----------------
-	// ƒQƒbƒ^[
+	// ã‚²ãƒƒã‚¿ãƒ¼
 	//----------------
-	D3DXVECTOR3 GetPosition() override;	//ˆÊ’u‚Ìæ“¾
-	float GetWidth() override;			//•‚Ìæ“¾
-	float GetHeight() override;			//‚‚³‚Ìæ“¾
+	D3DXVECTOR3 GetPosition() override;	//ä½ç½®ã®å–å¾—
+	float GetWidth() override;			//å¹…ã®å–å¾—
+	float GetHeight() override;			//é«˜ã•ã®å–å¾—
 
 private:
-	void SetVtxNor(VERTEX_3D* pVtx, WORD* pIdx);	//’¸“_‚Ì–@ü‚ğİ’è
+	void SetVtxNor(VERTEX_3D* pVtx, WORD* pIdx);	//é ‚ç‚¹ã®æ³•ç·šã‚’è¨­å®š
 
 private:
 	//------------------
-	// ’è”
+	// å®šæ•°
 	//------------------
-	static const int nMaxVtx = 512;	//’¸“_‚ÌÅ‘å”
+	static const int nMaxVtx = 512;	//é ‚ç‚¹ã®æœ€å¤§æ•°
 
 	//------------------
-	// ƒƒ“ƒo•Ï”
+	// ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	D3DXVECTOR3 m_pos;				//ˆÊ’u
-	D3DXVECTOR3 m_VtxPos[nMaxVtx];	//’¸“_‚ÌˆÊ’u
-	D3DXVECTOR3 m_Normal;			//–Ê–@üƒxƒNƒgƒ‹Ši”[—p
-	D3DXVECTOR3 m_VtxNor[nMaxVtx];	//’¸“_‚Ì–@üƒxƒNƒgƒ‹Ši”[—p
-	D3DXVECTOR3 m_rot;				//Œü‚«
-	D3DXMATRIX m_mtxWorld;			//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	D3DXVECTOR3 m_pos;				//ä½ç½®
+	D3DXVECTOR3 m_VtxPos[nMaxVtx];	//é ‚ç‚¹ã®ä½ç½®
+	D3DXVECTOR3 m_Normal;			//é¢æ³•ç·šãƒ™ã‚¯ãƒˆãƒ«æ ¼ç´ç”¨
+	D3DXVECTOR3 m_VtxNor[nMaxVtx];	//é ‚ç‚¹ã®æ³•ç·šãƒ™ã‚¯ãƒˆãƒ«æ ¼ç´ç”¨
+	D3DXVECTOR3 m_rot;				//å‘ã
+	D3DXMATRIX m_mtxWorld;			//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒãƒˆãƒªãƒƒã‚¯ã‚¹
 
-	/* « ƒƒbƒVƒ…‚ğ\¬‚·‚éî•ñ */
-	int m_nNumDivision ;	//ƒ|ƒŠƒSƒ“‚Ì•ªŠ„”
-	int m_nCntVtx ;			//’¸“_‚Ì•ªŠ„”
-	int m_nNumVtx;			//’¸“_”
-	int m_nNumPolygon;		//ƒ|ƒŠƒSƒ“”
-	int m_nNumIndex;		//ƒCƒ“ƒfƒbƒNƒX”
-	float m_fMaxWidth;		//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh‚ÌÅ‘å•
-	float m_fMeshWidth;		//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh‚Ì•
-	float m_fTexSize;		//ƒeƒNƒXƒ`ƒƒ‚Ì•ªŠ„ƒTƒCƒY
+	/* â†“ ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æ§‹æˆã™ã‚‹æƒ…å ± */
+	int m_nNumDivision ;	//ãƒãƒªã‚´ãƒ³ã®åˆ†å‰²æ•°
+	int m_nCntVtx ;			//é ‚ç‚¹ã®åˆ†å‰²æ•°
+	int m_nNumVtx;			//é ‚ç‚¹æ•°
+	int m_nNumPolygon;		//ãƒãƒªã‚´ãƒ³æ•°
+	int m_nNumIndex;		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	float m_fMaxWidth;		//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®æœ€å¤§å¹…
+	float m_fMeshWidth;		//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®å¹…
+	float m_fTexSize;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®åˆ†å‰²ã‚µã‚¤ã‚º
 
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//’¸“_ƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
-	CTexture::TEXTURE m_texture;		//ƒeƒNƒXƒ`ƒƒ
-	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff;	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff;	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	CTexture::TEXTURE m_texture;		//ãƒ†ã‚¯ã‚¹ãƒãƒ£
+	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff;	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 };
 
 #endif

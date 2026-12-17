@@ -1,64 +1,64 @@
 //===================================================
 //
-// •Ö—˜‚È‚â‚Âƒwƒbƒ_[
+// ä¾¿åˆ©ãªã‚„ã¤ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author:Teruto Sato
 //
 //===================================================
 #ifndef _UTILITY_H_
-#define _UTILITY_H_	//“ñdƒCƒ“ƒNƒ‹[ƒh–hŽ~
+#define _UTILITY_H_	//äºŒé‡ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰é˜²æ­¢
 
 //--------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------
 #include "object.h"
 
 //================================
-// ƒ†[ƒeƒBƒŠƒeƒBƒNƒ‰ƒX‚Ì’è‹`
+// ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CUtility
 {
 public:
 	enum COLLISION
 	{
-		COLLISION_NONE = 0,	//“–‚½‚Á‚Ä‚¢‚È‚¢
-		COLLISION_FRONT,	//‘O‚©‚ç“–‚½‚Á‚½
-		COLLISION_BACK,		//Œã‚ë‚©‚ç
-		COLLISION_LEFT,		//¶‚©‚ç
-		COLLISION_RIGHT,	//‰E‚©‚ç
+		COLLISION_NONE = 0,	//å½“ãŸã£ã¦ã„ãªã„
+		COLLISION_FRONT,	//å‰ã‹ã‚‰å½“ãŸã£ãŸ
+		COLLISION_BACK,		//å¾Œã‚ã‹ã‚‰
+		COLLISION_LEFT,		//å·¦ã‹ã‚‰
+		COLLISION_RIGHT,	//å³ã‹ã‚‰
 		COLLISION_MAX
 	};
 
-	CUtility();		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CUtility();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CUtility();		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CUtility();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//-----------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//-----------------------
-	//“–‚½‚è”»’è‚Ìˆ—
+	//å½“ãŸã‚Šåˆ¤å®šã®å‡¦ç†
 	static COLLISION Collision(D3DXVECTOR3 targetPos, D3DXVECTOR3 targetSize, D3DXMATRIX targetMtx);
 
-	//‰Ÿ‚µ–ß‚³‚ê‚½ˆÊ’u‚ð•Ô‚·ˆ—
+	//æŠ¼ã—æˆ»ã•ã‚ŒãŸä½ç½®ã‚’è¿”ã™å‡¦ç†
 	static D3DXVECTOR3 GetCollisionPos(D3DXVECTOR3 pos, D3DXVECTOR3 posOld
 		, D3DXVECTOR3 size, D3DXMATRIX mtx, CObject::EObjType targetType);
 
-	//ƒ‚ƒfƒ‹æ‚Ì“–‚½‚è”»’è(‹…)
+	//ãƒ¢ãƒ‡ãƒ«å…ˆã®å½“ãŸã‚Šåˆ¤å®š(çƒ)
 	static bool ColliaionWeapon(D3DXVECTOR3 offset, float fDiameter,
 						D3DXMATRIX mtxWorld, CObject::EObjType type);
 
-	//Šp“x‚Ì³‹K‰»
+	//è§’åº¦ã®æ­£è¦åŒ–
 	static float GetNorRot(float rot);
 
-	//ˆÚ“®ŒÀŠE‚ÌÝ’è
+	//ç§»å‹•é™ç•Œã®è¨­å®š
 	static D3DXVECTOR3 LimitMove(D3DXVECTOR3 pos);
 
 private:
 	//-----------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//-----------------------
-	static D3DXVECTOR3 m_pos;		//ˆÊ’u
-	static D3DXVECTOR3 m_posOld;	//‘O‚ÌˆÊ’u
-	static D3DXVECTOR3 m_size;		//‘å‚«‚³
-	static D3DXMATRIX  m_mtxWorld;	//ƒ[ƒ‹ƒhƒ}ƒgƒŠƒbƒNƒX
+	static D3DXVECTOR3 m_pos;		//ä½ç½®
+	static D3DXVECTOR3 m_posOld;	//å‰ã®ä½ç½®
+	static D3DXVECTOR3 m_size;		//å¤§ãã•
+	static D3DXMATRIX  m_mtxWorld;	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹
 };
 
 #endif _UTILITY_H_

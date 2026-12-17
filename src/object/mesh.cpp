@@ -1,13 +1,13 @@
 //===================================================
 //
-// ���b�V���̏���
+// メッシュの処理
 // Author : Sato Teruto
 // Author : Claude Code
 //
 //===================================================
 
 //----------------------
-// �C���N���[�h
+// インクルード
 //----------------------
 #include <assert.h>
 #include <time.h>
@@ -19,38 +19,38 @@
 #include "player.h"
 
 //=======================
-// �R���X�g���N�^
+// コンストラクタ
 //=======================
 CMesh::CMesh() : CMesh(0)
 {
 }
 CMesh::CMesh(int nPriority) : CObject(nPriority)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//�ʒu
-	m_Normal = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//�ʖ@���x�N�g���i�[�p
-	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//����
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//位置
+	m_Normal = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//面法線ベクトル格納用
+	m_rot = D3DXVECTOR3(0.0f, 0.0f, 0.0f);		//向き
 
 	for (int i = 0; i < nMaxVtx; i++)
 	{
-		m_VtxPos[i] = {};	//���_�̈ʒu
-		m_VtxNor[i] = {};	//���_�̖@���x�N�g���i�[�p
+		m_VtxPos[i] = {};	//頂点の位置
+		m_VtxNor[i] = {};	//頂点の法線ベクトル格納用
 	}
 
-	m_nNumDivision = 0;		//�|���S���̕�����
-	m_nCntVtx = 0;			//���_�̕�����
-	m_nNumVtx = 0;			//���_��
-	m_nNumPolygon = 0;			//�|���S����
-	m_nNumIndex = 0;			//�C���f�b�N�X��
-	m_fMaxWidth = 0.0f;		//���b�V���t�B�[���h�̍ő啝
-	m_fMeshWidth = 0.0f;	//���b�V���t�B�[���h�̕�
-	m_fTexSize = 0.0f;		//�e�N�X�`���̕����T�C�Y
+	m_nNumDivision = 0;		//ポリゴンの分割数
+	m_nCntVtx = 0;			//頂点の分割数
+	m_nNumVtx = 0;			//頂点数
+	m_nNumPolygon = 0;			//ポリゴン数
+	m_nNumIndex = 0;			//インデックス数
+	m_fMaxWidth = 0.0f;		//メッシュフィールドの最大幅
+	m_fMeshWidth = 0.0f;	//メッシュフィールドの幅
+	m_fTexSize = 0.0f;		//テクスチャの分割サイズ
 
-	m_pVtxBuff = nullptr;	//���_�o�b�t�@�ւ̃|�C���^
-	m_pIdxBuff = nullptr;	//�C���f�b�N�X�o�b�t�@�ւ̃|�C���^
+	m_pVtxBuff = nullptr;	//頂点バッファへのポインタ
+	m_pIdxBuff = nullptr;	//インデックスバッファへのポインタ
 }
 
 //=======================
-// �f�X�g���N�^
+// デストラクタ
 //=======================
 CMesh::~CMesh()
 {
@@ -59,83 +59,83 @@ CMesh::~CMesh()
 }
 
 //=======================
-// ������
+// 初期化
 //=======================
 HRESULT CMesh::Init(D3DXVECTOR3 pos)
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//�f�o�C�X�̎擾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
 
 	//----------------------------------
-	// ���b�V�����\��������̐ݒ�
+	// メッシュを構成する情報の設定
 	//----------------------------------
-	m_nNumDivision = 12;				//�|���S���̕�����
-	m_nCntVtx = m_nNumDivision + 1;		//���_�̕�����
-	m_nNumVtx = (m_nNumDivision + 1) * (m_nNumDivision + 1);							//���_��
-	m_nNumPolygon = m_nNumDivision * m_nNumDivision * 2 + (m_nNumDivision - 1) * 4;		//�|���S����
-	m_nNumIndex = (m_nNumDivision + 1) * 2 * m_nNumDivision + (m_nNumDivision - 1) * 2;	//�C���f�b�N�X��
-	m_fMaxWidth = 5500.0f;								//���b�V���t�B�[���h�̍ő啝
-	m_fMeshWidth = (m_fMaxWidth / m_nNumDivision);		//���b�V���t�B�[���h�̕�
-	m_fTexSize = (5.0f / m_nNumDivision);				//�e�N�X�`���̕����T�C�Y
+	m_nNumDivision = 12;				//ポリゴンの分割数
+	m_nCntVtx = m_nNumDivision + 1;		//頂点の分割数
+	m_nNumVtx = (m_nNumDivision + 1) * (m_nNumDivision + 1);							//頂点数
+	m_nNumPolygon = m_nNumDivision * m_nNumDivision * 2 + (m_nNumDivision - 1) * 4;		//ポリゴン数
+	m_nNumIndex = (m_nNumDivision + 1) * 2 * m_nNumDivision + (m_nNumDivision - 1) * 2;	//インデックス数
+	m_fMaxWidth = 5500.0f;								//メッシュフィールドの最大幅
+	m_fMeshWidth = (m_fMaxWidth / m_nNumDivision);		//メッシュフィールドの幅
+	m_fTexSize = (5.0f / m_nNumDivision);				//テクスチャの分割サイズ
 
 
 	//----------------------------------
-	// ���_�o�b�t�@�̐���
+	// 頂点バッファの生成
 	//----------------------------------
-	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//�m�ۂ���o�b�t�@�̃T�C�Y
+	pDevice->CreateVertexBuffer(sizeof(VERTEX_3D) * m_nNumVtx,	//確保するバッファのサイズ
 								D3DUSAGE_WRITEONLY,
-								FVF_VERTEX_3D,			//���_�t�H�[�}�b�g
+								FVF_VERTEX_3D,			//頂点フォーマット
 								D3DPOOL_MANAGED,
 								&m_pVtxBuff,
 								NULL);
 
 	//----------------------------------
-	// �C���f�b�N�X�o�b�t�@�̐���
+	// インデックスバッファの生成
 	//----------------------------------
-	pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//�m�ۂ���o�b�t�@�̃T�C�Y
+	pDevice->CreateIndexBuffer(sizeof(WORD) * m_nNumIndex,	//確保するバッファのサイズ
 								D3DUSAGE_WRITEONLY,
-								D3DFMT_INDEX16,			//���_�t�H�[�}�b�g
+								D3DFMT_INDEX16,			//頂点フォーマット
 								D3DPOOL_MANAGED,
 								&m_pIdxBuff,
 								NULL);
 
-	VERTEX_3D*pVtx;		//���_���ւ̃|�C���^
+	VERTEX_3D*pVtx;		//頂点情報へのポインタ
 
-	//���_�o�b�t�@�����b�N���A���_���ւ̃|�C���^���擾
+	//頂点バッファをロックし、頂点情報へのポインタを取得
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	//----------------------------------
-	// ���_���̐ݒ�
+	// 頂点情報の設定
 	//----------------------------------
 	for (int z = 0; z < m_nCntVtx; z++)
 	{
 		for (int x = 0; x < m_nCntVtx; x++)
 		{
-			//���_���W�̐ݒ�
+			//頂点座標の設定
 			{
 				D3DXVECTOR3 vtxPos(-(m_fMaxWidth / 2) + (m_fMeshWidth * x), 0.0f, (m_fMaxWidth / 2) - (m_fMeshWidth * z));
 				pVtx[x + (z * (m_nCntVtx))].pos = vtxPos;
 			}
 
-			//�e���_�̖@���̐ݒ�(���x�N�g���̑傫���͕K��1�ɂ���K�v������)
+			//各頂点の法線の設定(※ベクトルの大きさは必ず1にする必要がある)
 			pVtx[x + (z * (m_nCntVtx))].nor = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
 
-			//���_�J���[�̐ݒ�
+			//頂点カラーの設定
 			pVtx[x + (z * (m_nCntVtx))].col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 
-			//�e�N�X�`�����W�̐ݒ�
+			//テクスチャ座標の設定
 			pVtx[x + (z * (m_nCntVtx))].tex = D3DXVECTOR2(0.0f + m_fTexSize * x, 0.0f + m_fTexSize * z);
 		}
 	}
 
-	//���_�o�b�t�@���A�����b�N����
+	//頂点バッファをアンロックする
 	m_pVtxBuff->Unlock();
 
-	//�C���f�b�N�X�o�b�t�@�̃��b�N
+	//インデックスバッファのロック
 	WORD* pIdx;
 	m_pIdxBuff->Lock(0, 0, (void**)&pIdx, 0);
 
 	//----------------------------------
-	// �C���f�b�N�X�̐ݒ�
+	// インデックスの設定
 	//----------------------------------
 	int nCnt = 0;
 
@@ -143,13 +143,13 @@ HRESULT CMesh::Init(D3DXVECTOR3 pos)
 	{
 		for (int X = 0; X < m_nCntVtx; X++)
 		{
-			//�C���f�b�N�X�o�b�t�@�̐ݒ�
+			//インデックスバッファの設定
 			pIdx[nCnt] = (WORD(X + Z * (m_nCntVtx) + (m_nCntVtx)));
 			pIdx[nCnt + 1] = (WORD(X + Z * (m_nCntVtx)));
 
 			nCnt += 2;
 
-			//�k�ރ|���S���̒ǉ�
+			//縮退ポリゴンの追加
 			if (X == m_nNumDivision && Z < m_nNumDivision - 1)
 			{
 				pIdx[nCnt] = (WORD)(X + Z * m_nCntVtx);
@@ -160,31 +160,31 @@ HRESULT CMesh::Init(D3DXVECTOR3 pos)
 		}
 	}
 
-	//���_�̖@����ݒ�
+	//頂点の法線を設定
 	SetVtxNor(pVtx, pIdx);
 
 	pVtx += m_nNumVtx;
 	pIdx += m_nNumIndex;
 
-	//�C���f�b�N�X�o�b�t�@�̃A�����b�N
+	//インデックスバッファのアンロック
 	m_pIdxBuff->Unlock();
 
 	return S_OK;
 }
 
 //=======================
-// �I��
+// 終了
 //=======================
 void CMesh::Uninit()
 {
-	//���_�o�b�t�@�̔j��
+	//頂点バッファの破壊
 	if (m_pVtxBuff != nullptr)
 	{
 		m_pVtxBuff->Release();
 		m_pVtxBuff = nullptr;
 	}
 
-	//�C���f�b�N�X�o�b�t�@�̔j��
+	//インデックスバッファの破壊
 	if (m_pIdxBuff != nullptr)
 	{
 		m_pIdxBuff->Release();
@@ -193,97 +193,97 @@ void CMesh::Uninit()
 }
 
 //=======================
-// �X�V
+// 更新
 //=======================
 void CMesh::Update()
 {
 }
 
 //=======================
-// �`��
+// 描画
 //=======================
 void CMesh::Draw()
 {
-	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//�f�o�C�X�̎擾
+	LPDIRECT3DDEVICE9 pDevice = CApplication::GetRenderer()->GetDevice();	//デバイスの取得
 
 	//------------------------------------
-	// �}�g���b�N�X
+	// マトリックス
 	//------------------------------------
-	D3DXMATRIX mtxRot, mtxTrans;	//�v�Z�p�}�g���b�N�X
+	D3DXMATRIX mtxRot, mtxTrans;	//計算用マトリックス
 
-	//���[���h�}�g���b�N�X�̏�����
+	//ワールドマトリックスの初期化
 	D3DXMatrixIdentity(&m_mtxWorld);
 
-	//�����𔽉f
+	//向きを反映
 	D3DXMatrixRotationYawPitchRoll(&mtxRot, m_rot.y, m_rot.x, m_rot.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxRot);
 
-	//�ʒu�𔽉f
+	//位置を反映
 	D3DXMatrixTranslation(&mtxTrans, m_pos.x, m_pos.y, m_pos.z);
 	D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxTrans);
 
-	//���[���h�}�g���b�N�X�̐ݒ�
+	//ワールドマトリックスの設定
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
 
 	//------------------------------------
-	// ���_
+	// 頂点
 	//------------------------------------
-	//���_�o�b�t�@���f�[�^�X�g���[���ɐݒ�
+	//頂点バッファをデータストリームに設定
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
-	//�C���f�b�N�X�o�b�t�@���f�[�^�X�g���[���ɐݒ�
+	//インデックスバッファをデータストリームに設定
 	pDevice->SetIndices(m_pIdxBuff);
 
-	//���_�t�H�[�}�b�g�̐ݒ�
+	//頂点フォーマットの設定
 	pDevice->SetFVF(FVF_VERTEX_3D);
 
 	//------------------------------------
-	// �e�N�X�`��
+	// テクスチャ
 	//------------------------------------
-	//�e�N�X�`���̎擾
+	//テクスチャの取得
 	CTexture *pTexture = CApplication::GetTexture();
 
-	//�e�N�X�`���̐ݒ�
+	//テクスチャの設定
 	pDevice->SetTexture(0, pTexture->GetTexture(m_texture));
 
-	//�|���S���̕`��
-	pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLESTRIP,	//�v���~�e�B�u�̎��
+	//ポリゴンの描画
+	pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLESTRIP,	//プリミティブの種類
 								  0,
 								  0,
-								  m_nNumVtx,	//���_��
+								  m_nNumVtx,	//頂点数
 								  0,
-								  m_nNumPolygon);	//�`�悷��v���~�e�B�u��
+								  m_nNumPolygon);	//描画するプリミティブ数
 
-	//�e�N�X�`���̃��Z�b�g
+	//テクスチャのリセット
 	pDevice->SetTexture(0, NULL);
 }
 
 //===========================
-// ���_�̖@����ݒ�
+// 頂点の法線を設定
 //===========================
 void CMesh::SetVtxNor(VERTEX_3D* pVtx, WORD* pIdx)
 {
 	//--------------------------
-	// ���_�̈ʒu���擾
+	// 頂点の位置を取得
 	//--------------------------
 	for (int nCnt = 0; nCnt < m_nNumIndex; nCnt++)
-	{//�C���f�b�N�X������
+	{//インデックス数分回す
 		m_VtxPos[nCnt] = pVtx[pIdx[nCnt]].pos;
-		//�e���_�̃x�N�g�����i�[
+		//各頂点のベクトルを格納
 		m_VtxNor[pIdx[nCnt]] = pVtx[pIdx[nCnt]].nor;
 	}
 
 	//-----------------------------
-	// ���_�̖@���x�N�g����ݒ�
+	// 頂点の法線ベクトルを設定
 	//-----------------------------
 	for (int nNumIdx = 0; nNumIdx < (m_nNumIndex - 2); nNumIdx++)
 	{
-		//�|���S���̒��_�̈ʒu���擾
+		//ポリゴンの頂点の位置を取得
 		D3DXVECTOR3 P1 = m_VtxPos[nNumIdx + 0];
 		D3DXVECTOR3 P2 = m_VtxPos[nNumIdx + 1];
 		D3DXVECTOR3 P3 = m_VtxPos[nNumIdx + 2];
 
-		//�k�ރ|���S���̏��O
+		//縮退ポリゴンの除外
 		if (P1 == P2 || P2 == P3 || P3 == P1)
 		{
 			nNumIdx++;
@@ -291,60 +291,60 @@ void CMesh::SetVtxNor(VERTEX_3D* pVtx, WORD* pIdx)
 		}
 
 		//-------------------------
-		// �ʖ@���x�N�g�����v�Z
+		// 面法線ベクトルを計算
 		//-------------------------
 		D3DXVECTOR3 V1 = P2 - P1;
 		D3DXVECTOR3 V2 = P3 - P2;
 
-		//�O�όv�Z(3����)
+		//外積計算(3次元)
 		D3DXVec3Cross(&m_Normal, &V1, &V2);
 
-		//�x�N�g���̐��K��
+		//ベクトルの正規化
 		D3DXVec3Normalize(&m_Normal, &m_Normal);
 
 		//-------------------------
-		// �@���̌����𑵂���
+		// 法線の向きを揃える
 		//-------------------------
 		if (nNumIdx % 2 != 0)
-		{//��Ȃ�
+		{//奇数なら
 			m_Normal *= -1;
 		}
 
 		//-------------------------
-		// ���_�x�N�g�����v�Z
+		// 頂点ベクトルを計算
 		//-------------------------
-		//�ʖ@���x�N�g�������Z
+		//面法線ベクトルを加算
 		m_VtxNor[pIdx[nNumIdx]] += m_Normal;
 
-		//�x�N�g���̐��K��
+		//ベクトルの正規化
 		D3DXVec3Normalize(&m_VtxNor[pIdx[nNumIdx]], &m_VtxNor[pIdx[nNumIdx]]);
 
-		//�x�N�g���̐ݒ�
+		//ベクトルの設定
 		pVtx[pIdx[nNumIdx]].nor = m_VtxNor[pIdx[nNumIdx]];
 	}
 }
 
 //===========================
-// �������ƕ��̐ݒ�
+// 分割数と幅の設定
 //===========================
 void CMesh::SetMeshSize(int nDivision, float fWidth)
 {
-	m_nNumDivision = nDivision;	//�|���S���̕������̐ݒ�
-	m_fMaxWidth = fWidth;		//���b�V���t�B�[���h�̍ő啝�̐ݒ�
+	m_nNumDivision = nDivision;	//ポリゴンの分割数の設定
+	m_fMaxWidth = fWidth;		//メッシュフィールドの最大幅の設定
 
 	//----------------------------
-	// ���b�V���̏��̍Đݒ�
+	// メッシュの情報の再設定
 	//----------------------------
-	m_nCntVtx = m_nNumDivision + 1;		//���_�̕�����
-	m_nNumVtx = (m_nNumDivision + 1) * (m_nNumDivision + 1);							//���_��
-	m_nNumPolygon = m_nNumDivision * m_nNumDivision * 2 + (m_nNumDivision - 1) * 4;		//�|���S����
-	m_nNumIndex = (m_nNumDivision + 1) * 2 * m_nNumDivision + (m_nNumDivision - 1) * 2;	//�C���f�b�N�X��
-	m_fMeshWidth = (m_fMaxWidth / m_nNumDivision);		//���b�V���t�B�[���h�̕�
-	m_fTexSize = (1.0f / m_nNumDivision);				//�e�N�X�`���̕����T�C�Y
+	m_nCntVtx = m_nNumDivision + 1;		//頂点の分割数
+	m_nNumVtx = (m_nNumDivision + 1) * (m_nNumDivision + 1);							//頂点数
+	m_nNumPolygon = m_nNumDivision * m_nNumDivision * 2 + (m_nNumDivision - 1) * 4;		//ポリゴン数
+	m_nNumIndex = (m_nNumDivision + 1) * 2 * m_nNumDivision + (m_nNumDivision - 1) * 2;	//インデックス数
+	m_fMeshWidth = (m_fMaxWidth / m_nNumDivision);		//メッシュフィールドの幅
+	m_fTexSize = (1.0f / m_nNumDivision);				//テクスチャの分割サイズ
 }
 
 //===========================
-// �e�N�X�`���̐ݒ�
+// テクスチャの設定
 //===========================
 void CMesh::SetTexture(CTexture::TEXTURE texture)
 {
@@ -352,7 +352,7 @@ void CMesh::SetTexture(CTexture::TEXTURE texture)
 }
 
 //===========================
-// �ʒu�̎擾
+// 位置の取得
 //===========================
 D3DXVECTOR3 CMesh::GetPosition()
 {
@@ -360,7 +360,7 @@ D3DXVECTOR3 CMesh::GetPosition()
 }
 
 //===========================
-// ���̎擾
+// 幅の取得
 //===========================
 float CMesh::GetWidth()
 {
@@ -368,7 +368,7 @@ float CMesh::GetWidth()
 }
 
 //===========================
-// �����̎擾
+// 高さの取得
 //===========================
 float CMesh::GetHeight()
 {

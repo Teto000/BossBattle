@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒQ[ƒ€‚Ìˆ—
+// ã‚²ãƒ¼ãƒ ã®å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //------------------------
 #include <time.h>
 #include "game.h"
@@ -33,39 +33,39 @@
 #include "bg.h"
 
 //------------------------
-// Ã“Iƒƒ“ƒo•Ï”éŒ¾
+// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°å®£è¨€
 //------------------------
 int CGame::nNum = 0;
-bool CGame::m_bDeathEnemny = false;			//“G‚ª€‚ñ‚Å‚¢‚é‚©
-bool CGame::m_bDeathPlayer = false;			//ƒvƒŒƒCƒ„[‚ª€‚ñ‚Å‚¢‚é‚©
-bool CGame::m_bFinish = false;				//I—¹ƒtƒ‰ƒO
-bool CGame::m_bStart = false;				//ŠJnƒtƒ‰ƒO
+bool CGame::m_bDeathEnemny = false;			//æ•µãŒæ­»ã‚“ã§ã„ã‚‹ã‹
+bool CGame::m_bDeathPlayer = false;			//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã§ã„ã‚‹ã‹
+bool CGame::m_bFinish = false;				//çµ‚äº†ãƒ•ãƒ©ã‚°
+bool CGame::m_bStart = false;				//é–‹å§‹ãƒ•ãƒ©ã‚°
 
-CCamera*	CGame::m_pCamera = nullptr;		//ƒJƒƒ‰
-CPlayer*	CGame::m_pPlayer = nullptr;		//ƒvƒŒƒCƒ„[
-CEnemy*		CGame::m_pEnemy = nullptr;		//ƒGƒlƒ~[
-CMeshField*	CGame::m_pMeshField = nullptr;	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh
-CPolygon*	CGame::m_pPolygon = nullptr;	//2Dƒ|ƒŠƒSƒ“
-CSky*		CGame::m_pSky = nullptr;		//ƒXƒJƒC
-CStage*		CGame::m_pStage = nullptr;		//ƒXƒe[ƒW
-CTime*		CGame::m_pTime = nullptr;		//ƒ^ƒCƒ}[
+CCamera*	CGame::m_pCamera = nullptr;		//ã‚«ãƒ¡ãƒ©
+CPlayer*	CGame::m_pPlayer = nullptr;		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+CEnemy*		CGame::m_pEnemy = nullptr;		//ã‚¨ãƒãƒŸãƒ¼
+CMeshField*	CGame::m_pMeshField = nullptr;	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
+CPolygon*	CGame::m_pPolygon = nullptr;	//2Dãƒãƒªã‚´ãƒ³
+CSky*		CGame::m_pSky = nullptr;		//ã‚¹ã‚«ã‚¤
+CStage*		CGame::m_pStage = nullptr;		//ã‚¹ãƒ†ãƒ¼ã‚¸
+CTime*		CGame::m_pTime = nullptr;		//ã‚¿ã‚¤ãƒãƒ¼
 
 //===========================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CGame::CGame()
 {
 	m_nCntFinish = 0;
 	m_nCntItem = 0;
-	m_nCntMessage = 0;		//ƒƒbƒZ[ƒW‚ğ•\¦‚·‚é‚Ü‚Å‚ÌŠÔ
-	m_nNumMessage = 0;		//•\¦‚·‚éƒƒbƒZ[ƒW”Ô†
+	m_nCntMessage = 0;		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’è¡¨ç¤ºã™ã‚‹ã¾ã§ã®æ™‚é–“
+	m_nNumMessage = 0;		//è¡¨ç¤ºã™ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç•ªå·
 	nNum = 0;
-	m_pItem = nullptr;		//ƒAƒCƒeƒ€
-	m_pMessage = nullptr;	//ƒƒbƒZ[ƒW
+	m_pItem = nullptr;		//ã‚¢ã‚¤ãƒ†ãƒ 
+	m_pMessage = nullptr;	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
 }
 
 //===========================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //===========================
 CGame::~CGame()
 {
@@ -73,11 +73,11 @@ CGame::~CGame()
 }
 
 //===========================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //===========================
 HRESULT CGame::Init()
 {
-	//‰Šú’l‚Ìİ’è
+	//åˆæœŸå€¤ã®è¨­å®š
 	m_bDeathEnemny = false;
 	m_bDeathPlayer = false;
 	m_bFinish = false;
@@ -85,15 +85,15 @@ HRESULT CGame::Init()
 	m_nNumMessage = 3;
 	m_nCntMessage = 60;
 
-	//ƒJƒƒ‰‚Ì¶¬
+	//ã‚«ãƒ¡ãƒ©ã®ç”Ÿæˆ
 	m_pCamera = new CCamera;
 	m_pCamera->Init();
 
-	//ƒvƒŒƒCƒ„[‚Ì¶¬
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”Ÿæˆ
 	m_pPlayer = CPlayer::Create();
 
 	//----------------------------
-	// ƒGƒlƒ~[‚Ì¶¬
+	// ã‚¨ãƒãƒŸãƒ¼ã®ç”Ÿæˆ
 	//----------------------------
 	{
 		D3DXVECTOR3 pos(0.0f, 0.0f, 300.0f);
@@ -101,42 +101,42 @@ HRESULT CGame::Init()
 		m_pEnemy = CEnemy::Create(pos, rot);
 	}
 
-	//ƒƒbƒVƒ…ƒtƒB[ƒ‹ƒh‚Ì¶¬
+	//ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®ç”Ÿæˆ
 	m_pMeshField = CMeshField::Create();
 
-	//ƒXƒe[ƒW‚Ì¶¬
+	//ã‚¹ãƒ†ãƒ¼ã‚¸ã®ç”Ÿæˆ
 	m_pStage = CStage::Create("data\\MODEL\\Stage.x", D3DXVECTOR3(0.0f, -100.0f, 0.0f));
 
-	//‹ó‚Ì¶¬
+	//ç©ºã®ç”Ÿæˆ
 	m_pSky = CSky::Create(CTexture::TEXTURE_SKY);
 
-	//2Dƒ|ƒŠƒSƒ“‚Ì¶¬
+	//2Dãƒãƒªã‚´ãƒ³ã®ç”Ÿæˆ
 	m_pPolygon = CPolygon::Create(CPolygon::POLYGONTYPE_AIM);
 
-	//ƒ^ƒCƒ}[‚Ì¶¬
+	//ã‚¿ã‚¤ãƒãƒ¼ã®ç”Ÿæˆ
 	m_pTime = CTime::Create(D3DXVECTOR3(1088.0f, 592.0f, 0.0f));
 
-	//”wŒi‚Ì¶¬
-	m_pBg = CBg::Create(D3DXVECTOR3(1140.0f, 350.0f, 0.0f), CBg::BGTYPE_COMBO);		//ƒRƒ“ƒ{”wŒi
-	m_pBg = CBg::Create(D3DXVECTOR3(1140.0f, 580.0f, 0.0f), CBg::BGTYPE_TIMER);		//ƒ^ƒCƒ}[”wŒi
-	m_pBg = CBg::Create(D3DXVECTOR3(210.0f, 590.0f, 0.0f), CBg::BGTYPE_PLAYER_HP);	//ƒvƒŒƒCƒ„[HP”wŒi
-	m_pBg = CBg::Create(D3DXVECTOR3(400.0f, 35.0f, 0.0f), CBg::BGTYPE_ENEMY_HP);	//ƒGƒlƒ~[HP”wŒi
+	//èƒŒæ™¯ã®ç”Ÿæˆ
+	m_pBg = CBg::Create(D3DXVECTOR3(1140.0f, 350.0f, 0.0f), CBg::BGTYPE_COMBO);		//ã‚³ãƒ³ãƒœèƒŒæ™¯
+	m_pBg = CBg::Create(D3DXVECTOR3(1140.0f, 580.0f, 0.0f), CBg::BGTYPE_TIMER);		//ã‚¿ã‚¤ãƒãƒ¼èƒŒæ™¯
+	m_pBg = CBg::Create(D3DXVECTOR3(210.0f, 590.0f, 0.0f), CBg::BGTYPE_PLAYER_HP);	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼HPèƒŒæ™¯
+	m_pBg = CBg::Create(D3DXVECTOR3(400.0f, 35.0f, 0.0f), CBg::BGTYPE_ENEMY_HP);	//ã‚¨ãƒãƒŸãƒ¼HPèƒŒæ™¯
 
-	//BGM‚ÌÄ¶
+	//BGMã®å†ç”Ÿ
 	CSound::PlaySound(CSound::SOUND_LABEL_GAME);
 
 	return S_OK;
 }
 
 //===========================
-// I—¹
+// çµ‚äº†
 //===========================
 void CGame::Uninit()
 {
-	//BGM‚Ì’â~
+	//BGMã®åœæ­¢
 	CSound::StopSound();
 
-	//ƒJƒƒ‰‚ÌI—¹
+	//ã‚«ãƒ¡ãƒ©ã®çµ‚äº†
 	if (m_pCamera != nullptr)
 	{
 		m_pCamera->Uninit();
@@ -146,27 +146,27 @@ void CGame::Uninit()
 }
 
 //===========================
-// XV
+// æ›´æ–°
 //===========================
 void CGame::Update()
 {
 	if (m_bDeathEnemny)
-	{//“G‚ª€‚ñ‚Å‚¢‚é‚È‚ç
+	{//æ•µãŒæ­»ã‚“ã§ã„ã‚‹ãªã‚‰
 		m_pEnemy = nullptr;
-		m_bFinish = true;	//I—¹ƒtƒ‰ƒO‚ğ—§‚Ä‚é
+		m_bFinish = true;	//çµ‚äº†ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 	}
 	else if (m_bDeathPlayer)
-	{//ƒvƒŒƒCƒ„[‚ª€‚ñ‚Å‚¢‚é‚È‚ç
+	{//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­»ã‚“ã§ã„ã‚‹ãªã‚‰
 		m_bFinish = true;
 	}
 
 	//----------------------------
-	// I—¹ˆ—
+	// çµ‚äº†å‡¦ç†
 	//----------------------------
 	Finish();
 
 	//----------------------------
-	// ƒJƒƒ‰‚ÌXV
+	// ã‚«ãƒ¡ãƒ©ã®æ›´æ–°
 	//----------------------------
 	if (m_pCamera != nullptr)
 	{
@@ -174,21 +174,21 @@ void CGame::Update()
 	}
 
 	//----------------------------
-	// ŠJn‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+	// é–‹å§‹ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 	//----------------------------
 	if (m_bStart == false)
-	{//ŠJnƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚È‚¢‚È‚ç
+	{//é–‹å§‹ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ãªã„ãªã‚‰
 		//----------------------------
-		// ƒƒbƒZ[ƒW‚Ì•\¦
+		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®è¡¨ç¤º
 		//----------------------------
 		SetMessage();
 	}
 	else
-	{//ŠJn‚µ‚Ä‚¢‚é‚È‚ç
+	{//é–‹å§‹ã—ã¦ã„ã‚‹ãªã‚‰
 		if (nNum <= 20)
 		{
 			//----------------------------
-			// ƒAƒCƒeƒ€‚Ì¶¬
+			// ã‚¢ã‚¤ãƒ†ãƒ ã®ç”Ÿæˆ
 			//----------------------------
 			SetItem();
 		}
@@ -197,39 +197,39 @@ void CGame::Update()
 #ifdef _DEBUG
 	if (CInputKeyboard::Trigger(DIK_1))
 	{
-		m_bFinish = true;	//I—¹ƒtƒ‰ƒO‚ğ—§‚Ä‚é
+		m_bFinish = true;	//çµ‚äº†ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 
-		//ƒQ[ƒ€‰æ–Ê‚ÉˆÚs
+		//ã‚²ãƒ¼ãƒ ç”»é¢ã«ç§»è¡Œ
 		CMode::GetFade()->SetFade(CMode::MODE_RESULT);
 	}
 #endif // !_DEBUG
 }
 
 //===========================
-// ƒQ[ƒ€I—¹ˆ—
+// ã‚²ãƒ¼ãƒ çµ‚äº†å‡¦ç†
 //===========================
 void CGame::Finish()
 {
 	if (m_bFinish)
-	{//I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é‚È‚ç
-		m_nCntFinish++;	//ƒJƒEƒ“ƒg‚ğ‰ÁZ
+	{//çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ãªã‚‰
+		m_nCntFinish++;	//ã‚«ã‚¦ãƒ³ãƒˆã‚’åŠ ç®—
 
 		//---------------------------
-		// ŠÔŒo‰ß‚Å‘JˆÚ
+		// æ™‚é–“çµŒéã§é·ç§»
 		//---------------------------
 		if (m_nCntFinish >= 300)
-		{//ƒJƒEƒ“ƒg‚ª5•bˆÈã‚È‚ç
-			//ƒŠƒUƒ‹ƒg‰æ–Ê‚ÉˆÚs
+		{//ã‚«ã‚¦ãƒ³ãƒˆãŒ5ç§’ä»¥ä¸Šãªã‚‰
+			//ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã«ç§»è¡Œ
 			CMode::GetFade()->SetFade(CMode::MODE_RESULT);
 		}
 		//---------------------------
-		// ƒL[‚ğ‰Ÿ‚µ‚Ä‘JˆÚ
+		// ã‚­ãƒ¼ã‚’æŠ¼ã—ã¦é·ç§»
 		//---------------------------
 		else if (m_nCntFinish >= 120)
-		{//ƒJƒEƒ“ƒg‚ª2•bˆÈã(ƒNƒŠƒA‚Ì•¶š‚ªÁ‚¦‚½‚ç)
+		{//ã‚«ã‚¦ãƒ³ãƒˆãŒ2ç§’ä»¥ä¸Š(ã‚¯ãƒªã‚¢ã®æ–‡å­—ãŒæ¶ˆãˆãŸã‚‰)
 			if (CInputKeyboard::Trigger(DIK_RETURN))
-			{//ENTERƒL[‚ª‰Ÿ‚³‚ê‚½‚ç
-				//ƒŠƒUƒ‹ƒg‰æ–Ê‚ÉˆÚs
+			{//ENTERã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã‚‰
+				//ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã«ç§»è¡Œ
 				CMode::GetFade()->SetFade(CMode::MODE_RESULT);
 			}
 		}
@@ -237,40 +237,40 @@ void CGame::Finish()
 }
 
 //===========================
-// ƒJƒEƒ“ƒgƒ_ƒEƒ“‚Ì•\¦
+// ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã®è¡¨ç¤º
 //===========================
 void CGame::SetMessage()
 {
 	D3DXVECTOR3 pos(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 0.0f);
 
-	//ŠÔ‚ğ”‚¦‚é
+	//æ™‚é–“ã‚’æ•°ãˆã‚‹
 	m_nCntMessage++;
 
 	if (m_nCntMessage >= 60)
 	{
 		if (m_nNumMessage == 3)
-		{//ƒJƒEƒ“ƒg3
+		{//ã‚«ã‚¦ãƒ³ãƒˆ3
 			m_pMessage = CMessage::Create(pos, 600.0f, 300.0f, CMessage::MESSAGE_3);
 		}
 		else if (m_nNumMessage == 2)
-		{//ƒJƒEƒ“ƒg2
+		{//ã‚«ã‚¦ãƒ³ãƒˆ2
 			m_pMessage = CMessage::Create(pos, 600.0f, 300.0f, CMessage::MESSAGE_2);
 		}
 		else if (m_nNumMessage == 1)
-		{//ƒJƒEƒ“ƒg1
+		{//ã‚«ã‚¦ãƒ³ãƒˆ1
 			m_pMessage = CMessage::Create(pos, 600.0f, 300.0f, CMessage::MESSAGE_1);
 		}
 		else if (m_nNumMessage == 0)
-		{//ƒXƒ^[ƒg
+		{//ã‚¹ã‚¿ãƒ¼ãƒˆ
 			m_pMessage = CMessage::Create(pos, 800.0f, 400.0f, CMessage::MESSAGE_START);
 		}
 		else
 		{
-			//ŠJnƒtƒ‰ƒO‚ğ—§‚Ä‚é
+			//é–‹å§‹ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 			m_bStart = true;
 		}
 
-		//•\¦‚·‚é•¶š‚ğ•ÏX
+		//è¡¨ç¤ºã™ã‚‹æ–‡å­—ã‚’å¤‰æ›´
 		m_nNumMessage--;
 
 		m_nCntMessage = 0;
@@ -278,11 +278,11 @@ void CGame::SetMessage()
 }
 
 //===========================
-// ƒAƒCƒeƒ€‚Ì¶¬
+// ã‚¢ã‚¤ãƒ†ãƒ ã®ç”Ÿæˆ
 //===========================
 void CGame::SetItem()
 {
-	m_nCntItem++;	//ƒJƒEƒ“ƒg‚Ì‰ÁZ
+	m_nCntItem++;	//ã‚«ã‚¦ãƒ³ãƒˆã®åŠ ç®—
 
 	if (m_nCntItem >= 300)
 	{
@@ -294,6 +294,6 @@ void CGame::SetItem()
 		D3DXVECTOR3 pos((float)X, 100.0f, (float)Z);
 		m_pItem = CItem::Create(pos, CItem::ITEMTYPE_HEAL);
 		nNum++;
-		m_nCntItem = 0;	//ƒŠƒZƒbƒg
+		m_nCntItem = 0;	//ãƒªã‚»ãƒƒãƒˆ
 	}
 }

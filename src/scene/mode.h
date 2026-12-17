@@ -1,6 +1,6 @@
 //===================================================
 //
-// ƒ‚[ƒhƒwƒbƒ_[
+// ãƒ¢ãƒ¼ãƒ‰ãƒ˜ãƒƒãƒ€ãƒ¼
 // Author : Sato Teruto
 // Author : Claude Code
 //
@@ -9,66 +9,66 @@
 #define _MODE_H_	
 
 //-------------------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //--------------------------------
 #include "dx9_compat/d3dx9.h"
 
 //--------------------------------
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 //--------------------------------
-class CGame;		//ƒQ[ƒ€
-class CTitle;		//ƒ^ƒCƒgƒ‹
-class CTutorial;	//ƒ`ƒ…[ƒgƒŠƒAƒ‹
-class CResult;		//ƒŠƒUƒ‹ƒg
-class CFade;		//ƒtƒF[ƒh
+class CGame;		//ã‚²ãƒ¼ãƒ 
+class CTitle;		//ã‚¿ã‚¤ãƒˆãƒ«
+class CTutorial;	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«
+class CResult;		//ãƒªã‚¶ãƒ«ãƒˆ
+class CFade;		//ãƒ•ã‚§ãƒ¼ãƒ‰
 
 //================================
-// ƒ‚[ƒhƒNƒ‰ƒX‚Ì’è‹`
+// ãƒ¢ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹ã®å®šç¾©
 //================================
 class CMode
 {
 public:
 	//----------------------------
-	// ƒ‚[ƒh—ñ‹“Œ^‚Ì’è‹`
+	// ãƒ¢ãƒ¼ãƒ‰åˆ—æŒ™å‹ã®å®šç¾©
 	//----------------------------
 	enum MODE
 	{
-		MODE_TITLE = 0,		//ƒ^ƒCƒgƒ‹
-		MODE_TUTORIAL,		//ƒ`ƒ…[ƒgƒŠƒAƒ‹
-		MODE_GAME,			//ƒQ[ƒ€
-		MODE_RESULT,		//ƒŠƒUƒ‹ƒg
+		MODE_TITLE = 0,		//ã‚¿ã‚¤ãƒˆãƒ«
+		MODE_TUTORIAL,		//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«
+		MODE_GAME,			//ã‚²ãƒ¼ãƒ 
+		MODE_RESULT,		//ãƒªã‚¶ãƒ«ãƒˆ
 		MODE_MAX
 	};
 
-	CMode();	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~CMode();	//ƒfƒXƒgƒ‰ƒNƒ^
+	CMode();	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~CMode();	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	//------------------
-	// ƒƒ“ƒoŠÖ”
+	// ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
 	static HRESULT Init();
 	static void Uninit();
 	static void Update();
 
 	//------------------
-	// Ã“Iƒƒ“ƒoŠÖ”
+	// é™çš„ãƒ¡ãƒ³ãƒé–¢æ•°
 	//------------------
-	static void SetMode(MODE mode);		//ƒ‚[ƒh‚Ìİ’è
-	static MODE GetMode()		{ return m_mode; };		//ƒ‚[ƒh‚Ìæ“¾
-	static CGame*	GetGame()	{ return m_pGame; }		//ƒQ[ƒ€‚Ìæ“¾
-	static CTitle*	GetTitle()	{ return m_pTitle; }	//ƒ^ƒCƒgƒ‹‚Ìæ“¾
-	static CFade*	GetFade()	{ return m_pFade; }		//ƒtƒF[ƒh‚Ìæ“¾
+	static void SetMode(MODE mode);		//ãƒ¢ãƒ¼ãƒ‰ã®è¨­å®š
+	static MODE GetMode()		{ return m_mode; };		//ãƒ¢ãƒ¼ãƒ‰ã®å–å¾—
+	static CGame*	GetGame()	{ return m_pGame; }		//ã‚²ãƒ¼ãƒ ã®å–å¾—
+	static CTitle*	GetTitle()	{ return m_pTitle; }	//ã‚¿ã‚¤ãƒˆãƒ«ã®å–å¾—
+	static CFade*	GetFade()	{ return m_pFade; }		//ãƒ•ã‚§ãƒ¼ãƒ‰ã®å–å¾—
 
 private:
 	//------------------
-	// Ã“Iƒƒ“ƒo•Ï”
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°
 	//------------------
-	static CGame*		m_pGame;		//ƒQ[ƒ€ƒNƒ‰ƒX
-	static CTitle*		m_pTitle;		//ƒ^ƒCƒgƒ‹ƒNƒ‰ƒX
-	static CTutorial*	m_pTutorial;	//ƒ`ƒ…[ƒgƒŠƒAƒ‹
-	static CResult*		m_pResult;		//ƒŠƒUƒ‹ƒgƒNƒ‰ƒX
-	static CFade*		m_pFade;		//ƒtƒF[ƒhƒNƒ‰ƒX
-	static MODE			m_mode;			//ƒ‚[ƒh
+	static CGame*		m_pGame;		//ã‚²ãƒ¼ãƒ ã‚¯ãƒ©ã‚¹
+	static CTitle*		m_pTitle;		//ã‚¿ã‚¤ãƒˆãƒ«ã‚¯ãƒ©ã‚¹
+	static CTutorial*	m_pTutorial;	//ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«
+	static CResult*		m_pResult;		//ãƒªã‚¶ãƒ«ãƒˆã‚¯ãƒ©ã‚¹
+	static CFade*		m_pFade;		//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
+	static MODE			m_mode;			//ãƒ¢ãƒ¼ãƒ‰
 };
 
 #endif

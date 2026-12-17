@@ -1,12 +1,12 @@
 //===================================================
 //
-// ƒ_ƒ[ƒW”ˆ—
+// ãƒ€ãƒ¡ãƒ¼ã‚¸æ•°å‡¦ç†
 // Author : Sato Teruto
 //
 //===================================================
 
 //----------------------
-// ƒCƒ“ƒNƒ‹[ƒh
+// ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 //----------------------
 #include "damage.h"
 #include "num_board.h"
@@ -16,23 +16,23 @@
 #include "camera.h"
 
 //=======================
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CDamage::CDamage() : CBillBoard(0)
 {
-	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ˆÊ’u
-	m_nAtkValue = 0;						//ƒRƒ“ƒ{”
-	m_nDeleteTime = 0;						//Á‚¦‚é‚Ü‚Å‚ÌŠÔ
+	m_pos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);	//ä½ç½®
+	m_nAtkValue = 0;						//ã‚³ãƒ³ãƒœæ•°
+	m_nDeleteTime = 0;						//æ¶ˆãˆã‚‹ã¾ã§ã®æ™‚é–“
 
 	for (int i = 0; i < nMaxDigits; i++)
 	{
-		m_aPosTexU[i] = 0;			//¡‚ÌŒ…‚Ì”’l
-		m_pNumBoard[i] = nullptr;	//”š
+		m_aPosTexU[i] = 0;			//ä»Šã®æ¡ã®æ•°å€¤
+		m_pNumBoard[i] = nullptr;	//æ•°å­—
 	}
 }
 
 //=======================
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 //=======================
 CDamage::~CDamage()
 {
@@ -40,42 +40,42 @@ CDamage::~CDamage()
 }
 
 //=======================
-// ‰Šú‰»
+// åˆæœŸåŒ–
 //=======================
 HRESULT CDamage::Init(D3DXVECTOR3 pos)
 {
-	//‰Šú’l‚Ìİ’è
-	m_pos = pos;		//ˆÊ’u
-	m_fWidth = 30.0f;	//•
-	m_fHeight = 40.0f;	//‚‚³
+	//åˆæœŸå€¤ã®è¨­å®š
+	m_pos = pos;		//ä½ç½®
+	m_fWidth = 30.0f;	//å¹…
+	m_fHeight = 40.0f;	//é«˜ã•
 
 	if (type == DAMAGE_TYPE_CRITICAL)
-	{//ƒNƒŠƒeƒBƒJƒ‹‚È‚ç
-		m_col = D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f);	//F
+	{//ã‚¯ãƒªãƒ†ã‚£ã‚«ãƒ«ãªã‚‰
+		m_col = D3DXCOLOR(1.0f, 0.0f, 0.0f, 1.0f);	//è‰²
 	}
 	else
 	{
-		m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//F
+		m_col = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);	//è‰²
 	}
 
 	//------------------------------
-	// ”’l‚Ìİ’è
+	// æ•°å€¤ã®è¨­å®š
 	//------------------------------
-	float cameraRotY = CGame::GetCamera()->GetRot().y;	//ƒJƒƒ‰‚ÌŒü‚«‚ğæ“¾
-	cameraRotY += D3DX_PI / 2;	//90‹‰ñ“]
-	D3DXVECTOR3 vec = D3DXVECTOR3(sinf(cameraRotY), cosf(cameraRotY), 0.0f);	//ƒxƒNƒgƒ‹‚ÌŒvZ
+	float cameraRotY = CGame::GetCamera()->GetRot().y;	//ã‚«ãƒ¡ãƒ©ã®å‘ãã‚’å–å¾—
+	cameraRotY += D3DX_PI / 2;	//90Â°å›è»¢
+	D3DXVECTOR3 vec = D3DXVECTOR3(sinf(cameraRotY), cosf(cameraRotY), 0.0f);	//ãƒ™ã‚¯ãƒˆãƒ«ã®è¨ˆç®—
 
 	for (int i = 0; i < nMaxDigits; i++)
 	{
-		//ƒJƒƒ‰‘¤‚ÉŒü‚¢‚Ä•À‚ÔˆÊ’u‚ğŒvZ
+		//ã‚«ãƒ¡ãƒ©å´ã«å‘ã„ã¦ä¸¦ã¶ä½ç½®ã‚’è¨ˆç®—
 		D3DXVECTOR3 numberPos = D3DXVECTOR3((m_pos.x - (m_fWidth / 2)) + ((m_fWidth * vec.x) * i),
 											m_pos.y,
 											m_pos.z + ((m_fWidth * vec.y) * i));
 
 		m_pNumBoard[i] = CNumBoard::Create(numberPos, m_nAtkValue);
-		m_pNumBoard[i]->Set(i);							//’l‚Ìİ’è
-		m_pNumBoard[i]->SetSize(m_fWidth, m_fHeight);	//‘å‚«‚³‚Ìİ’è
-		m_pNumBoard[i]->SetColor(m_col);				//F‚Ìİ’è
+		m_pNumBoard[i]->Set(i);							//å€¤ã®è¨­å®š
+		m_pNumBoard[i]->SetSize(m_fWidth, m_fHeight);	//å¤§ãã•ã®è¨­å®š
+		m_pNumBoard[i]->SetColor(m_col);				//è‰²ã®è¨­å®š
 	}
 
 	SetNumber();
@@ -84,14 +84,14 @@ HRESULT CDamage::Init(D3DXVECTOR3 pos)
 }
 
 //=======================
-// I—¹
+// çµ‚äº†
 //=======================
 void CDamage::Uninit()
 {
 	for (int i = 0; i < nMaxDigits; i++)
 	{
 		if (m_pNumBoard[i] != nullptr)
-		{//null‚¶‚á‚È‚¢‚È‚ç
+		{//nullã˜ã‚ƒãªã„ãªã‚‰
 			m_pNumBoard[i]->Uninit();
 			m_pNumBoard[i] = nullptr;
 		}
@@ -99,19 +99,19 @@ void CDamage::Uninit()
 }
 
 //=======================
-// XV
+// æ›´æ–°
 //=======================
 void CDamage::Update()
 {
 	for (int i = 0; i < nMaxDigits; i++)
 	{
 		if (m_pNumBoard[i] == nullptr)
-		{//null‚È‚ç
+		{//nullãªã‚‰
 			continue;
 		}
 
 		//----------------------
-		// ã¸‚³‚¹‚é
+		// ä¸Šæ˜‡ã•ã›ã‚‹
 		//----------------------
 		if (m_nDeleteTime >= 20)
 		{
@@ -122,60 +122,60 @@ void CDamage::Update()
 
 		m_pNumBoard[i]->Update();
 
-		//F‚Ìİ’è
+		//è‰²ã®è¨­å®š
 		m_pNumBoard[i]->SetColor(m_col);
 	}
 
-	//Á‚¦‚é‚Ü‚Å‚ÌŠÔ‚ğ”‚¦‚é
+	//æ¶ˆãˆã‚‹ã¾ã§ã®æ™‚é–“ã‚’æ•°ãˆã‚‹
 	m_nDeleteTime++;
 
 	if (m_nDeleteTime >= 20)
-	{//ˆê’èŠÔ‚ªŒo‰ß‚µ‚½‚ç
-		//“§–¾“x‚ÌŒ¸­
+	{//ä¸€å®šæ™‚é–“ãŒçµŒéã—ãŸã‚‰
+		//é€æ˜åº¦ã®æ¸›å°‘
 		m_col.a -= 0.05f;
 	}
 
 	if (m_col.a <= 0.0f)
-	{//Š®‘S‚É“§–¾‚É‚È‚Á‚½‚ç
+	{//å®Œå…¨ã«é€æ˜ã«ãªã£ãŸã‚‰
 		Uninit();
 		return;
 	}
 }
 
 //=======================
-// •`‰æ
+// æç”»
 //=======================
 void CDamage::Draw()
 {
 	for (int i = 0; i < nMaxDigits; i++)
 	{
 		if (m_pNumBoard[i] != nullptr)
-		{//null‚¶‚á‚È‚¢‚È‚ç
+		{//nullã˜ã‚ƒãªã„ãªã‚‰
 			m_pNumBoard[i]->Draw();
 		}
 	}
 }
 
 //=======================
-// ¶¬
-// ˆø”FˆÊ’uAƒRƒ“ƒ{”
+// ç”Ÿæˆ
+// å¼•æ•°ï¼šä½ç½®ã€ã‚³ãƒ³ãƒœæ•°
 //=======================
 CDamage *CDamage::Create(D3DXVECTOR3 pos, int nNum, DAMAGE_TYPE type)
 {
 	CDamage *pDamage = nullptr;
 
 	//----------------------------------
-	// ¶¬‚Æ‰Šú‰»
+	// ç”Ÿæˆã¨åˆæœŸåŒ–
 	//----------------------------------
-	pDamage = new CDamage;	//¶¬
+	pDamage = new CDamage;	//ç”Ÿæˆ
 
 	if (pDamage != nullptr)
-	{//NULLƒ`ƒFƒbƒN
-		//ƒƒ“ƒo•Ï”‚É‘ã“ü
+	{//NULLãƒã‚§ãƒƒã‚¯
+		//ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ä»£å…¥
 		pDamage->m_nAtkValue = nNum;
 		pDamage->type = type;
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		pDamage->Init(pos);
 	}
 
@@ -183,24 +183,24 @@ CDamage *CDamage::Create(D3DXVECTOR3 pos, int nNum, DAMAGE_TYPE type)
 }
 
 //=======================
-// ”’l‚Ìİ’è
+// æ•°å€¤ã®è¨­å®š
 //=======================
 void CDamage::SetNumber()
 {
 	for (int i = 0; i < nMaxDigits; i++)
-	{//Œ…”•ª‰ñ‚·
-		//Œ…”‚ğŒvZ
+	{//æ¡æ•°åˆ†å›ã™
+		//æ¡æ•°ã‚’è¨ˆç®—
 		int nDigit = (int)(log10(m_nAtkValue) + 1);
 
-		//ƒiƒ“ƒo[‚Ì•`‰æ‚ğ—LŒøE–³Œø‚É‚·‚é
+		//ãƒŠãƒ³ãƒãƒ¼ã®æç”»ã‚’æœ‰åŠ¹ãƒ»ç„¡åŠ¹ã«ã™ã‚‹
 		m_pNumBoard[i]->SetEnable(nMaxDigits - i <= nDigit);
 
-		//pow‚ÅŒ…”‚ğo‚·B
+		//powã§æ¡æ•°ã‚’å‡ºã™ã€‚
 		int nCntNumber = nMaxDigits - i - 1;
 		int nNum0 = (int)pow(10, nCntNumber + 1);
 		int nNum1 = (int)pow(10, nCntNumber);
 
-		//Œ…‚²‚Æ‚Ì’l‚ğ‹‚ß‚é
+		//æ¡ã”ã¨ã®å€¤ã‚’æ±‚ã‚ã‚‹
 		m_aPosTexU[i] = (m_nAtkValue % nNum0) / nNum1;
 		m_pNumBoard[i]->Set(m_aPosTexU[i]);
 	}
