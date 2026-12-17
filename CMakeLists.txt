@@ -29,6 +29,8 @@ if(EMSCRIPTEN)
 		"SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/data@/data"
 		"SHELL:--exclude-file *.DS_Store"
 		"SHELL:--exclude-file */data/README.md"
+		"SHELL:--exclude-file */data/MODEL/*backup_*"
+		"SHELL:--exclude-file */data/MODEL/*texture_test/*"
 		-sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=callMain
 		"SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")
 	set_property(TARGET BossBattle APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html)
