@@ -1,6 +1,6 @@
 # BossBattle
 
-DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscripten)でも動かす。ビルドと起動は `README.md`、ファイルの場所は `.claude/FILE_INDEX.md` を参照する。
+DirectX 9 製の 3D ボスバトルゲーム。mac(SDL2 + OpenGL)と Web(Emscripten)でも動かす。ビルドと起動は `docs/build.md`、ファイルの場所は `.claude/FILE_INDEX.md` を参照する。
 
 ## リニューアルの方針
 
