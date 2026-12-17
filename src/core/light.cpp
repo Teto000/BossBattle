@@ -2,6 +2,7 @@
 //
 // ライトの処理
 // Author:Teruto Sato
+// Modified : Claude Code(環境光を追加)
 //
 //===================================================
 
@@ -43,6 +44,9 @@ void CLight::Init(LPDIRECT3DDEVICE9 pDevice)
 
 	//ライトの拡散光を設定(色)
 	m_Light[0].Diffuse = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
+
+	//環境光を設定(陰の面が黒くつぶれないようにする。全ライトの合計になるので1つ目だけに持たせる)
+	m_Light[0].Ambient = D3DXCOLOR(0.35f, 0.35f, 0.35f, 1.0f);
 
 	//ライトの方向を決定
 	m_vecDir = D3DXVECTOR3(0.4f, -0.4f, -0.8f);

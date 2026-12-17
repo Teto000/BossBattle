@@ -2,7 +2,7 @@
 //
 // モデルの処理
 // Author:Teruto Sato
-// Modified : Claude Code(影の描画後に発光色を戻す)
+// Modified : Claude Code(影の描画後に発光色を戻す、影に環境光が乗らないようにする)
 //
 //===================================================
 
@@ -259,11 +259,13 @@ void CModel::DrawShadow()
 	//----------------------------
 	D3DXCOLOR col[32];
 	D3DXCOLOR colEmissive[32];
+	D3DXCOLOR colAmbient[32];
 	for (int nCntMat = 0; nCntMat < (int)m_nNumMat; nCntMat++)
 	{
 		//マテリアルの色を保存
 		col[nCntMat] = pMat[nCntMat].MatD3D.Diffuse;
 		colEmissive[nCntMat] = pMat[nCntMat].MatD3D.Emissive;
+		colAmbient[nCntMat] = pMat[nCntMat].MatD3D.Ambient;
 	}
 
 	//----------------------------
@@ -274,6 +276,7 @@ void CModel::DrawShadow()
 		//マテリアルの色の設定
 		pMat[nCntMat].MatD3D.Diffuse = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);	//色
 		pMat[nCntMat].MatD3D.Emissive = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);	//発光
+		pMat[nCntMat].MatD3D.Ambient = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);	//環境光
 
 		//マテリアルの設定
 		pDevice->SetMaterial(&pMat[nCntMat].MatD3D);
@@ -290,6 +293,7 @@ void CModel::DrawShadow()
 		//マテリアルの色の設定
 		pMat[nCntMat].MatD3D.Diffuse = col[nCntMat];
 		pMat[nCntMat].MatD3D.Emissive = colEmissive[nCntMat];
+		pMat[nCntMat].MatD3D.Ambient = colAmbient[nCntMat];
 	}
 
 	//保持しているマテリアルを戻す
