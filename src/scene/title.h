@@ -18,7 +18,6 @@
 class CBg;			//背景
 class CTitleCamera;	//カメラ
 class CStage;		//ステージ
-class CMeshField;	//メッシュフィールド
 class CSky;			//空
 
 //================================
@@ -54,7 +53,6 @@ private:
 	// 静的メンバ変数
 	//------------------
 	static CTitleCamera* m_pCamera;
-	static CMeshField*	m_pMeshField;	//メッシュフィールド
 };
 
 #endif

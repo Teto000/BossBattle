@@ -11,6 +11,9 @@
 | `dx9_compat/` | DirectX 9・DirectInput・XAudio2・XInput・Win32 の互換ヘッダー |
 | `third_party/` | 外部ライブラリ(`stb_image.h`) |
 | `docs/renewal-plan.md` | リニューアルの前提・順番・方式 |
+| `docs/build.md` | ビルドと起動の手順・起動オプション・キー操作 |
+| `docs/design/` | モデルの設定画(プレイヤー・敵・闘技場。Muse で生成) |
+| `tools/gen_models.py` | `data/MODEL/` の `.x` を生成して寸法を検査する。モデルを直すときはここを編集して実行する |
 | `data/` | モデル・モーション・テクスチャ・音源・ランキング(実行時にリポジトリ直下から相対で読む) |
 | `web/shell.html` | Web 版のページ(進捗表示・開始ボタン) |
 | `CMakeLists.txt` | mac / Web のビルド定義(`src/` を再帰で収集) |
@@ -65,7 +68,7 @@
 | `object2D` / `polygon` | 2D オブジェクト・2D ポリゴン |
 | `object3d` / `line` | 3D オブジェクト・ライン |
 | `objectX` / `model` / `motion` | X ファイルのモデル・階層モデル・モーション |
-| `mesh` / `meshfield` / `sky` / `orbit` | メッシュ・地面・空・攻撃の軌跡 |
+| `sky` / `orbit` | 空・攻撃の軌跡 |
 | `billboard` | ビルボード |
 
 ## src/game — ゲームの登場物

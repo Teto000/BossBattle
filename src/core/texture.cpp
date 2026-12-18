@@ -22,7 +22,6 @@ const char* CTexture::s_FileName[] =
 {// テクスチャのパス
 	"data/TEXTURE/Title.png",			//タイトル
 	"data/TEXTURE/Result.png",			//リザルト
-	"data/TEXTURE/Ground.jpg",			//地面
 	"data/TEXTURE/Aim.png",				//照準
 	"data/TEXTURE/Number.png",			//数値
 	"data/TEXTURE/Sky.png",				//空

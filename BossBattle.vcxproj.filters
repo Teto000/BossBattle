@@ -110,12 +110,6 @@
     <ClCompile Include="src\object\model.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
-    <ClCompile Include="src\object\meshfield.cpp">
-      <Filter>Main\Object\Mesh</Filter>
-    </ClCompile>
-    <ClCompile Include="src\object\mesh.cpp">
-      <Filter>Main\Object\Mesh</Filter>
-    </ClCompile>
     <ClCompile Include="src\game\enemy.cpp">
       <Filter>Main\Object\ObjectX</Filter>
     </ClCompile>
@@ -255,12 +249,6 @@
     </ClInclude>
     <ClInclude Include="src\object\model.h">
       <Filter>Main\Object\ObjectX</Filter>
-    </ClInclude>
-    <ClInclude Include="src\object\meshfield.h">
-      <Filter>Main\Object\Mesh</Filter>
-    </ClInclude>
-    <ClInclude Include="src\object\mesh.h">
-      <Filter>Main\Object\Mesh</Filter>
     </ClInclude>
     <ClInclude Include="src\game\enemy.h">
       <Filter>Main\Object\ObjectX</Filter>

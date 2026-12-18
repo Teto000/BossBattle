@@ -20,7 +20,6 @@
 #include "bg.h"
 #include "title_camera.h"
 #include "stage.h"
-#include "meshfield.h"
 #include "sky.h"
 #include "enemy.h"
 
@@ -28,7 +27,6 @@
 // 静的メンバ変数宣言
 //------------------------
 CTitleCamera* CTitle::m_pCamera = nullptr;
-CMeshField*	CTitle::m_pMeshField = nullptr;
 
 //===========================
 // コンストラクタ
@@ -57,8 +55,6 @@ HRESULT CTitle::Init()
 	m_pCamera->Init();
 
 	m_pStage = CStage::Create("data\\MODEL\\Stage.x", D3DXVECTOR3(0.0f, -100.0f, 0.0f));
-
-	m_pMeshField = CMeshField::Create();
 
 	m_pSky = CSky::Create(CTexture::TEXTURE_SKY);
 

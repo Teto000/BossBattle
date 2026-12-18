@@ -16,3 +16,4 @@
 | 2026-12-17 | Author 表記と担当範囲の整理 | #11 | AI の表記を処理を変更したファイルに限定し、README に担当範囲を追加 | [20261217-author-readme.md](20261217-author-readme.md) |
 | 2026-12-17 | 軌跡の境界外参照と攻撃判定の修正 | #12 | `COrbit::Update` の範囲外読み込みを直し、攻撃判定を `IsAttacking()` に整理 | [20261217-fix-orbit-attack-check.md](20261217-fix-orbit-attack-check.md) |
 | 2026-12-17 | 移動と攻撃の接続、ヒットストップ | #13 | 攻撃に踏み込みと走りの勢いを付け、後半は回避で打ち切れるようにした。剣の命中でプレイヤー・敵・軌跡を数フレーム停止し、画面を軽く揺らす | [20261217-attack-flow-hitstop.md](20261217-attack-flow-hitstop.md) |
+| 2026-12-17 | モデルとステージの刷新、README の整理 | #14 | Muse の設定画をもとに `.x` 11個をスクリプトで生成。発光と環境光を追加し、地面メッシュを削除。README を AI の役割と改修内容の構成にした | [20261217-renew-models.md](20261217-renew-models.md) |

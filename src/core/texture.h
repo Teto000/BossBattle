@@ -23,7 +23,6 @@ public: /* 定義 */
 	{
 		TEXTURE_TITLE = 0,		//タイトル
 		TEXTURE_RESULT,			//リザルト
-		TEXTURE_GROUND,			//地面
 		TEXTURE_AIM,			//照準
 		TEXTURE_NUMBER,			//数値
 		TEXTURE_SKY,			//空
