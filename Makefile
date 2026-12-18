@@ -1,4 +1,4 @@
-# Web 版のビルドと確認用サーバー(手順は README.md の Web 節を参照)
+# Web 版のビルドと確認用サーバー(手順は docs/build.md の Web 節を参照)
 #   make web    ビルド(build/web が無ければ設定も作る)
 #   make serve  http://localhost:8080/BossBattle.html?autostart で配信(Ctrl-C で停止)
 #   make run    ビルドしてから配信
